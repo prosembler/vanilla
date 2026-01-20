@@ -1,3 +1,27 @@
+```
+Howdy stranger, it's been too long. Vanilla has been hard-forked by Lincoln, one of the original developers.
+This is not intended as an ongoing effort, but rather as "one last release" to get you by for a while longer.
+Every locale, plugin, & theme Lincoln could find is bundled herein, and it is all now under the AGPLv3.
+Do NOT update to this version if you run a hosting service, because ALL code that touches it must be released.
+Yes, even your cloud-only plugins. I must do the same if I ever use it that way — no more "cloud-only" here.
+
+This release:
+
+* Strips the Higher Logic logos, replacing it with the now-abandoned original Vanilla logo.
+* Defaults new installs to the Keystone theme and legacy layouts, bypassing the entire Typescript/SPA stack.
+* Strips all references to cloud and fixes a number of errors & notices to make it compatible with modern PHP.
+
+Notes:
+
+* I'm working on getting a bundld release together. Today, Docker install works on localhost as-documented.
+* I am happy to accept pull requests. Please no compatibility breaks or major features.
+* This bundle is MUCH larger than previously (TONS of cloud cruft + I bundled everything I could find).
+
+Old README, lightly edited, follows.
+Stay safe, kindle hope, & organize.
+-Linc, MLK day 2026
+```
+
 <img src="https://user-images.githubusercontent.com/1770056/51494323-414e8980-1d86-11e9-933c-e647b5ea49f4.png" alt="Vanilla Repo Logo" width=500/>
 
 ## Howdy, Stranger!
