@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Utility;
@@ -388,7 +386,7 @@ final class ArrayUtils
      * look at the default definition at the top of the method.
      * @return array
      */
-    public static function mergeRecursive(array $arr1, array $arr2, callable $numeric = null): array
+    public static function mergeRecursive(array $arr1, array $arr2, ?callable $numeric = null): array
     {
         if ($numeric === null) {
             $numeric = function (array $arr1, array $arr2, string $key): array {

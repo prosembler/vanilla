@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { STORY_DATE_ENDS, STORY_DATE_STARTS } from "@library/storybook/storyData";

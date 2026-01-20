@@ -1,7 +1,5 @@
 /**
  * @author Dominic Lacaille <dominic.lacaille@vanillaforums.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { useCallback, useDebugValue, useEffect, useState } from "react";

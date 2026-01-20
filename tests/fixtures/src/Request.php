@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\Fixtures;
@@ -85,7 +83,7 @@ class Request implements RequestInterface
      */
     public function getUri()
     {
-        return Http::createFromString($this->getUrl());
+        return Http::new($this->getUrl());
     }
 
     /**

@@ -1,6 +1,4 @@
 <img src="https://user-images.githubusercontent.com/1770056/51494323-414e8980-1d86-11e9-933c-e647b5ea49f4.png" alt="Vanilla Repo Logo" width=500/>
-[![](https://img.shields.io/github/license/vanilla/vanilla.svg)](https://github.com/vanilla/vanilla/blob/master/LICENSE)
-[![CircleCI](https://circleci.com/gh/vanilla/vanilla/tree/master.svg?style=svg)](https://circleci.com/gh/vanilla/vanilla/tree/master)
 
 ## Howdy, Stranger!
 
@@ -25,13 +23,12 @@ can build a custom-tailored environment that meets your community's particular n
 
 ## Installation
 
-The current version of Vanilla requires PHP 7.2+ and MySQL 5.7+. The following PHP extensions are also required: cURL, DOM, Fileinfo, GD, intl, JSON, libxml, PDO
+The current version of Vanilla requires PHP 8.0+ and MySQL 5.7+. The following PHP extensions are also required: cURL, DOM, Fileinfo, GD, intl, JSON, libxml, PDO
 
--   [Local Installation](https://github.com/vanilla/vanilla-docker)
--   [Our Cloud Hosting Solution](https://vanillaforums.com/en/plans/)
--   [The Basics of Self Hosting ](https://docs.vanillaforums.com/developer/installation/self-hosting/)
+-   [Local Installation](https://github.com/prosembler/vanilla-docker)
+-   [The Basics of Self Hosting ]()
 
-_Upgrading from an earlier version of Vanilla? See [our upgrade notes](https://docs.vanillaforums.com/developer/installation/self-hosting/#upgrading)._
+_Upgrading from an earlier version of Vanilla? See [our upgrade notes]()._
 
 ## Changes to Fulltext Indexing
 
@@ -41,19 +38,10 @@ Full-text index support has been disabled by default as of Vanilla 4. To enable 
 
 -   Local Development - [Environment](https://github.com/vanilla/vanilla-docker), [Configuration & Debugging](https://docs.vanillaforums.com/developer/tools/environment/) & [Build Tools](https://docs.vanillaforums.com/developer/tools/building-frontend/).
 -   [Running Unit tests](https://github.com/vanilla/vanilla/blob/master/tests/README.md).
--   Coding Standard - [PHP](https://docs.vanillaforums.com/developer/contributing/coding-standard-php/), [Typescript](https://docs.vanillaforums.com/developer/contributing/coding-standard-typescript/), [Database Naming](https://docs.vanillaforums.com/developer/contributing/database-naming-standards/)
--   [Writing Pull Requests](https://docs.vanillaforums.com/developer/contributing/pull-requests/)
--   [Contributing Guidelines](https://github.com/vanilla/vanilla/blob/master/CONTRIBUTING.md)
--   [Contributing to Translations](https://github.com/vanilla/locales/blob/master/README.md)
 
 ## Getting Help
 
--   [Troubleshooting upgrades & installs](http://docs.vanillaforums.com/developers/troubleshooting/)
--   [Official documentation](http://docs.vanillaforums.com)
--   [Vanilla community forums](https://open.vanillaforums.com/discussions)
--   [Official cloud hosting with professional support & migration services](https://vanillaforums.com/plans)
 -   [File a detailed bug report](https://github.com/vanilla/vanilla/issues/new?template=bug_report.md)
--   [Plan out a new feature](https://github.com/vanilla/vanilla/issues/new?template=new_feature.md)
 
 ## Building Releases
 
@@ -63,7 +51,7 @@ Vanilla releases are built using [Phing](https://www.phing.info/) to create a pr
 ./bin/release
 ```
 
-The following dependenies are all required for building a release.
+The following dependencies are all required for building a release.
 
 -   `node`
 -   `yarn`
@@ -72,10 +60,9 @@ The following dependenies are all required for building a release.
 
 ## License & Legal Stuff
 
-Vanilla is free, open source software distributed under the license `gpl-2.0-only`.
-We accept and encourage contributions from our community and sometimes give hugs in return.
-
-Copyright © 2009-2022 Vanilla Forums Inc.
+Code committed prior to 2026 is copyright 2009-2021 Vanilla Forums Inc. & 2021-2025 Higher Logic Inc.
+Code committed after that date is copyright its respective authors, including newly-added plugins.
+Code herein now published under the GNU AGPLv3 (only), as allowed & affirmed by its previous license notice:
 
 > Vanilla Forums is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
 > as published by the Free Software Foundation, either version 2 of the License, or (at your option) any later version.
@@ -87,7 +74,9 @@ Copyright © 2009-2022 Vanilla Forums Inc.
 > along with Vanilla Forums.
 >
 > If not, see <http://www.gnu.org/licenses/>.
-> Contact Vanilla Forums Inc. at support [at] vanillaforums [dot] com
+
+Per the terms of the GNU AGPLv3, no code herein may be used in a cloud service without publishing ALL related source code
+regardless of whether they are plugins, customizations, hacks, or any other type of code-level connector or change.
 
 ## Bonk!
 

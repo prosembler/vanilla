@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 import { RecurrenceSetPosition } from "@dashboard/emailSettings/EmailSettings.types";
 import { useFormGroup } from "@dashboard/forms/DashboardFormGroupContext";

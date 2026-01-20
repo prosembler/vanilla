@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { getCurrentLocale, t } from "@vanilla/i18n";

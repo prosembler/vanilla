@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Garden\Web;
@@ -60,14 +58,14 @@ class ResourceRoute extends Route
      *
      * @param string $basePath The base path to route to.
      * @param string $controllerPattern A controller pattern that defines how controller classes are named.
-     * @param ContainerInterface|null $container An optional container used to create controller instances.
-     * @param ClassLocator|null $classLocator A class locator used to lookup classes and methods on the controllers.
+     * @param ?ContainerInterface|null $container An optional container used to create controller instances.
+     * @param ?ClassLocator|null $classLocator A class locator used to lookup classes and methods on the controllers.
      */
     public function __construct(
         $basePath = "/",
         $controllerPattern = "%sController",
-        ContainerInterface $container = null,
-        ClassLocator $classLocator = null
+        ?ContainerInterface $container = null,
+        ?ClassLocator $classLocator = null
     ) {
         parent::__construct();
         $this->setBasePath($basePath);

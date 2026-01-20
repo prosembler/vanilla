@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <mchiba@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { SteppedModalFooter } from "@library/features/discussions/forms/PostSettingsSteppedModalFooter";

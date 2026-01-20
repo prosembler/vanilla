@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Dani Stark <dstark@higherlogic.com>
- * @copyright 2009-2021 Higher-Logic Inc.
- * @license GPL-2.0-only
  */
 
 namespace Garden\Web\Exception;

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Raphaël Bergina <raphael.bergina@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 use Garden\Schema\Schema;

@@ -1,8 +1,6 @@
 /* eslint-disable react/no-unknown-property */
 /**
  * @author Daisy Barrette <dbarrette@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { setRichImagePosition } from "@library/vanilla-editor/plugins/richEmbedPlugin/transforms/setRichImagePosition";

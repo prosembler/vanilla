@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { gridSelectorClasses } from "@library/forms/gridSelector/GridSelector.classes";

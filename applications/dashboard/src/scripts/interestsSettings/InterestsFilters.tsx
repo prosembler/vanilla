@@ -1,7 +1,5 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { interestsClasses } from "@dashboard/interestsSettings/Interests.styles";

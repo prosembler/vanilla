@@ -1,6 +1,5 @@
 /**
  * @copyright 2020 Adam (charrondev) Charron
- * @license Proprietary
  */
 
 import * as BabelParser from "@babel/parser";

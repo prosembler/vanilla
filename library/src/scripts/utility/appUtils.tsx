@@ -1,8 +1,6 @@
 /**
  * Application functions for interop between Components in different packages.
  *
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import gdn from "@library/gdn";

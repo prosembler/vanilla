@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 import { DashboardFormControl } from "@dashboard/forms/DashboardFormControl";
 import { DashboardFormControlGroup } from "@dashboard/forms/DashboardFormControlGroup";

@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { AutomationRulesProvider, useAutomationRules } from "@dashboard/automationRules/AutomationRules.context";

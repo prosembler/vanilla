@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { useLayoutEffect, useState } from "react";
@@ -93,9 +91,6 @@ applySharedPortalContext((props) => {
             <ScrollOffsetContext.Provider value={{ ...SCROLL_OFFSET_DEFAULTS, scrollOffset: navHeight }}>
                 <TextEditorContextProvider>{props.children}</TextEditorContextProvider>
             </ScrollOffsetContext.Provider>
-            <Permission permission={"site.manage"}>
-                <AdminAssistant />
-            </Permission>
         </AppContext>
     );
 });

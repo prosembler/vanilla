@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { ISearchOptionProvider } from "@library/contexts/SearchContext";

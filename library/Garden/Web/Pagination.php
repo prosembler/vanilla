@@ -157,7 +157,7 @@ class Pagination implements \JsonSerializable
             // modify the url to include the new range
             // Notably when we do this "prev" urls stop appearing as that has not been implemented yet.
             $nextUrl = $paging["urlFormat"];
-            $paging["urlFormat"] = (string) UrlUtils::replaceQuery(Http::createFromString($nextUrl), [
+            $paging["urlFormat"] = (string) UrlUtils::replaceQuery(Http::new($nextUrl), [
                 $primaryKeyField => (string) $newPrimaryKeyRange,
                 "page" => 1, // Page resets to 1.
             ]);

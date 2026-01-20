@@ -152,9 +152,6 @@ export default function AdminLayout(props: IProps) {
                     {props.children}
                 </Container>
             </div>
-            <Permission permission={"site.manage"}>
-                <AdminAssistant />
-            </Permission>
         </ErrorBoundary>
     );
 }

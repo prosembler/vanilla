@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Garden\Web;
@@ -22,9 +20,9 @@ class PageControllerRoute extends ResourceRoute
      *
      * @param string $basePath The base path to route to.
      * @param class-string<PageDispatchController> $controllerClass The class for the controller.
-     * @param ContainerInterface|null $container An optional container used to create controller instances.
+     * @param ?ContainerInterface|null $container An optional container used to create controller instances.
      */
-    public function __construct($basePath, $controllerClass, ContainerInterface $container = null)
+    public function __construct($basePath, $controllerClass, ?ContainerInterface $container = null)
     {
         parent::__construct($basePath, "", $container);
 

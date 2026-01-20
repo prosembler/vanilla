@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\EmbeddedContent;
@@ -283,7 +281,7 @@ class EmbedService implements EmbedCreatorInterface
         $this->requestValidator->blockRequestType("GET", __METHOD__ . " may not be called during a GET request.");
 
         // Normalize the encoding on the URL.
-        $url = (string) UrlUtils::normalizeEncoding(Http::createFromString($url));
+        $url = (string) UrlUtils::normalizeEncoding(Http::new($url));
 
         // Check the cache first.
         if (!$force) {

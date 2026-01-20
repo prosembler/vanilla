@@ -1,7 +1,6 @@
 <?php
 /**
  * @author Raphaël Bergina <raphael.bergina@vanillaforums.com>
- * @copyright 2009-2020 Vanilla Forums Inc.
  * @license https://vanillaforums.com Proprietary
  */
 

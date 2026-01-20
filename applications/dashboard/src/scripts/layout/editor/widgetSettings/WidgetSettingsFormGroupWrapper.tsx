@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { widgetSettingsClasses } from "@dashboard/layout/editor/widgetSettings/WidgetSettings.classes";

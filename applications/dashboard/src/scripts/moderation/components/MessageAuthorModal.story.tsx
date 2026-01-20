@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <mchiba@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { MessageAuthorModal as MessageAuthorModalComponent } from "@dashboard/moderation/components/MessageAuthorModal";

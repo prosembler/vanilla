@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2024 Higher Logic Inc.
- * @license MIT
  */
 
 namespace Vanilla\Dashboard\AutomationRules\Jobs;

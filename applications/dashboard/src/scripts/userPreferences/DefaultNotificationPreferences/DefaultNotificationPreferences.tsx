@@ -1,7 +1,5 @@
 /**
  * @author Mihran Abrahamian <mabrahamian@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { DashboardFormGroup } from "@dashboard/forms/DashboardFormGroup";

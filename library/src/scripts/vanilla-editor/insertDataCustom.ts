@@ -1,7 +1,5 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { deserializeHtml } from "@library/vanilla-editor/VanillaEditor.loadable";

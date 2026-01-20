@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <maneesh.chiba@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { mockAPI } from "@library/__tests__/utility";

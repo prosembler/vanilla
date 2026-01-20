@@ -13,8 +13,6 @@
  * are: (string) Name, (bool) PrimaryKey, (string) Type, (bool) AllowNull,
  * (string) Default, (int) Length, (array) Enum.
  *
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */

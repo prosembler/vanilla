@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { ILoadable, LoadStatus } from "@library/@types/api/core";

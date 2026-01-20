@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import Floating from "@library/vanilla-editor/toolbars/Floating";

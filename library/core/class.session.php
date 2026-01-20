@@ -4,8 +4,6 @@
  *
  * @author Mark O'Sullivan <markm@vanillaforums.com>
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */
@@ -483,7 +481,7 @@ class Gdn_Session implements LoggerAwareInterface
         $userID = false,
         bool $setIdentity = true,
         bool $persist = false,
-        string $sessionID = null,
+        ?string $sessionID = null,
         $attributes = []
     ) {
         if (!c("Garden.Installed", false)) {
@@ -853,7 +851,7 @@ class Gdn_Session implements LoggerAwareInterface
         $value = "",
         bool $unsetOnRetrieve = true,
         string $expireInternal = "",
-        string &$sessionID = null
+        ?string &$sessionID = null
     ) {
         if ($name == "") {
             return;

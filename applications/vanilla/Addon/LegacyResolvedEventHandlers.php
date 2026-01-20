@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Alexandre (DaazKu) Chouinard <alexandre.c@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPLv2
  */
 
 namespace Vanilla\Forum\Addon;

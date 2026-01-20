@@ -2,7 +2,6 @@
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
  * @copyright 2009-2022 Higher Logic
- * @license Proprietary
  */
 
 namespace Vanilla\Models;

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Library\Vanilla\Formatting\Formats;
@@ -42,13 +40,13 @@ class MarkdownFormatTest extends AbstractFormatTestCase
     {
         $md = <<<EOT
 > [spoiler]
-> 
+>
 > [/spoiler]
 EOT;
         $expected = <<<EOT
 <blockquote class="UserQuote blockquote"><div class="QuoteText blockquote-content">
   <p class="blockquote-line">[spoiler]</p>
-  
+
   <p class="blockquote-line">[/spoiler]</p>
 </div></blockquote>
 

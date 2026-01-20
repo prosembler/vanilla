@@ -6,8 +6,6 @@ use Vanilla\Web\PageDispatchController;
 
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 class VanillaStaffPageController extends PageDispatchController

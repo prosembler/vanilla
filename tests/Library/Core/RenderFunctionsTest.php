@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Library\Core;

@@ -1,7 +1,6 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
  * @copyright 2009-2025 Vanilla Forum Inc
- * @license Proprietary
  */
 
 import { IComboBoxOption } from "@library/features/search/ISearchBarProps";

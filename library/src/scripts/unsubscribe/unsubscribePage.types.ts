@@ -1,7 +1,6 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
  * @copyright 2009-2023 Vanilla Forums Inc
- * @license Proprietary
  */
 
 import { IUserFragment } from "@library/@types/api/users";

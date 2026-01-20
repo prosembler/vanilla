@@ -1,7 +1,5 @@
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import { LoadStatus } from "@library/@types/api/core";
 import { IUserFragment } from "@library/@types/api/users";

@@ -1,7 +1,5 @@
 /**
  * @author Mihran Abrahamian <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { IDiscussion } from "@dashboard/@types/api/discussion";

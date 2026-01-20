@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Utility;
@@ -83,7 +81,7 @@ class DebugUtils
      * @param int $offset The part of the trace to start at.
      * @return string Returns a string with filenames and line numbers.
      */
-    public static function stackTraceString(array $trace, int $limit = null, int $offset = 0): string
+    public static function stackTraceString(array $trace, ?int $limit = null, int $offset = 0): string
     {
         $trace = array_slice($trace, $offset, $limit);
         $r = [];

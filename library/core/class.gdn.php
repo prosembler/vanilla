@@ -5,8 +5,6 @@
  * @author Mark O'Sullivan <markm@vanillaforums.com>
  * @author Todd Burry <todd@vanillaforums.com>
  * @author Tim Gunter <tim@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */
@@ -682,9 +680,9 @@ class Gdn
      * There is intentionally only a setter for the container because use of the Gdn object should begin to be limited in
      * favor of the container.
      *
-     * @param \Garden\Container\Container $container
+     * @param ?\Garden\Container\Container $container
      */
-    public static function setContainer(\Garden\Container\Container $container = null)
+    public static function setContainer(?\Garden\Container\Container $container = null)
     {
         self::$container = $container;
 

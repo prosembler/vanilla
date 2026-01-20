@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Gary Pomerant <gpomerant@higherlogic.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\QnA;

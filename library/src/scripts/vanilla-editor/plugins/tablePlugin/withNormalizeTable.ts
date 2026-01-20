@@ -1,7 +1,5 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { ELEMENT_TBODY, ELEMENT_THEAD } from "@library/vanilla-editor/plugins/tablePlugin/createTablePlugin";

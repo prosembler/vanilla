@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { userProfilesSlice } from "@dashboard/userProfiles/state/UserProfiles.slice";

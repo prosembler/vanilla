@@ -1,7 +1,6 @@
 <?php
 /**
  * @copyright 2008-2024 Vanilla Forums, Inc.
- * @license GPLv2
  */
 
 /**

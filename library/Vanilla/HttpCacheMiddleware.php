@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>, Pavel Gonncharov <pgoncharov@higherlogic.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla;

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Events;
@@ -26,7 +24,7 @@ trait LegacyDirtyRecordTrait
      *
      * @param string $prefix
      */
-    public function applyDirtyWheres(string $prefix = "", \Gdn_SQLDriver $sql = null)
+    public function applyDirtyWheres(string $prefix = "", ?\Gdn_SQLDriver $sql = null)
     {
         $model = $this->getLegacyModel();
         $type = strtolower($model->Name);

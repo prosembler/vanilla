@@ -13,8 +13,6 @@ use VanillaTests\Library\Vanilla\Formatting\UserMentionTestTraits;
  * Test for the IPB format.
  *
  * @author Olivier Lamy-Canuel <olamy-canuel@higherlogic.com>
- * @copyright 2009-2023 Higher Logic Inc.
- * @license Proprietary
  */
 class IPBFormatterTest extends AbstractFormatTestCase
 {

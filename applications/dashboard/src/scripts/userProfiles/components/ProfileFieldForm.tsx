@@ -1,7 +1,5 @@
 /**
  * @author Mihran Abrahamian <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import React, { useEffect, useMemo, useRef, useState } from "react";

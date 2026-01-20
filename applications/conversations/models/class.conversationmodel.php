@@ -2,8 +2,6 @@
 /**
  * Conversation model.
  *
- * @copyright 2009-2024 Higher Logic Inc.
- * @license GPL-2.0-only
  * @package Conversations
  * @since 2.0
  */

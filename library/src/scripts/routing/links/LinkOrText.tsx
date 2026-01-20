@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import React, { useReducer } from "react";
 import SmartLink, { ISmartLinkProps } from "@library/routing/links/SmartLink";

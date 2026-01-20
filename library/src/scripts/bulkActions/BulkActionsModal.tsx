@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <maneesh.chiba@vanillaforums.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import BulkDeleteDiscussions from "@library/features/discussions/forms/BulkDeleteDiscussionsForm";

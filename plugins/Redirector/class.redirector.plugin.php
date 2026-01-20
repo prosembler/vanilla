@@ -4,7 +4,6 @@
  *
  * @author Todd Burry <todd@vanillaforums.com>
  * @copyright Copyright 2008, 2009 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 /**

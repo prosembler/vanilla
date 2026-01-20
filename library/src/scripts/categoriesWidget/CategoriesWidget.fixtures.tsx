@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { STORY_ICON, STORY_IMAGE, STORY_LEADERS } from "@library/storybook/storyData";

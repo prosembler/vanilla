@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import React, { useCallback, useEffect, useState } from "react";

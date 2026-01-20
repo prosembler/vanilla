@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Controllers;
@@ -554,7 +552,7 @@ class EntryControllerTest extends SiteTestCase
             $cookieIdentity = Gdn::factory("Identity");
             $cookieIdentity->UserID = null;
             // The user has registered. Let's simulate clicking on the confirmation email.
-            $emailUrl = Http::createFromString($welcome->template->getButtonUrl());
+            $emailUrl = Http::new($welcome->template->getButtonUrl());
             $this->assertStringContainsString("/entry/emailconfirm", $emailUrl->getPath());
 
             parse_str($emailUrl->getQuery(), $query);
@@ -606,7 +604,7 @@ class EntryControllerTest extends SiteTestCase
                 $cookieIdentity = Gdn::factory("Identity");
                 $cookieIdentity->UserID = null;
                 // The user has registered. Let's simulate clicking on the confirmation email.
-                $emailUrl = Http::createFromString($welcome->template->getButtonUrl());
+                $emailUrl = Http::new($welcome->template->getButtonUrl());
                 $this->assertStringContainsString("/entry/emailconfirm", $emailUrl->getPath());
 
                 parse_str($emailUrl->getQuery(), $query);
@@ -652,7 +650,7 @@ class EntryControllerTest extends SiteTestCase
             $cookieIdentity = Gdn::factory("Identity");
             $cookieIdentity->UserID = null;
             // The user has registered. Let's simulate clicking on the confirmation email.
-            $emailUrl = Http::createFromString($welcome->template->getButtonUrl());
+            $emailUrl = Http::new($welcome->template->getButtonUrl());
             $this->assertStringContainsString("/entry/emailconfirm", $emailUrl->getPath());
 
             parse_str($emailUrl->getQuery(), $query);

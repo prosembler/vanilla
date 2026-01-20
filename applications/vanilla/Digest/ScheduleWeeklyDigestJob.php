@@ -2,8 +2,6 @@
 
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2023 Higher Logic Inc.
- * @license MIT
  */
 
 namespace Vanilla\Forum\Digest;

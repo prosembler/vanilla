@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Pavel Goncharov <pgoncharov@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 use Garden\Container\ContainerException;

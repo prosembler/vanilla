@@ -1,7 +1,5 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { onKeyDownBlockquote } from "@library/vanilla-editor/plugins/blockquotePlugin/onKeyDownBlockquote";

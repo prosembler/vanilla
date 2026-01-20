@@ -1,8 +1,6 @@
 /**
  * At-who setup for legacy @mentions.
  *
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { formatUrl, getMeta } from "@library/utility/appUtils";

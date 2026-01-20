@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 import { logDebugConditionnal, logError } from "@vanilla/utils";
 import { color, ColorHelper, important } from "csx";

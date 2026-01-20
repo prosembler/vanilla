@@ -1,8 +1,6 @@
 <?php
 /**
  * @author David Barbier <david.barbier@vanillaforums.com>
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license GPLv2
  */
 
 namespace VanillaTests\Forum\Events;

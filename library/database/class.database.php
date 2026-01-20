@@ -3,8 +3,6 @@
  * Database manager
  *
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */
@@ -117,9 +115,9 @@ class Gdn_Database implements InjectableInterface
     /**
      * Sets this class' dependencies for DI
      *
-     * @param EventManager $eventManager the event manager
+     * @param ?EventManager $eventManager the event manager
      */
-    public function setDependencies(EventManager $eventManager = null)
+    public function setDependencies(?EventManager $eventManager = null)
     {
         $this->eventManager = $eventManager;
     }

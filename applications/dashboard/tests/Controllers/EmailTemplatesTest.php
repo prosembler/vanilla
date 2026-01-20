@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license GPLv2
  */
 
 namespace Controllers;

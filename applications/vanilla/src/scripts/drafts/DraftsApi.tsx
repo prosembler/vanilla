@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <mchiba@higherlogic.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import apiv2 from "@library/apiv2";

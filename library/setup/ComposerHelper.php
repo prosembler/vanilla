@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Setup;
@@ -116,16 +114,16 @@ class ComposerHelper
         if ($skipBuild) {
             printf(
                 "\nSkipping automatic JS build because " .
-                    self::DISABLE_AUTO_BUILD .
-                    " env variable is set to \"true\".\n"
+                self::DISABLE_AUTO_BUILD .
+                " env variable is set to \"true\".\n"
             );
             return;
         } else {
             printf("\n============ Building JS deps ============\n");
             printf(
                 "To disable automatic building of javascript, set the " .
-                    self::DISABLE_AUTO_BUILD .
-                    " env variable to \"true\".\n"
+                self::DISABLE_AUTO_BUILD .
+                " env variable to \"true\".\n"
             );
         }
 

@@ -1,7 +1,5 @@
 /**
  * @author Dominic Lacaille <dominic.lacaille@vanillaforums.com>
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import TreeItem from "@library/tree/TreeItem";

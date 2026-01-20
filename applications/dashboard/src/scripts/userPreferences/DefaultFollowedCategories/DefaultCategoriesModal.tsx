@@ -1,7 +1,5 @@
 /**
  * @author Taylor Chance <tchance@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { Table } from "@dashboard/components/Table";

@@ -1,0 +1,30 @@
+{
+    "name": "vanilla/garden-jsont",
+    "description": "A little JSON transformation library.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Todd Burry",
+            "email": "todd@vanillaforums.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Garden\\JSON\\": "src"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Garden\\JSON\\Tests\\": "tests"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.0",
+        "vanilla/standards": "^1.3",
+        "vimeo/psalm": "^4.0"
+    }
+}

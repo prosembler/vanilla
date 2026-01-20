@@ -1,6 +1,5 @@
 /**
  * @copyright 2025 Adam (charrondev) Charron
- * @license MIT
  */
 
 import { useState, useRef, useCallback, useLayoutEffect } from "react";

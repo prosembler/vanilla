@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Scheduler\Job;

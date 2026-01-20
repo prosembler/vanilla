@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import { INavigationVariableItem } from "@library/headers/navigationVariables";
 import { IHomeWidgetContainerOptions } from "@library/homeWidget/HomeWidgetContainer.styles";

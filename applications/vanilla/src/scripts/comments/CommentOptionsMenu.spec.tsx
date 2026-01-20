@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <mchiba@higherlogic.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { screen, waitFor, within } from "@testing-library/react";

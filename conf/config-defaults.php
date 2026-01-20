@@ -9,14 +9,14 @@ $Configuration["auditLog"]["enabled"] = true;
 $Configuration["communityManagement"]["triage"]["enabled"] = true;
 
 // Auto-enable some addons.
-$Configuration['EnabledPlugins']['stubcontent'] = true;
-$Configuration['EnabledPlugins']['swagger-ui'] = true;
+//$Configuration['EnabledPlugins']['stubcontent'] = true;
+//$Configuration['EnabledPlugins']['swagger-ui'] = true;
 $Configuration['EnabledApplications']['Dashboard'] = 'dashboard';
 $Configuration['EnabledApplications']['Conversations'] = 'conversations';
 $Configuration['EnabledPlugins']['rich-editor'] = true;
-$Configuration['EnabledPlugins']['FederatedSearch'] = true;
+//$Configuration['EnabledPlugins']['FederatedSearch'] = true;
 $Configuration['EnabledPlugins']['QnA'] = true;
-$Configuration['EnabledPlugins']['ideation'] = true;
+//$Configuration['EnabledPlugins']['ideation'] = true;
 $Configuration['EnabledPlugins']['sitemaps'] = true;
 
 // ImageUpload
@@ -65,15 +65,25 @@ $Configuration['Garden']['Title'] = 'Vanilla';
 $Configuration['Garden']['Domain'] = '';
 $Configuration['Garden']['StripWebRoot'] = false;
 $Configuration['Garden']['AllowSSL'] = true;
-$Configuration['Garden']['ForceSSL'] = true;
+//$Configuration['Garden']['ForceSSL'] = true;
 $Configuration['Garden']['PrivateCommunity'] = false;
 $Configuration['Garden']['Forms']['HoneypotName'] = 'hpt';
 
 // Feature flags
-$Configuration['Feature']['DeferredLegacyScripts']['Enabled'] = true;
-$Configuration["Feature"]["GroupsFollowing"]["Enabled"] = true;
-$Configuration['Feature']['NewAnalytics']['Enabled'] = true;
-$Configuration['Feature']['CustomProfileFields']['Enabled'] = true;
+//$Configuration['Feature']['DeferredLegacyScripts']['Enabled'] = true;
+//$Configuration["Feature"]["GroupsFollowing"]["Enabled"] = true;
+//$Configuration['Feature']['NewAnalytics']['Enabled'] = true;
+//$Configuration['Feature']['CustomProfileFields']['Enabled'] = true;
+$Configuration['Feature']['customLayout']['home']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['discussionList']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['categoryList']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['nestedCategoryList']['Enabled'] = true;
+$Configuration['Feature']['customLayout']['post']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['discussionCategoryPage']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['subcommunityHome']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['knowledgeBase']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['createPost']['Enabled'] = false;
+$Configuration['Feature']['customLayout']['event']['Enabled'] = false;
 $Configuration['Feature']['NewUserManagement']['Enabled'] = true;
 $Configuration['Feature']['SuggestedContent']['Enabled'] = true;
 $Configuration['Feature']['DraftScheduling']['Enabled'] = true;
@@ -142,8 +152,8 @@ $Configuration['Garden']['Profile']['MaxWidth'] = 560;
 $Configuration['Garden']['Thumbnail']['Size'] = 200;
 
 // Appearance.
-$Configuration['Garden']['Theme'] = 'theme-foundation';
-$Configuration['Garden']['MobileTheme'] = 'theme-foundation';
+$Configuration['Garden']['Theme'] = 'keystone';
+$Configuration['Garden']['MobileTheme'] = 'keystone';
 $Configuration['Garden']['Menu']['Sort'] = ['Dashboard', 'Discussions', 'Questions', 'Activity', 'Applicants', 'Conversations', 'User'];
 $Configuration['Garden']['ThemeOptions']['Styles']['Key'] = 'Default';
 $Configuration['Garden']['ThemeOptions']['Styles']['Value'] = '%s_default';

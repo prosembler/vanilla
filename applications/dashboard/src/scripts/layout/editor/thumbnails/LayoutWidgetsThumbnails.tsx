@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 import { layoutThumbnailsClasses } from "@dashboard/layout/editor/thumbnails/LayoutThumbnails.classes";
 import { ILayoutCatalog } from "@dashboard/layout/layoutSettings/LayoutSettings.types";

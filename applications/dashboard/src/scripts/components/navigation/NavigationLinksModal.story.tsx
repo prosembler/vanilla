@@ -1,7 +1,5 @@
 /**
  * @author Dominic Lacaille <dominic.lacaille@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import React, { useState } from "react";

@@ -1,7 +1,5 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { ILoadable, LoadStatus } from "@library/@types/api/core";

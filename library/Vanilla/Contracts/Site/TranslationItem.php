@@ -2,7 +2,6 @@
 /**
  * @author Alexander Kim <alexander.k@vanillaforums.com>
  * @copyright 2010-2018 Vanilla Forums Inc
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Contracts\Site;

@@ -1,7 +1,5 @@
 /**
  * @author Taylor Chance <tchance@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 import React, { ReactNode, useMemo } from "react";
 import { t } from "@vanilla/i18n";

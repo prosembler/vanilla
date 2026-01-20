@@ -2,7 +2,7 @@
     "name": "vanilla/vanilla",
     "description": "Vanilla is a powerfully simple discussion forum you can easily customize to make as unique as your community.",
     "type": "project",
-    "license": "GPL-2.0-only",
+    "license": "AGPL-3.0-only",
     "authors": [
         {
             "name": "Todd Burry",
@@ -22,12 +22,11 @@
         }
     ],
     "config": {
-        "allow-plugins": {
-            "wikimedia/composer-merge-plugin": true
+        "platform": {
+            "php": "8.1"
         }
     },
     "require": {
-        "php": "^8.0",
         "ext-pdo": "*",
         "ext-intl": "*",
         "ext-json": "*",
@@ -36,130 +35,122 @@
         "ext-dom": "*",
         "ext-gd": "*",
         "ext-libxml": "*",
-        "container-interop/container-interop": "^1.1",
-        "delight-im/cookie": "^3.4",
-        "dragonmantank/cron-expression": "^3.0",
-        "fig/event-dispatcher-util": "^1.1",
-        "firebase/php-jwt": "^6.10",
-        "league/html-to-markdown": "^4.10",
-        "league/uri": "^6.7",
+        "ext-readline": "*",
+        "aws/aws-sdk-php": "^3",
+        "bopoda/robots-txt-parser": "^2",
+        "container-interop/container-interop": "^1",
+        "delight-im/cookie": "^3",
+        "dragonmantank/cron-expression": "^3",
+        "fig/event-dispatcher-util": "^1",
+        "filp/whoops": "^2",
+        "firebase/php-jwt": "^6",
+        "jaybizzle/crawler-detect": "^1",
+        "league/html-to-markdown": "^4",
+        "league/uri": "^7",
+        "matthiasmullie/minify": "^1",
         "michelf/php-markdown": "~1.9",
-        "nette/neon": "^3.1",
+        "nette/neon": "^3",
         "pclzip/pclzip": "~2.0",
-        "phpmailer/phpmailer": "^6.5.0",
-        "psr/cache": "^1.0",
-        "psr/event-dispatcher": "^1.0",
+        "phpmailer/phpmailer": "^6",
+        "psr/cache": "^1",
+        "psr/event-dispatcher": "^1",
+        "psr/http-message": "^1",
         "psr/log": "~1.0",
-        "psr/simple-cache": "^1.0",
-        "ramsey/uuid": "^4.7",
-        "smarty/smarty": "^5.1.0",
-        "symfony/cache": "^5.2",
-        "symfony/css-selector": "^4.4",
-        "symfony/polyfill-intl-idn": "^1.12",
-        "symfony/polyfill-php73": "^1.13",
-        "symfony/polyfill-php74": "^1.13",
-        "symfony/polyfill-php80": "^1.16",
-        "symfony/polyfill-php81": "^1.31",
-        "symfony/polyfill-php82": "^1.31",
-        "symfony/polyfill-php83": "^1.31",
-        "symfony/polyfill-php84": "^1.31",
-        "symfony/yaml": "^5.4",
-        "twig/twig": "^3.16",
-        "vanilla/cloud-interops": "^2.1",
-        "vanilla/garden-container": "^4.2.0",
-        "vanilla/garden-http": "^3.0",
-        "vanilla/garden-jsont": "^1.2",
-        "vanilla/garden-password": "^1.3",
-        "vanilla/garden-schema": "^1.16",
-        "vanilla/htmlawed": "~2.0",
-        "vanilla/js-connect-php": "4.0.1",
-        "vanilla/legacy-oauth": "~1.0",
+        "psr/simple-cache": "^1",
+        "psr/container": "*",
+        "ramsey/uuid": "^4",
+        "slim/psr7": "^1",
+        "smarty/smarty": "^5",
+        "symfony/cache": "^5",
+        "symfony/console": "^5.4",
+        "symfony/css-selector": "^4",
+        "symfony/filesystem": "^5.4 || ^6.0",
+        "symfony/lock": "^5",
+        "symfony/polyfill-intl-idn": "^1",
+        "symfony/polyfill-php80": "^1",
+        "symfony/polyfill-php81": "^1",
+        "symfony/polyfill-php82": "^1",
+        "symfony/polyfill-php83": "^1",
+        "symfony/polyfill-php84": "^1",
+        "symfony/process": "*",
+        "symfony/yaml": "^5",
+        "twig/twig": "^3",
+        "vanilla/garden-password": "^1",
+        "vanilla/htmlawed": "^2",
         "vanilla/legacy-passwords": "~1.0",
-        "vanilla/nbbc": "^2.6",
-        "vanilla/safecurl": "~0.9",
-        "webmozart/assert": "^1.9",
-        "webmozart/path-util": "^2.3",
-        "bopoda/robots-txt-parser": "^2.4",
-        "vanilla/garden-hydrate": "^2.2.1",
-        "fakerphp/faker": "^1.19",
-        "symfony/lock": "^5.2",
-        "vanilla/garden-sites": "^2.2.0",
-        "chrome-php/chrome": "^1.10",
-        "filp/whoops": "^2.15",
-        "jaybizzle/crawler-detect": "^1.2",
-        "vanilla/garden-git": "^1.3",
-        "matthiasmullie/minify": "^1.3",
-        "voku/html-min": "^4.0",
-        "voku/simple_html_dom": "4.8.0",
-        "aws/aws-sdk-php": "^3.337"
+        "voku/html-min": "^4",
+        "voku/simple_html_dom": "^4",
+        "webmozart/assert": "^1",
+        "webmozart/path-util": "^2"
     },
     "require-dev": {
         "cache/integration-tests": "dev-master",
+        "chrome-php/chrome": "^1",
         "exussum12/coverage-checker": "~0.10",
-        "johnkary/phpunit-speedtrap": "^3.2",
-        "madewithlove/license-checker": "^0.10",
+        "fakerphp/faker": "^1",
+        "jetbrains/phpstorm-attributes": "^1",
+        "johnkary/phpunit-speedtrap": "^3",
         "mikey179/vfsstream": "~1.6",
-        "nette/robot-loader": "^3.2",
+        "nette/robot-loader": "^3",
         "phpunit/phpunit": "~9.0",
-        "roave/security-advisories": "dev-latest",
-        "symfony/phpunit-bridge": "^5.1",
-        "vimeo/psalm": "^4.0",
-        "wikimedia/composer-merge-plugin": "2.0.1",
-        "jetbrains/phpstorm-attributes": "^1.1"
-    },
-    "require-dev-notes": {
-        "wikimedia/composer-merge-plugin": "Pinned because 2.1.0 introduces a GPL-2 transient dependency"
+        "symfony/phpunit-bridge": "^5",
+        "vimeo/psalm": "^4"
     },
     "autoload": {
         "classmap": [
             "library/core/",
             "library/deprecated/",
             "library/database/",
-            "library/setup/"
+            "library/setup/",
+            "library/legacy-oauth/OAuth.php"
         ],
         "files": [
             "library/core/functions.error.php",
             "library/core/functions.framework.php",
             "library/core/functions.general.php",
             "library/core/functions.compatibility.php",
-            "library/deprecated/functions.deprecated.php"
+            "library/deprecated/functions.deprecated.php",
+            "library/js-connect-php/src/functions.compat.php"
         ],
         "psr-4": {
             "Vanilla\\": "library/Vanilla",
-            "Garden\\": "library/Garden"
+            "Vanilla\\Cli\\": "cli/src",
+            "Vanilla\\CloudInterops\\": "library/cloud-interops/Vanilla/CloudInterops",
+            "Vanilla\\JsConnect\\": "library/js-connect-php/src",
+            "Garden\\": "library/Garden",
+            "Garden\\Container\\": "library/garden-container/src",
+            "Garden\\Git\\": "library/garden-git/src",
+            "Garden\\Http\\": "library/garden-http/src",
+            "Garden\\Hydrate\\": "library/garden-hydrate/src",
+            "Garden\\JSON\\": "library/garden-jsont/src",
+            "Garden\\SafeCurl\\": "library/safecurl/src",
+            "Garden\\Schema\\": "library/garden-schema/src",
+            "Garden\\Sites\\": "library/garden-sites/src/",
+            "Garden\\Utils\\": "library/garden-utils/src",
+            "Nbbc\\": "library/nbbc/src"
         }
     },
     "scripts": {
-        "pre-install-cmd": "Vanilla\\Setup\\ComposerHelper::preUpdate",
-        "pre-update-cmd": "Vanilla\\Setup\\ComposerHelper::preUpdate",
-        "post-install-cmd": "Vanilla\\Setup\\ComposerHelper::postUpdate",
-        "lint-diff": "./.circleci/scripts/diff-standards.sh"
     },
     "autoload-dev": {
         "psr-4": {
             "VanillaTests\\": "tests",
             "VanillaTests\\Fixtures\\": [
-                "tests\\fixtures\\src",
-                "tests\\fixtures\\"
+                "tests/fixtures/src",
+                "tests/fixtures"
             ],
             "GardenTests\\": "tests",
-            "GardenTests\\Fixtures\\": "tests\\fixtures\\src"
+            "GardenTests\\Fixtures\\": "tests/fixtures/src",
+            "Garden\\Container\\Tests\\": "library/garden-container/tests",
+            "Garden\\Git\\Tests\\": "library/garden-git/tests",
+            "Garden\\SafeCurl\\Tests\\": "library/safecurl/tests",
+            "Garden\\Schema\\Tests\\": "library/garden-schema/tests",
+            "Garden\\Sites\\Tests\\": "library/garden-sites/tests/",
+            "Garden\\Utils\\Tests\\": "library/garden-utils/tests",
+            "Nbbc\\Tests\\": "library/nbbc/tests"
         }
     },
-    "extra": {
-        "merge-plugin": {
-            "include": [
-                "addons/*/composer.json",
-                "plugins/*/composer.json",
-                "cli/composer.json"
-            ],
-            "recurse": false,
-            "replace": false,
-            "ignore-duplicates": false,
-            "merge-dev": false,
-            "merge-extra": false,
-            "merge-extra-deep": false,
-            "merge-scripts": false
-        }
-    }
+    "bin": [
+        "cli/bin/vnla"
+    ]
 }

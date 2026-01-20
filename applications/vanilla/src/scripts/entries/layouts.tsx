@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { registerLayoutPage } from "@library/features/Layout/LayoutPage.registry";

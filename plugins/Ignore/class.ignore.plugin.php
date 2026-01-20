@@ -2,7 +2,6 @@
 /**
  * @author Tim Gunter <tim@vanillaforums.com>
  * @copyright 2009-2022 Vanilla Forums, Inc
- * @license GPL-2.0-only
  *
  * This plugin allows users to maintain an ignore list that filters out other
  * users' comments.

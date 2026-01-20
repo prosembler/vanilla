@@ -1,7 +1,6 @@
 <?php
 /**
  * @copyright 2008-2022 Vanilla Forums, Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\Forum\Widgets;

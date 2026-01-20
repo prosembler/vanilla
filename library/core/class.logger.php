@@ -2,8 +2,6 @@
 /**
  * Logger.
  *
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.2
  */
@@ -75,7 +73,7 @@ class Logger
      * @param string $level One of the **Logger::*** constants.
      * @param callable|null $filter Signature: (int $level, string $message, array $context)
      */
-    public static function addLogger(LoggerInterface $logger, $level = null, callable $filter = null)
+    public static function addLogger(LoggerInterface $logger, $level = null, ?callable $filter = null)
     {
         static::getLogger()->addLogger($logger, $level, $filter);
     }

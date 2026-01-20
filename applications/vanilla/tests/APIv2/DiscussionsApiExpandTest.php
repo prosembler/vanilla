@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Alexander Kim <alexander.k@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\APIv2;

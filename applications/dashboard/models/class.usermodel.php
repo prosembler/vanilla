@@ -2,8 +2,6 @@
 /**
  * User model.
  *
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Dashboard
  * @since 2.0
  */
@@ -223,7 +221,7 @@ class UserModel extends Gdn_Model implements
      * @throws ContainerException
      * @throws NotFoundException
      */
-    public function __construct(EventManager $eventManager = null, Gdn_Validation $validation = null)
+    public function __construct(?EventManager $eventManager = null, ?Gdn_Validation $validation = null)
     {
         parent::__construct("User", $validation);
 

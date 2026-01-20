@@ -1,7 +1,5 @@
 /**
  * @author Adam Charron <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { QueryObserverResult } from "@tanstack/react-query";

@@ -1,7 +1,6 @@
 <?php
 /**
  * @copyright 2009-2019 Vanilla Forums, Inc
- * @license http://www.opensource.org/licenses/gpl-2.0.php GPL
  */
 
 use Garden\Schema\ValidationException;

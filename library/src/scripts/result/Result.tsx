@@ -1,7 +1,5 @@
 /**
  * @author Stéphane LaFlèche <stephane.l@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import React from "react";

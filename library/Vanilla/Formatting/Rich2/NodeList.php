@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Andrew Keller <akeller@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Formatting\Rich2;

@@ -1,7 +1,5 @@
 /**
  * @author Isis Graziatto <igraziatto@higherlogic.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { IHomeWidgetContainerOptions } from "@library/homeWidget/HomeWidgetContainer.styles";

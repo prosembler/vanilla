@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Gary Pomerant <gpomerant@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license MIT
  */
 
 namespace Vanilla\Forum\Layout\Middleware;

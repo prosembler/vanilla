@@ -2,7 +2,6 @@
 /**
  * @author Pavel Goncharov <pgoncharov@higherlopic.com>
  * @copyright 2009-2022 Higher Logic
- * @license Proprietary
  */
 
 namespace Vanilla\Dashboard\Models;

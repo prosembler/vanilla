@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Garden\Web;
@@ -475,7 +473,7 @@ class Data implements \JsonSerializable, \ArrayAccess, \Countable, \IteratorAggr
 
         // Handle pagination.
         if ($paging) {
-            $pagingUri = \League\Uri\Http::createFromString($paging["urlFormat"]);
+            $pagingUri = \League\Uri\Http::new($paging["urlFormat"]);
 
             if ($ext = $this->getMeta("extension")) {
                 $pagingUri = $pagingUri->withPath("{$pagingUri->getPath()}.{$ext}");

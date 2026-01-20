@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 export const mockConversationArray = [

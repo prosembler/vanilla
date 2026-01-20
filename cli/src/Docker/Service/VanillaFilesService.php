@@ -1,8 +1,6 @@
 <?php
 /**
  * @author David Barbier <dbarbier@higherlogic.com>
- * @copyright 2009-2025 Higher Logic.
- * @license Proprietary
  */
 
 namespace Vanilla\Cli\Docker\Service;

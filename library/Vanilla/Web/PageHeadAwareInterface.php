@@ -2,7 +2,6 @@
 /**
  * @author Pavel Goncharov <pgoncharov@higherlogic.com>
  * @copyright 2009-2022 Higher Logic.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Web;

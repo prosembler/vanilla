@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Olivier Lamy-Canuel <olamy-canuel@higherlogic.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\Library\Vanilla\Formatting;

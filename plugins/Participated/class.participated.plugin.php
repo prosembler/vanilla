@@ -3,8 +3,6 @@
 }
 /**
  * @author Tim Gunter <tim@vanillaforums.com>
- * @copyright 2009-2017 Vanilla Forums Inc.
- * @license GPLv2
  */
 use Garden\Container\Container;
 use Garden\Container\Reference;

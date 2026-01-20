@@ -2,8 +2,6 @@
 // phpcs:ignoreFile
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 if (!function_exists("addActivity")) {

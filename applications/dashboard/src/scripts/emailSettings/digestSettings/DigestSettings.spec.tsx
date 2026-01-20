@@ -1,7 +1,5 @@
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { render, screen, act, fireEvent, within, RenderResult } from "@testing-library/react";

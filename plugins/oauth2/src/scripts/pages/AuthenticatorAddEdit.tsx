@@ -1,7 +1,5 @@
 /**
  * @author Isis Graziatto <isis.g@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { DashboardFormGroup } from "@dashboard/forms/DashboardFormGroup";

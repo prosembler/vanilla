@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla;
@@ -11,6 +9,7 @@ use Garden\Container\Container;
 use Garden\EventManager;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
+use Vanilla\Logging\LogEntry;
 use Vanilla\Utility\ArrayUtils;
 use Vanilla\Utility\DebugUtils;
 use Vanilla\Utility\PhpClassParsed;
@@ -923,11 +922,11 @@ class AddonManager implements LoggerAwareInterface
      * Lookup the path of an asset.
      *
      * @param string $subpath The subpath of the asset, relative an addon root.
-     * @param Addon $addon The addon that should contain the asset.
+     * @param ?Addon $addon The addon that should contain the asset.
      * @param bool $mustExist Whether or not the asset must exist in the addon.
      * @return string
      */
-    public function lookupAsset($subpath, Addon $addon = null, $mustExist = true)
+    public function lookupAsset($subpath, ?Addon $addon = null, $mustExist = true)
     {
         $subpath = "/" . ltrim($subpath, "\\/");
 
@@ -1402,8 +1401,10 @@ class AddonManager implements LoggerAwareInterface
      */
     private function logAddonWarning(string $message)
     {
-        trigger_error($message, E_USER_WARNING);
-        $this->logger->critical($message);
+        //trigger_error($message, E_USER_WARNING);
+        if (!empty($this->logger)) {
+            $this->logger->critical($message);
+        }
     }
 
     /**

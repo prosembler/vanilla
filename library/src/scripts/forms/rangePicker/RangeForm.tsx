@@ -1,7 +1,5 @@
 /**
  * @author Maneesh Chiba <maneesh.chiba@vanillaforums.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 import { AutoComplete, FormGroup, FormGroupInput, FormGroupLabel } from "@vanilla/ui";
 import DayPicker from "react-day-picker";

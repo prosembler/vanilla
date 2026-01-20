@@ -2,7 +2,6 @@
 
 /**
  * @copyright 2010-2017 Vanilla Forums Inc
- * @license Proprietary
  */
 
 use Symfony\Component\Yaml\Yaml;

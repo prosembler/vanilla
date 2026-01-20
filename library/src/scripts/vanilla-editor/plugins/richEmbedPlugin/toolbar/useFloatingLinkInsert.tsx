@@ -1,7 +1,5 @@
 /**
  * @author Mihran Abrahamian <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { useFloatingLinkEscape } from "@library/vanilla-editor/plugins/richEmbedPlugin/toolbar/useFloatingLinkEscape";

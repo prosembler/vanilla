@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import apiv2 from "@library/apiv2";
 import { t } from "@library/utility/appUtils";

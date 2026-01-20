@@ -5,8 +5,6 @@
  * @author Mark O'Sullivan <markm@vanillaforums.com>
  * @author Todd Burry <todd@vanillaforums.com>
  * @author Tim Gunter <tim@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */
@@ -85,10 +83,10 @@ class Gdn_PluginManager extends Gdn_Pluggable implements ContainerInterface
     /**
      * Initialize a new instance of the {@link Gdn_PluginManager} class.
      *
-     * @param AddonManager $addonManager The addon manager that manages all of the addons.
-     * @param EventManager $eventManager The event manager that handles all plugin events.
+     * @param ?AddonManager $addonManager The addon manager that manages all of the addons.
+     * @param ?EventManager $eventManager The event manager that handles all plugin events.
      */
-    public function __construct(AddonManager $addonManager = null, EventManager $eventManager = null)
+    public function __construct(?AddonManager $addonManager = null, ?EventManager $eventManager = null)
     {
         parent::__construct();
         $this->addonManager = $addonManager;

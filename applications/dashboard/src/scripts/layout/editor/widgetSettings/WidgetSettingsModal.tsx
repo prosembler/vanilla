@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import React, { ComponentProps, useState } from "react";

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Mark O'Sullivan <markm@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 use Garden\EventManager;
@@ -99,10 +97,10 @@ class Gdn_Model extends Gdn_Pluggable
      *
      * @param string $name Optionally define the name of the table that this model represents.
      * You can also explicitly set this value with $this->Name.
-     * @param Gdn_Validation $validation The validation dependency.
+     * @param ?Gdn_Validation $validation The validation dependency.
      * If a validation object is not passed in the constructor then one will be created.
      */
-    public function __construct($name = "", Gdn_Validation $validation = null)
+    public function __construct($name = "", ?Gdn_Validation $validation = null)
     {
         if ($name == "") {
             $name = get_class($this);

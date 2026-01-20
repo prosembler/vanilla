@@ -2,7 +2,6 @@
 
 /**
  * @copyright 2009-2024=5 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Dashboard\AutomationRules\Triggers;

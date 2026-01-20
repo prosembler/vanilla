@@ -1,7 +1,6 @@
 /**
  * @author Daisy Barrette
  * @copyright 2009-2025
- * @license Proprietary
  */
 
 import { loaderClasses } from "@library/loaders/loaderStyles";

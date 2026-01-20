@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license Proprietary
  */
 import { useLocaleInfo } from "./LocaleProvider";
 import { translate } from "./translationStore";

@@ -1,7 +1,5 @@
 /**
  * @author Dominic Lacaille <dominic.lacaille@vanillaforums.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 import { DashboardTitleBarClasses } from "@dashboard/components/DashboardTitleBar.classes";
 import type { DashboardMenusApi } from "@dashboard/DashboardMenusApi";

@@ -2,7 +2,7 @@
     "name": "vanilla/cli",
     "description": "Setup & scripting utilities for Vanilla",
     "type": "project",
-    "license": "GPL-2.0-only",
+    "license": "AGPL-3.0-only",
     "authors": [
         {
             "name": "Adam Charron",

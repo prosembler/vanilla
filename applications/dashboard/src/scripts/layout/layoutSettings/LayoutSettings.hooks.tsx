@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { LayoutOverviewRoute, LegacyLayoutsRoute } from "@dashboard/appearance/routes/appearanceRoutes";

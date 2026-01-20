@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 import { render, screen, act, RenderResult, fireEvent, cleanup } from "@testing-library/react";
 import SelectCommentStatus from "@library/features/discussions/filters/SelectCommentStatus";

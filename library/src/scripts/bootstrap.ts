@@ -1,8 +1,6 @@
 /**
  * Primary bootstrapping of the frontend JS. This entrypoint should be the last once executed.
  *
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 window.global ||= window;

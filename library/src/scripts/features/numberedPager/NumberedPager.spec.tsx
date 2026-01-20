@@ -1,7 +1,6 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
  * @copyright 2009-2022 Vanilla Forum Inc.
- * @license Proprietary
  */
 
 import React from "react";

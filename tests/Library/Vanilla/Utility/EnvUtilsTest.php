@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Adam Charron <acharron@higherlogic.com>
- * @copyright 2009-2025 Higher Logic LLC
- * @license Proprietary
  */
 
 namespace VanillaTests\Library\Vanilla\Utility;

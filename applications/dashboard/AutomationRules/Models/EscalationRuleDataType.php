@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Pavel Goncharov <pgoncharov@higherlogic.com>>
- * @copyright 2009-2024 Higher Logic Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Dashboard\AutomationRules\Models;

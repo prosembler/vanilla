@@ -2,7 +2,6 @@
 /**
  * @author David Barbier <dbarbier@higherlogic.com>
  * @copyright 2009-2022 Higher Logic.
- * @license Proprietary
  */
 
 namespace Vanilla\Dashboard;

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Pavel Goncharov <pgoncharov@higherlogic.com>
- * @copyright 2023-2023 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\APIv0;

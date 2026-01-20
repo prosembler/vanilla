@@ -2,8 +2,6 @@
 
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2022 Higher Logic LLC.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Models;

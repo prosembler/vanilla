@@ -2,7 +2,6 @@
 /**
  * @author David Barbier <david.barbier@vanillaforums.com>
  * @copyright 2008-2020 Vanilla Forums, Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Community;

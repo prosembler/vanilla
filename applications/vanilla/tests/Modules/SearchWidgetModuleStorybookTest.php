@@ -2,7 +2,6 @@
 /**
  * @author Raphaël Bergina <raphael.bergina@vanillaforums.com>
  * @copyright 2008-2021 Vanilla Forums, Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\Forum\Modules;

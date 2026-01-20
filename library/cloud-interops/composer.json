@@ -1,0 +1,14 @@
+{
+  "name": "vanilla/cloud-interops",
+  "description": "Provides Vanilla Cloud contracts",
+  "type": "library",
+  "license": "proprietary",
+  "require": {
+    "php": ">=7.2.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Vanilla\\CloudInterops\\": "Vanilla/CloudInterops"
+    }
+  }
+}

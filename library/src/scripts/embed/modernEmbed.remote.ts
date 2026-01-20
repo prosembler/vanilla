@@ -2,8 +2,6 @@
  * This file contains code for the modern embed that runs on an external site, outside of the iframe.
  *
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { EmbedEvent, EmbedScrollEvent } from "./embedEvents";

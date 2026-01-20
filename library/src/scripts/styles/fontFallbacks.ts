@@ -1,6 +1,5 @@
 /**
  * @copyright 2020 Adam (charrondev) Charron
- * @license Proprietary
  */
 
 export const fontFallbacks = [

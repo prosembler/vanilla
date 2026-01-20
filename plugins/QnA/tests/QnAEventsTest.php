@@ -1,8 +1,6 @@
 <?php
 /**
  * @author David Barbier <david.barbier@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license GPLv2
  */
 
 namespace VanillaTests\QnA;

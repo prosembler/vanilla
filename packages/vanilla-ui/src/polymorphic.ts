@@ -1,8 +1,6 @@
 /**
  * Adapted from https://github.com/reach/reach-ui/blob/develop/packages/utils/src/polymorphic.ts
  * @author Dominic Lacaille <dominic.lacaille@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { ElementType } from "react";

@@ -1,7 +1,5 @@
 /**
  * @author Daisy Barrette <dbarrette@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 import { t } from "@vanilla/i18n";
 import CheckboxGroup from "@library/forms/CheckboxGroup";

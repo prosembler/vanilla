@@ -1,6 +1,5 @@
 <?php
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
  * @license GNU GPLv2 http://www.opensource.org/licenses/gpl-2.0.php
  */
 

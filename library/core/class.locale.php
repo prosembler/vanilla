@@ -3,8 +3,6 @@
  * Gdn_Locale.
  *
  * @author Mark O'Sullivan <mark@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */
@@ -103,7 +101,7 @@ class Gdn_Locale extends Gdn_Pluggable implements LocaleInterface
      * @param AddonManager|null $addonManager
      * @param ConfigurationInterface $config
      */
-    public function __construct($localeName, AddonManager $addonManager = null, ConfigurationInterface $config)
+    public function __construct($localeName, ?AddonManager $addonManager, ConfigurationInterface $config)
     {
         parent::__construct();
         $this->ClassName = __CLASS__;

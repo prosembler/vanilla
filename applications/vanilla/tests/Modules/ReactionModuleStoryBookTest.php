@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license GPLv2
  */
 
 namespace VanillaTests\Forum\Modules;

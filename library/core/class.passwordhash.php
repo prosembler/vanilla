@@ -4,8 +4,6 @@
  *
  * @author Todd Burry <todd@vanillaforums.com>
  * @author Lincoln Russell <lincoln@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Core
  * @since 2.0
  */
@@ -95,7 +93,7 @@ class Gdn_PasswordHash
                     "entry/passwordrequest" .
                         (Gdn::request()->get("display") ? "?display=" . urlencode(Gdn::request()->get("display")) : "")
                 );
-                $messageReset = 'You need to reset your password. 
+                $messageReset = 'You need to reset your password.
                 This is most likely because an administrator recently changed your account information.
                 Click <a href="%s">here</a> to reset your password.';
                 throw new Gdn_SanitizedUserException(

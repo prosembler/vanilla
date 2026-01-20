@@ -1,8 +1,6 @@
 /* eslint-disable no-console */
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { css } from "@emotion/css";

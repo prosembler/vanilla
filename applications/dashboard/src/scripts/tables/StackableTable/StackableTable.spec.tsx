@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { StackableTableColumnsConfig, adjustColumnsVisibility } from "@dashboard/tables/StackableTable/StackableTable";

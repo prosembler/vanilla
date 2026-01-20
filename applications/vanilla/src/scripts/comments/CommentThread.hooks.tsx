@@ -1,7 +1,5 @@
 /**
  * @author Mihran Abrahamian <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import type { CommentThreadSortOption } from "@dashboard/@types/api/comment";

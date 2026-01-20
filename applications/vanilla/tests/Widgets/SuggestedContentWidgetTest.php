@@ -1,8 +1,6 @@
 <?php
 /**
  * @author David Barbier <dbarbier@higtherlogic.com>
- * @copyright 2009-2025 Higher Logic Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\Forum\Widgets;

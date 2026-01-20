@@ -1,7 +1,5 @@
 /**
  * @author Isis Graziatto <igraziatto@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { DashboardMenusApi, hasGroupLinkChildren } from "@dashboard/DashboardMenusApi";

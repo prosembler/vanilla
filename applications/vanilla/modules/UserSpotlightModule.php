@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Hovhannes Hambardzumyan <hovhannes.hambardzumyan@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Community;

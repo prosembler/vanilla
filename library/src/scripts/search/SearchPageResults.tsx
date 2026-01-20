@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { LoadStatus } from "@library/@types/api/core";

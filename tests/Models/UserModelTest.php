@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Models;
@@ -651,7 +649,7 @@ class UserModelTest extends SiteTestCase
         $user = $this->userModel->getID($userID, DATASET_TYPE_ARRAY);
         $this->userModel->sendWelcomeEmail($userID, $user["Password"], "Add");
         $email = $this->assertEmailSentTo($user["Email"]);
-        parse_str(Http::createFromString($email->template->getButtonUrl())->getQuery(), $query);
+        parse_str(Http::new($email->template->getButtonUrl())->getQuery(), $query);
         $this->assertArraySubsetRecursive(
             [
                 "vn_medium" => "email",

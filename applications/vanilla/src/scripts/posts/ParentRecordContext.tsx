@@ -1,7 +1,5 @@
 /**
  * @author Daisy Barrette <dbarrette@higherlogic.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { IGetEditPostResponse } from "@vanilla/addon-vanilla/createPost/CreatePostFormAsset.hooks";

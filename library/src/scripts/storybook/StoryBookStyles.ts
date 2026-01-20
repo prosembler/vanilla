@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import { styleFactory, variableFactory, DEBUG_STYLES } from "@library/styles/styleUtils";
 import { useThemeCache } from "@library/styles/themeCache";

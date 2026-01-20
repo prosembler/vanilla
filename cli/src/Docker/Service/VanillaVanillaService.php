@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Cli\Docker\Service;
@@ -91,15 +89,15 @@ class VanillaVanillaService extends AbstractService
         return [
             // Typically captcha isn't configured on localhost.
             "Garden.Registration.SkipCaptcha" => true,
-            "EnabledPlugins.themingapi" => true,
+            "EnabledPlugins.themingapi" => false,
 
             // Bunch of feature flags to enable.
-            "Feature.CommunityManagementBeta.Enabled" => true,
-            "Feature.customLayout.discussionList.Enabled" => true,
-            "Feature.customLayout.home.Enabled" => true,
-            "Feature.customLayout.categoryList.Enabled" => true,
-            "Feature.customLayout.post.Enabled" => true,
-            "Feature.layoutEditor.discussionThread.Enabled" => true,
+            "Feature.CommunityManagementBeta.Enabled" => false,
+            "Feature.customLayout.discussionList.Enabled" => false,
+            "Feature.customLayout.home.Enabled" => false,
+            "Feature.customLayout.categoryList.Enabled" => false,
+            "Feature.customLayout.post.Enabled" => false,
+            "Feature.layoutEditor.discussionThread.Enabled" => false,
             "Feature.escalations.Enabled" => true,
             "Feature.CustomProfileFields.Enabled" => true,
             "Feature.discussionSiteMaps.Enabled" => true,

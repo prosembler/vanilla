@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license Proprietary
  */
 import apiv2 from "@library/apiv2";
 import { getMeta, getSiteSection, siteUrl } from "@library/utility/appUtils";

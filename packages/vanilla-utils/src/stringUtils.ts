@@ -1,8 +1,6 @@
 /**
  * Utilities related to strings.
  *
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import isPlainObject from "lodash-es/isPlainObject";

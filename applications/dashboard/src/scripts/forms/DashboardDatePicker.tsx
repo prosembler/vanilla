@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 import DatePicker from "@library/forms/DatePicker";
 import InputBlock from "@library/forms/InputBlock";

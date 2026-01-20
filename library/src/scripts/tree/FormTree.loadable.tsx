@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { formTreeClasses } from "@library/tree/FormTree.classes";

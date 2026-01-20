@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { ISearchForm, ISearchResult, ISearchResponse } from "@library/search/searchTypes";

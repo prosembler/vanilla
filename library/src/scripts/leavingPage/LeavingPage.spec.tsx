@@ -1,5 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
  * @license Proprietary */
 
 import React from "react";

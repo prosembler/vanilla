@@ -1,7 +1,5 @@
 /**
  * @author Taylor Chance <tchance@higherlogic.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { createMockApi } from "@library/notificationPreferences/fixtures/NotificationPreferences.fixtures";

@@ -2,8 +2,6 @@
 
 /**
  * @author David Barbier <dbarbier@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\AutomationRules\Triggers;

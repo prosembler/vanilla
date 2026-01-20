@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { dateRangeToString, dateStringInUrlToDateRange } from "@library/search/SearchUtils";

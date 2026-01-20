@@ -2,7 +2,6 @@
 /**
  * @author Pavel Goncharov <pgoncharov@higherlogic.com>
  * @copyright 2022-2022 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Web\JsInterpop;

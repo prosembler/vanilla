@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 import { BorderType } from "@library/styles/styleHelpersBorders";
 import { ImageSourceSet } from "@library/utility/appUtils";

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\Forum\Widgets;

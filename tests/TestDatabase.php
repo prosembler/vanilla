@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests;
@@ -20,7 +18,7 @@ class TestDatabase extends \Gdn_Database
      * @param PDO|null $pdo
      * @psalm-suppress UndefinedConstant
      */
-    public function __construct(PDO $pdo = null)
+    public function __construct(?PDO $pdo = null)
     {
         $config = [
             "Engine" => "MySQL",

@@ -2,7 +2,6 @@
 /**
  * @author Pavel Goncharov <pgoncharov@higherlogic.com>
  * @copyright 2009-2021 Higher Logic.
- * @license Proprietary
  */
 
 namespace VanillaTests\Addons\JsConnect;

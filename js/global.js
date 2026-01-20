@@ -1,8 +1,6 @@
 /**
  * Vanilla's legacy javascript core.
  *
- * @copyright 2009-2018 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 // Global vanilla library function.

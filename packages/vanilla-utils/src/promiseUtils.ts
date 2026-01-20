@@ -1,8 +1,6 @@
 /**
  * Utility functions related to promises/async.
  *
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 type NormalCallback = (...args: any[]) => any;

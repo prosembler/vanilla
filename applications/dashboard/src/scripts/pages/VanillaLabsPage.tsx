@@ -1,7 +1,5 @@
 /**
  * @author Adam Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license gpl-2.0-only
  */
 
 import { DashboardHeaderBlock } from "@dashboard/components/DashboardHeaderBlock";
@@ -28,8 +26,6 @@ export function VanillaLabsPage() {
                     {VanillaLabsPage.extraLabComponents.map((ComponentName, index) => {
                         return <ComponentName key={index} />;
                     })}
-                    <SentimentAnalysisLabItem />
-                    <AiSuggestedAnswersLabItem />
                     <NewAutomationRulesLabItem />
                     <NewEmbedSystemLabItem />
                 </AddonList>

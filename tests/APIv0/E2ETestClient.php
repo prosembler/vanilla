@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace VanillaTests\APIv0;
@@ -434,7 +432,7 @@ SQL
             }
         }
 
-        $uri = Http::createFromString($request->getUrl());
+        $uri = Http::new($request->getUrl());
 
         if (str_ends_with($uri->getPath(), ".json")) {
             // What a horrific bug. I still would rather not need to configure nginx for a couple old tests

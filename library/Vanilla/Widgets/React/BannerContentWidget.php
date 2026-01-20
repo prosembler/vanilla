@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Mihran Abrahamian <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Vanilla\Widgets\React;

@@ -2,8 +2,6 @@
 /**
  * @author Todd Burry <todd@vanillaforums.com>
  * @author Patrick Desjardins <patrick.d@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Library\Core;

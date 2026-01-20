@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPLv2
  */
 
 use Garden\Schema\Schema;

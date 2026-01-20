@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 import InputBlock from "@library/forms/InputBlock";
 import { DurationPicker, DurationPickerValue } from "@library/forms/durationPicker/DurationPicker";

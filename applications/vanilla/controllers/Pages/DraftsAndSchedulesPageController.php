@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Forum\Controllers\Pages;

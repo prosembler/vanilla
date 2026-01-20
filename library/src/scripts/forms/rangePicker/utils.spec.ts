@@ -1,7 +1,5 @@
 /**
  * @author Dominic Lacaille <dominic.lacaille@vanillaforums.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  *
  * Note: These tests use relative dates (with no timezone) to test that everything behaves properly
  * in different timezones. In order to test with a specific timezone, run tests with TZ={timezone}.

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace Garden;
@@ -53,7 +51,7 @@ class EventManager implements EventDispatcherInterface, ListenerProviderInterfac
      *
      * @param ContainerInterface|null $container The container used to fetch lazy classes.
      */
-    public function __construct(ContainerInterface $container = null)
+    public function __construct(?ContainerInterface $container = null)
     {
         $this->container = $container;
     }

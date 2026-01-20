@@ -7,7 +7,6 @@
  *
  * @author Becky Van Bussel <becky@vanillaforums.com>
  * @copyright 2016 Vanilla Forums, Inc
- * @license http://www.opensource.org/licenses/gpl-2.0.php GPL
  * @since 2.2
  */
 trait StaticInitializer

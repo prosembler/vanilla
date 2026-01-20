@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2023 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\Forum\Digest;

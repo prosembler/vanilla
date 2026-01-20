@@ -1,7 +1,5 @@
 <?php
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Library\Vanilla\Utility;
@@ -185,7 +183,7 @@ class UrlUtilsTest extends TestCase
      */
     public function testReplaceQuery(string $query, array $replace, string $expected): void
     {
-        $uri = Http::createFromString("https://example.com")->withQuery($query);
+        $uri = Http::new("https://example.com")->withQuery($query);
 
         $result = UrlUtils::replaceQuery($uri, $replace);
         $this->assertSame($expected, $result->getQuery());
@@ -212,7 +210,7 @@ class UrlUtilsTest extends TestCase
      */
     public function testNormalizeEncoding(string $url, string $expected): void
     {
-        $fixed = (string) UrlUtils::normalizeEncoding(Http::createFromString($url));
+        $fixed = (string) UrlUtils::normalizeEncoding(Http::new($url));
         $this->assertSame($expected, $fixed);
     }
 

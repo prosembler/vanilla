@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Raphaël Bergina <rbergina@higherlogic.com>
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace Vanilla\QnA\Models;

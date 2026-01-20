@@ -3,8 +3,6 @@ import { useEffect, useState } from "react";
 import { useInterval } from "@vanilla/react-utils";
 
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 interface ITranslations {

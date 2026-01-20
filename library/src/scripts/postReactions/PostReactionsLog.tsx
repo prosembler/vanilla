@@ -1,7 +1,6 @@
 /**
  * @author Jenny Seburn <jseburn@higherlogic.com>
  * @copyright Vanilla Forum Inc. 2009-2024
- * @license Proprietary
  */
 
 import { IReaction } from "@dashboard/@types/api/reaction";

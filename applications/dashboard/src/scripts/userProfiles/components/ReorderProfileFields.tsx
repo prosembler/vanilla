@@ -1,7 +1,5 @@
 /**
  * @author Mihran Abrahamian <mihran.abrahamian@vanillaforums.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 import Button from "@library/forms/Button";
 import { ButtonTypes } from "@library/forms/buttonTypes";

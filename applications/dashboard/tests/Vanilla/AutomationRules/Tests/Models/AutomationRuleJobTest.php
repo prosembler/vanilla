@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\AutomationRules;

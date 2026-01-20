@@ -1,7 +1,5 @@
 /**
  * @author Adam (charrondev) Charron <adam.c@vanillaforums.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import React, { useCallback, useEffect, useMemo, useRef } from "react";

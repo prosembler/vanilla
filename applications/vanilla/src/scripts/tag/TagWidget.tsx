@@ -1,7 +1,5 @@
 /**
  * @author Isis Graziatto <igraziatto@higherlogic.com>
- * @copyright 2009-2022 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import { ITag } from "@library/features/tags/TagsReducer";

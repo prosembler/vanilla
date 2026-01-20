@@ -2,8 +2,6 @@
 /**
  * Dashboard database structure.
  *
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Dashboard
  * @since 2.0
  */
@@ -1490,18 +1488,18 @@ Gdn::config()->removeFromConfig($LEGACYADDON);
 // Default configs for new sites.
 if (!Gdn::config()->get("Garden.Installed")) {
     Gdn::config()->saveToConfig([
-        "Feature.customLayout.home.Enabled" => true,
-        "Feature.customLayout.discussionList.Enabled" => true,
-        "Feature.customLayout.categoryList.Enabled" => true,
-        "Feature.customLayout.nestedCategoryList.Enabled" => true,
-        "Feature.customLayout.post.Enabled" => false,
-        "Feature.customLayout.discussionCategoryPage.Enabled" => true,
-        "Feature.customLayout.subcommunityHome.Enabled" => true,
-        "Feature.customLayout.knowledgeBase.Enabled" => true,
-        "Feature.CommunityManagementBeta.Enabled" => true,
-        "Feature.customLayout.createPost.Enabled" => true,
-        "Feature.customLayout.event.Enabled" => true,
-        "Feature.newCommunityDrafts.Enabled" => true,
+        //"Feature.customLayout.home.Enabled" => true,
+        //"Feature.customLayout.discussionList.Enabled" => true,
+        //"Feature.customLayout.categoryList.Enabled" => true,
+        //"Feature.customLayout.nestedCategoryList.Enabled" => true,
+        //"Feature.customLayout.post.Enabled" => false,
+        //"Feature.customLayout.discussionCategoryPage.Enabled" => true,
+        //"Feature.customLayout.subcommunityHome.Enabled" => true,
+        //"Feature.customLayout.knowledgeBase.Enabled" => true,
+        //"Feature.CommunityManagementBeta.Enabled" => true,
+        //"Feature.customLayout.createPost.Enabled" => true,
+        //"Feature.customLayout.event.Enabled" => true,
+        //"Feature.newCommunityDrafts.Enabled" => true,
         "RichEditor.Quote.Enable" => false,
     ]);
 }

@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 import { RefObject, useState, useLayoutEffect, MutableRefObject, useMemo, useRef, useEffect } from "react";

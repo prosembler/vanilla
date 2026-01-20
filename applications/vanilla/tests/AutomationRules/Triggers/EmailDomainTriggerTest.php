@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Sooraj Francis <sfrancis@higherlogic.com>
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 namespace AutomationRules\Triggers;
@@ -314,7 +312,7 @@ class EmailDomainTriggerTest extends SiteTestCase
             $userID = $r->data("UserID");
 
             // The user has registered. Let's simulate clicking on the confirmation email.
-            $emailUrl = Http::createFromString($welcome->template->getButtonUrl());
+            $emailUrl = Http::new($welcome->template->getButtonUrl());
             $this->assertStringContainsString("/entry/emailconfirm", $emailUrl->getPath());
 
             $r2 = $this->bessy()->get($welcome->template->getButtonUrl(), [], []);

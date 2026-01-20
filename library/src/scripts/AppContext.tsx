@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2024 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import { DiscussionCheckboxProvider } from "@library/features/discussions/DiscussionCheckboxContext";
 import { DeviceProvider } from "@library/layout/DeviceContext";

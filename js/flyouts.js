@@ -1,8 +1,6 @@
 /**
  * Legacy flyout code extracted from global.js
  *
- * @copyright 2009-2018 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 /**

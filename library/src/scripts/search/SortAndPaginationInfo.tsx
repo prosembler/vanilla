@@ -1,6 +1,4 @@
 /**
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 import SelectBox, { ISelectBoxItem, ISelectBoxProps } from "@library/forms/select/SelectBox";
 import { ILinkPages } from "@library/navigation/SimplePagerModel";

@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2020 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\APIv0;
@@ -477,7 +475,7 @@ class TestDispatcher
      *
      * @param \Gdn_Controller|null $controller Optionally pass another controller to make this assertion.
      */
-    public function assertNoFormErrors(\Gdn_Controller $controller = null): void
+    public function assertNoFormErrors(?\Gdn_Controller $controller = null): void
     {
         $controller = $controller ?? $this->lastController;
         TestCase::assertNotNull($controller, "The controller was not properly set to assert.");

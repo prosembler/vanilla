@@ -2,8 +2,6 @@
 /**
  * Settings controller
  *
- * @copyright 2009-2021 Vanilla Forums Inc.
- * @license GPL-2.0-only
  * @package Vanilla
  * @since 2.0
  */

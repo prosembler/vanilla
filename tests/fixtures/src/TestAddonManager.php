@@ -1,8 +1,6 @@
 <?php
 /**
  * @author Todd Burry <todd@vanillaforums.com>
- * @copyright 2009-2019 Vanilla Forums Inc.
- * @license GPL-2.0-only
  */
 
 namespace VanillaTests\Fixtures;
@@ -33,7 +31,7 @@ class TestAddonManager extends AddonManager
     /**
      * @inheritdoc
      */
-    public function __construct(array $scanDirs = null, $cacheDir = "")
+    public function __construct(?array $scanDirs = null, $cacheDir = "")
     {
         $cacheDir = $cacheDir ?: PATH_ROOT . "/tests/cache/am/test-manager";
 

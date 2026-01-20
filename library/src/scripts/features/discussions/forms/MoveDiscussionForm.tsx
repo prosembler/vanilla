@@ -1,7 +1,5 @@
 /**
  * @author Raphaël Bergina <raphael.bergina@vanillaforums.com>
- * @copyright 2009-2025 Vanilla Forums Inc.
- * @license Proprietary
  */
 
 import React from "react";
