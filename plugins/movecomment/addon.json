@@ -1,0 +1,17 @@
+{
+    "name": "Move Comment",
+    "description": "Lightweight alternative to Split/Merge that lets you move single comments between discussions.",
+    "version": "2.1",
+    "hasLocale": true,
+    "mobileFriendly": true,
+    "license": "GNU GPL2",
+    "gitHub": "bleistivt/movecomment",
+    "key": "movecomment",
+    "type": "addon",
+    "authors": [
+        {
+            "name": "Bleistivt",
+            "homepage": "http://bleistivt.net"
+        }
+    ]
+}

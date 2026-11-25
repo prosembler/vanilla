@@ -1,0 +1,15 @@
+div.confirmalert {
+   background-color: red;
+   color: white;
+   margin-left: auto;
+   margin-right: auto;
+   padding: 10px;
+   vertical-align: middle;
+   height: auto;
+   width: 100%;
+   top: 0;
+   right: 0;
+}
+div.confirmalert p {
+   font-size: 30px !important;
+}

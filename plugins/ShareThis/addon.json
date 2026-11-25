@@ -1,0 +1,22 @@
+{
+    "name": "ShareThis",
+    "description": "Adds ShareThis (http://sharethis.com) buttons below discussions.",
+    "version": "1.3",
+    "requiredTheme": false,
+    "settingsUrl": "/plugin/sharethis",
+    "settingsPermission": "Garden.Settings.Manage",
+    "hasLocale": true,
+    "registerPermissions": false,
+    "icon": "sharethis.png",
+    "key": "sharethis",
+    "type": "addon",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "Brendan Sera-Shriar a.k.a digibomb",
+            "email": "brendan@vanillaforums.com",
+            "homepage": "http://www.dropthedigibomb.com"
+        }
+    ],
+    "hidden": true
+}

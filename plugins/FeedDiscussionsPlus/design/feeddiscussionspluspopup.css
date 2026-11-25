@@ -1,0 +1,1370 @@
+/*--- You may need to update the .RSSlogobox definitions for your theme ---*/
+#FDP .RSSlogobox {
+	align-items: center;
+}
+#FDP .PhotoWrap {
+    visibility:visible;
+}
+#FDPHELP LI {
+    list-style: initial;
+    margin-left:16px;
+}
+#FDP .icon {
+    font-size: 16px;
+    color: black;
+}
+#FDP .Hiddentext {
+    display:none;
+}
+.FDPoutlink:before {
+    content: "➩";
+    display: inline-block;
+    -webkit-transform: rotate(315deg);
+    width: 13px;
+    height: 13px;
+    line-height: 13px;
+    color: white;
+    border-radius: 51px;
+    background: #3498db;
+    margin: 0px 4px 0px 0px;
+    padding: 4px 4px 4px 3px;
+}
+.FDPoutlink {
+}
+#FDP .RSSlogoboxtwitter {
+	align-items: center;
+}
+#FDP .RSSlogoboxtwitter:after {
+    content: "@";
+    font-size: 12px;
+    color: white;
+    border: 2px solid black;
+    border-top: 0px solid black;
+    border-left: 2px solid black;
+    border-right: 3px solid black;
+    border-bottom: 3px solid black;
+    border-radius: 13px 15px 13px 13px;
+    background-color: black;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: bold;
+    position: relative;
+    width: 11px;
+    height: 13px;
+    left: -86px;
+    bottom: 6px;
+}
+#FDP .RSSlink {
+    font-weight: bold;
+    font-size: 32px;
+    line-height: 32px;
+    padding: 0px 10px 0px 10px;
+    margin: 1px 5px 0px 4px;
+    display: inline-block;
+    font-family: "Arial", Arial, sanserif;
+    border: 1px outset #0074d970;
+    border-radius: 50% 18% 50% 50%;
+    color: #0074d9a1;
+    background: #eee;
+}
+#FDP .Diffmsg {
+    font-weight: bold;
+    float: right;
+    padding: 0px 6px 1px 6px;
+    background: #ededed;
+    border-radius: 4px;
+}
+#FDP .Diffmsgoverdue {
+    color: red;
+}
+#FDP .RSServertime {
+    border: 1px solid #e7e8e9;
+    border-radius: 6px;
+    float: right;
+    display: inline-block;
+    font-size: 13px;
+    line-height: 13px;
+}
+#FDP .RSSlistlogooff:after {
+    content: "";
+    position: absolute;
+    border-top: 5px solid red;
+    width: 49px;
+    transform: rotate(45deg);
+    transform-origin: 0% 0%;
+    margin: 1px 0px 0px -35px;
+    z-index: 9999999999;
+}
+#FDP .RSSlistlogooff {
+    opacity: 0.7;
+}
+#FDP .RSSlistlogo {
+    border: 1px solid #357ae8;
+    border-radius: 6px;
+    max-width: 40px;
+    min-width: 20px;
+    max-height: 40px;
+    cursor: none;
+}
+#FDP .RSSlistlogobox {
+	align-items: center;
+}
+#FDP .RSSlistlogoboxtwitter {
+	align-items: center;
+}
+#FDP .RSSlistlogoboxtwitter:after {
+    content: "@";
+    font-size: 12px;
+    color: white;
+    border: 2px solid black;
+    border-top: 0px solid black;
+    border-left: 2px solid black;
+    border-right: 3px solid black;
+    border-bottom: 3px solid black;
+    border-radius: 13px 15px 13px 13px;
+    background-color: black;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: bold;
+    position: relative;
+    width: 11px;
+    height: 13px;
+    left: -43px;
+    bottom: 6px;
+}
+#FDP .RSSimagelist0  {
+    width: 40px !Important;
+    height: 40px !Important;
+    -webkit-max-logical-width: 44px;
+    -webkit-max-logical-height: 44px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+	float:left !important;
+}
+#FDPyoutube {
+    border-color: #91bafb;
+    border-radius: 4px;
+    border-style: ridge;
+    border-width: 5px;
+    display: table;
+}
+#HELP li {
+    list-style-type: decimal;
+    list-style-position: outside;
+    margin-left: 26px;
+    padding-left: 10px;
+}
+#FDP .FDPlogolist {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+    /*left: 9px;*/
+    position: initial;
+}
+#FDP .RSSimageitem0 {
+    visibility: hidden;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    margin-left: 0px;
+    margin-right: 0px;
+    left: 9px;
+    position: absolute;
+}
+#FDP .FDPlogoitem {
+    visibility: visible;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    margin-left: 0px;
+    margin-right: 0px;
+    display: inline-block;
+}
+#FDP .FDPlogowrap {
+    display: -webkit-box;
+    height: 0px;
+    margin: 0px 0px 0px 0px;
+    padding: 0px 0px 0px 0px;
+    -webkit-filter: drop-shadow(0px 0px 1px #000000);
+}
+#FDP .FDPlogowrapbend {
+    display: block; 
+    border-radius: 5px;
+    height: 44px;
+    width: 44px;
+}
+#FDP .RSSlogowrap {
+    display: inline-block;
+    height: 40px;
+    -webkit-filter: drop-shadow(1px 1px 0px blue);
+}
+#FDP .FDPlogotextbend {
+    display: inline-block;
+}
+#FDP .FDPlogobend {
+    visibility: visible;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    -webkit-filter: drop-shadow(1px 1px 0px #3498db);
+    margin-left: 0px;
+    margin-right: 0px;
+    display: block;
+    left:0px;
+}
+#FDP  .IndexPhoto img {
+    width: 0px !Important;
+}
+#FDP .xProfilePhoto  {
+    width: 0px !Important;
+}
+#FDP .RSSlogolist:before {
+    top: 17px !important;
+    left: -12px !important;
+}
+#FDP .RSSlogolist {
+    display: inline-block;
+}
+#FDP .RSSlogoedit:before {
+    top: -11px !important;
+    left: 19px !important;
+}
+#FDP .RSSlogoedit {
+    display: block;
+    vertical-align: middle;
+}
+#FDPEDIT SYNTAX {
+    font-size: 1.15rem;;
+}
+#FDP .RSSlogowrap {
+    display: inline-block;
+}
+div.Border {
+	max-height: 100% !important;
+}
+#FDPEDIT ul li span {
+     display: initial;
+}
+
+.fdplist {
+    padding-right: 26px;
+}
+#FDP FFHEAD {
+    padding: 4px 2px 5px 2px;
+    margin-bottom: 0.1rem;
+    background: whitesmoke;
+    display: block;
+    text-align: center;
+    border-radius: 4px 4px 4px 4px;
+    border-right: 2px solid #ccc;
+    border-left: 2px solid #ccc;
+    border-top: 2px solid #8bc1de;
+    border-bottom: 2px solid #8bc1de;
+}
+#FDP span.selflogo {
+    zoom:33%;
+}
+span.Xselflogo {
+    content: " ";
+    white-space: pre;
+    background: url(../icon.png) no-repeat center;
+    background-size: contain;
+    width: 26px;
+    display: inline-block;
+    padding: 0px 0px 0px 0px;
+}
+/*
+div#Popup div.Body, div#Popup1 div.Body  {
+	max-height: 871.2px !Important;
+	Max-width: 950px !Important;
+}
+div#Popup h3 {
+	text-shadow: 0 1px 0 #fff;
+    color: #222;
+    background: #dbf3fc;
+    border-top: 1px solid #8bc1de;
+    border-bottom: 1px solid #8bc1de;
+    padding: 10px 20px;
+    /*font-size: 14px;*/
+    margin: 0;
+}
+div#Popup .Content form {
+    max-height: 900px !important;
+    overflow: auto;
+    padding: 0 10px 10px;
+}
+*/
+#Popup #Form_Save {
+    
+    /*font-size: unset;*/
+    
+}
+#Popup a.Close:before {
+    content:"X";
+    color: #dbf3fc;
+    font-family: sans-serif;
+    background-color: black;
+    font-weight: bold;
+    font-size: +0.9rem;
+    margin: -3px 0px 0px 0px;
+    padding: 0px 4px 5px 0px;
+    border: 2px solid #004381;
+}
+
+#dashboard_plugin_feeddiscussionsplus #Popup {
+    max-width: unset;
+}
+#FDP .ffdisablelb {
+    border: 1px dashed #222;
+    border-radius: .5ex;
+    padding: 5px 7px;
+    background: #eeeeee !important;
+    color: gray!Important;
+    /*font-size: 12px;*/
+	cursor: none;
+	box-shadow: 0 0 2px #999;
+    font-weight: bold;
+    margin: 0 0 0 20px;
+	min-width: 88px;
+    /*pointer-events: none;*/
+}
+#FDP .ffhiddenlb {
+    border: 1px dashed rgb(245, 245, 245) !important;
+    border-radius: .5ex;
+    padding: 5px 7px;
+    background: rgba(238, 238, 238, 0) !important;
+    color: rgb(30, 121, 167)!Important;
+    /*font-size: 12px;*/
+    box-shadow: 0 0 2px #f5f5f5;
+    font-weight: bold;
+    margin: 0 0 0 20px;
+    visibility:hidden !important;
+}
+.RSSfollowtext {
+    white-space: nowrap;
+    display: block;
+    font-size: 16px;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: normal;
+    width: fit-content;
+    line-height: 11px;
+    border: 1px solid #1da1f2;
+    border-radius: 3px;
+    margin: 0px;
+    padding: 5px 8px 5px 8px;
+}
+.RSSsourcetext {
+    white-space: nowrap;
+    display: inline-block;
+    font-size: 23px;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: normal;
+    width: 15px;
+    height: 18px;
+    line-height: 13px;
+    color: #fcfcfc;
+    -webkit-filter: drop-shadow(0.7px 0.7px 0.7px #9c9190);
+    border-radius: 13px;
+    background: #3498db;
+    margin: 0px 0px 0px 4px;
+    padding: 2px 0px 0px 6px;
+}
+@keyframes blink { 
+   50% { border-color: rgba(15, 127, 230, 0.73); } 
+
+}
+#FDP .Sortby {
+    display: inline-block;
+    padding: 0px 14px 0px 14px;
+}
+#FDP a.Button {
+    min-width: unset;
+    border-radius: 0.325rem;
+    padding: 0.3rem;
+    font-size: 0.760rem;
+    line-height: 1.5;
+}
+#FDP Button {
+    /*min-width: unset;*/
+    background-color:green;
+}
+#FDP .Sortbutton {
+    margin: 0px -4px 0px 4px !important;
+    padding: 1px 5px 1px 4px !important;
+    display: inline-block;
+    line-height: 18px;
+    /*font-size: 14px!important;*/
+    background: #aee7fe !important;
+    min-width: unset;
+}
+#FDP .buttonlink {
+    margin: 0px !important;
+    padding: 0px !important;
+    display: inline;
+}
+#FDP .ffhighlightbutton {
+    animation: blink .5s step-end infinite alternate;
+    border-radius: 5px;
+}
+#FDP .ffembedhelp {
+    border: 4px ridge #d3f0ff;
+    border-radius: 5px;
+    display: block;
+    margin-right: 10px;
+    margin-left: 10px;
+    padding: 7px;
+}
+#FDP .RSSimageboxoption {
+    border: 3px solid rgba(53, 122, 232, 0);
+    /*width: 46px;
+    height: 46px;*/
+    display: block;
+    margin-right: 10px;
+    position: relative;
+    /*float: right;*/
+}
+#FDP .FDPmarkoption {
+    height: 32.5px;
+    width: unset;
+    display: inline-block;
+    border-radius: 0px 4px 4px 4px;
+    border: 1px solid black;
+    -webkit-filter: drop-shadow(0px 0px 3px white);
+}
+#FDP .RSSimageoption {
+    border: 1px solid #4787ed;
+    border-radius: 5px;
+    height: 24px;
+    width: 24px;
+    display: table-cell !important;
+    color: black;
+    word-break: keep-all;
+    /*font-size: xx-small;*/
+    cursor: none;
+}
+#FDP .RSSimageboxtwitter:before {
+    content: "@";
+    line-height: 14px;
+    font-size: 12px;
+    color: white;
+    border: 2px solid black;
+    border-top: 0px solid black;
+    border-left: 2px solid black;
+    border-right: 3px solid black;
+    border-bottom: 3px solid black;
+    border-radius: 13px 15px 13px 13px;
+    background-color: black;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: bold;
+    position: relative;
+    width: 11px;
+    height: 13px;
+    display: flex;
+    z-index: 1;
+    margin-bottom: -15px;
+}
+#FDP .FDPatsignbend {
+    top: -38px;
+    left: 0px;
+}
+#FDP .FDPinstabend {
+    top: -38px;
+    left: 0px;
+}
+#FDP .FDPnologobend {
+    display: block;
+    left: 0px;
+    position: relative;
+}
+#FDP .FDPnologobendimg {
+    display: block;
+    position: relative;
+    width: 40px;
+    bottom: 40px;
+    z-index: 100;
+    left: 0px;
+}
+#FDP .FDPatsignbendimg {
+    display: block;
+    position: relative;
+    width: 16px;
+    padding: 1px;
+    border-radius: 8px;
+    background: #0f6089;
+    bottom: 30px;
+    z-index: 10;
+    left: 0px;
+}
+#FDP .FDPinstasignbendimg {
+    display: block;
+    position: relative;
+    width: 16px;
+    padding: 1px;
+    background: black;
+    border-radius: 4px;
+    z-index: 10;
+    left: 0px;
+}
+#FDP .RSSimageboxtwitter {
+    width: 46px;
+    height: 46px;
+}
+#FDP .RSSimageboxbe {
+    width: 46px;
+    height: 46px;
+}
+#FDP .RSSimageboxtitle {
+    border: 3px solid rgba(53, 122, 232, 0);
+    width: 46px;
+    height: 46px;
+    float: right;
+}
+#FDP .RSSimagebe {
+	border: 1px solid #357ae8;
+    border-radius: 6px;
+    max-width: 48px;
+    max-height: 48px;
+    min-height: 30px;
+    background: white;
+    display: inline-block;
+    color: black;
+    word-break: keep-all ;
+    font-size: xx-small;
+    cursor: none;
+}
+#FDP .RSSatover:before {
+content: "@";
+    line-height: 1px;
+    font-size: 16px;
+    color: white;
+    border: 2px solid black;
+    border-top: 0px solid black;
+    border-left: 3px solid black;
+    border-right: 3px solid black;
+    border-bottom: 3px solid black;
+    border-radius: 13px 15px 13px 13px;
+    background-color: black;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: bold;
+    position: relative;
+    bottom: 37px;
+    right: 51px;
+}
+#FDP .RSSatover {
+    line-height: 1px;
+    color: white;
+}
+#FDP .FDPatsign {
+    position: relative;
+    visibility: visible;
+    z-index: 20;
+    display: inline-block;
+    font-size: 16px;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: bold;
+    width: 17px;
+    height: 17px;
+    line-height: 14px;
+    border-radius: 7px 6px 6px 7px;
+    background: #0f6089;
+    color: white;
+    top: -11px;
+    left: -43px;
+    padding: 0px;
+    margin: 0;
+}
+#FDP .FDPatsignitem {
+    display: -webkit-box;
+    top: 1px;
+    left: -39px;
+}
+#FDP .FDPatsignlist {
+    display: -webkit-box;
+    top: 1px;
+    left: -39px;
+}
+#FDP .FDPFeeditem {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 13px;
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPFeedlist {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 13px;
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPYoutubelist {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 14px;
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPYoutubeitem {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 13px;
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPPinterestitem {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 13px;
+    -webkit-filter: drop-shadow(1px 1px 0px #000000);
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPPinterestlist {
+    position: relative;
+    border-radius: 3px;
+    height: 13px;
+    background: white;
+    left: -43px;
+    top: 0px;
+    display: block;
+}
+#FDP .FDPInstagramitem {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 13px;
+    -webkit-filter: drop-shadow(1px 1px 0px #000000);
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPTwitteritem {
+    position: relative;
+    border-radius: 6px;
+    height: 12px;
+    background: #5ab1dc;
+    padding: 1px;
+    left: -40px;
+    top: 0px;
+    display: block
+}
+#FDP .FDPPndTwitteritem {
+    position: relative;
+    border-radius: 6px;
+    height: 12px;
+    background-color: #0f6089;
+    -webkit-filter: drop-shadow(1px 1px 0px #000000);
+    padding: 1px;
+    left: -40px;
+    top: 0px;
+    display: block
+}
+#FDP .FDPInstagramlist {
+    display: block;
+    position: relative;
+    border-radius: 4px;
+    height: 13px;
+    -webkit-filter: drop-shadow(1px 1px 0px #000000);
+    top: 0px;
+    left: -40px;
+}
+#FDP .FDPPndTwitterlist {
+    position: relative;
+    border-radius: 6px;
+    height: 12px;
+    background-color: #0f6089;
+    -webkit-filter: drop-shadow(1px 1px 0px #000000);
+    padding: 1px;
+    left: -41px;
+    top: 0px;
+    display: block;
+}
+#FDP .FDPTwitterlist {
+    position: relative;
+    border-radius: 6px;
+    height: 12px;
+    background: #5ab1dc;
+    padding: 1px;
+    left: -41px;
+    top: 0px;
+    display: block;
+}
+#FDP .RSSatsign {
+    position: absolute;
+    visibility: hidden;
+    z-index: 99999;
+    display: inline-block;
+    font-size: 16px;
+    font-family: "Arial", Arial, sanserif;
+    font-weight: bold;
+    width: 16px;
+    height: 17px;
+    line-height: 14px;
+    border-radius: 7px 6px 6px 7px;
+    background: #0f6089;
+    color: white;
+}
+#FDP fftitle {
+    display: inline;
+}
+}#FDP .Serverhour {
+    display: inline-block;
+    /*font-size: small;*/
+}
+#FDP .ffqmsg {
+    background: red;
+    color: white;
+    display: inline-block;
+    padding: 4px;
+    margin:2px;
+    border: 0.01rem solid transparent;
+    line-height: 16px;
+}
+#FDP .ffspread {
+    padding: 0px 4px 0px 4px;
+    display: table-cell;
+}
+#FDP .ffcolumn {
+    min-width: 6rem;
+    height: 30px !important;
+    vertical-align: middle !important;
+    visibility: visible;
+    line-height: 31px !important;
+    padding: 3px 3px 9px 9px !important;
+    margin: 6px !important;
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+    -webkit-appearance: none;
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+}
+#FDP .buttonbar {
+    display: flex;
+    float: right;
+    padding-bottom: 6px;
+}
+
+#FDP .buttonitem {
+    align-items: center;
+    line-height: 18px !important;
+    display: inline-block;
+}
+#FDP .buttontagaside {
+    line-height: 16px !important;
+    /*float: right;*/
+    min-width: unset;
+    margin: 0px !important;
+    padding: 2px;
+}
+#FDP .buttonaside {
+    line-height: 18px !important;
+    width: 10.2rem;
+    float: right;
+}
+#FDP .buttonlink {
+    margin: 0px !important;
+    padding: 0px !important;
+    display: inline;
+}
+#FDP .GAside {
+    display: grid;
+    float: right;
+    width: 180px;
+}
+#FDP .GMiniphoto {
+    width: 25px;
+    float: right;
+}
+#FDP FFmsg {
+    color: darkblue;
+    background: white;
+    border-width: 1px 2px 2px 1px !Important;
+    border-radius: 4px;
+    border-style: solid;
+    border-color: royalblue;
+    padding: 1px 4px 1px 4px;
+    display: table;
+    margin: auto;
+}
+#FDP FFBLUE {
+    color: royalblue;
+	text-shadow: 0px 1px darkblue;
+}
+#FDP FFYELLOW {
+    color: yellow;
+	text-shadow: 0px 0.1px darkblue;
+}
+#FDP FFICON {
+    font-size: 2rem;
+}
+#FDP FFBIG {
+    /*font-size: 24px;*/
+    margin: 0px 4px 0px 0px;
+    padding: 0px 0px 0px 0px;
+    position: relative;
+    top: 3px;
+    color: royalblue;
+}
+#FDP .FeedContent {
+    min-width:300px;
+}
+#FDP FFUfeedhead {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 2px;
+    background: whitesmoke;
+}
+#FDP FFline {
+    align-items: center;
+    margin-bottom: 2px ;
+	background:whitesmoke;
+    display: table;
+    width: 100%;
+	text-align:Left;
+}
+#FDP FFlineglobal {
+    align-items: center;
+    margin-bottom: 4px;
+    border-bottom: solid 2px lightgrey;
+    background: whitesmoke;
+    display: table;
+    width: 100%;
+    text-align: Left;
+}
+#FDP label {
+    font-weight: unset;
+}
+#FDP select {
+    display: inherit;
+    width: 7rem;
+    line-height: 0.8rem;
+    height: 1.79rem;
+    font-weight: normal;
+    font-size: 0.75rem;
+}
+#FDP FFlabel, #FDP  FFlabellong {
+    /*font-size: 14px;*/
+    float: left;
+    margin: 0px 6px 0px 0px;
+    padding: 0px 2px 0px 0px;
+    display: table-cell;
+    width: 180px;
+}
+#FDP FFlabelglobal {
+    /*font-size: 14px;*/
+    float: left;
+    margin: 0px 6px 0px 0px;
+    padding: 0px 2px 0px 0px;
+    display: table-cell;
+    width: 195px;
+}
+#FDP .Globaloptions {
+    line-height: 25px;
+    /*font-size: 13px;*/
+    margin: 0px 4px 0px 6px;
+    width: fit-content;
+    word-wrap: break-word;
+}
+#FDP  FFFIELD {
+    display: table-cell;
+	margin-right: 10px;
+	font-weight: bolder;
+    font-size: +1.1rem;
+}
+#FDP FFchecktext {
+    line-height: 16px;
+    vertical-align: middle;
+    display: table-cell;
+    text-align: Left;
+}
+#FDP FFdroptext {
+	padding: 4px;
+}
+#FDP B2 {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+#FDP h4 {
+	border-width: 0px 0px 2px 0px !Important;
+    border-style: solid;
+    border-color: #8bc1de!important;
+    margin: 0px 0px 4px 0px;
+    padding: 1px 0px 0px 0px;
+    /*font-size: 16px;*/
+}
+#FDP .FFSectionHead { 
+    height: 2.4em;
+    display: inline-block;
+    width:100%;
+    align-items: center;
+    color: #0279b4;
+}
+#FDP input.NoInput {
+	border-width: 0;
+    background: initial;
+    pointer-events: none;
+    font-size: 0px;
+    width: 0px;
+}
+#FDP label.FFCHECKBOX {
+    display: table-cell !important;
+    vertical-align: top;
+    width: 190px;
+}
+#FDP label.FFCHECKBOXGLOBAL {
+    display: table-cell !important;
+    vertical-align: top;
+    width: 195px;
+    padding-right: 6px;
+    margin-left: 3px;
+    padding-left: 5px;
+}
+#FDP ffinputs {
+    line-height: 17px;
+    /*font-size: 14px;*/
+    color: black;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+#FDP FFtext {
+    display: table-cell !important;
+    float: right;
+    color: darkslategray;
+    /*font-size: 14px;*/
+    margin: 0px 0px 0px 6px;
+    width: 446px;
+}
+#FDP blockquote.Quote {
+    background: rgba(0, 0, 0, 0.05);
+    border: 2px solid lightgray;
+    display: inline-block;
+    margin: 1em;
+    padding: 1px 6px;
+    overflow-y: auto;
+    color: #031b63;
+    text-shadow: 0px 0.4px darkblue;
+    font-family: monospace;
+    font-size: 1.3em;
+}
+/***********************************/
+
+.FDPbatch {
+	max-height:90% !important;
+	max-width:96% !important;
+	
+    top: initial !important;
+    left: initial !important;
+}
+
+.RSSfeedid {
+    /*font-size: 10px;*/
+    font-stretch: extra-expanded;
+    background: #e8f5f9;
+    font-weight: bold;
+    margin: 0px 0px 0px 0px;
+    padding: 0px 2px 0px 2px;
+    position: relative;
+    top: 1px;
+    left: 23px;
+    border: 1px solid gray;
+    border-radius: 0px 6px 0px 6px;
+    display: none;
+}
+.RSSimagebackground {
+    /*float: right;
+    line-height: 0px;
+    padding-left: 5px;
+    padding-right: 5px;
+    margin-left: 5px;
+    margin-right: 5px;*/
+}
+.RSSsourcebox {
+	align-items: center;
+    margin: 0px 0px 0px 4px;
+}
+.RSSsource {
+    white-space: nowrap;
+    display: block;
+}
+.RSSdetailbe {
+	display: block;
+    min-height: 96px;
+}
+.RSSleftblock {
+    border: 3px solid rgba(255, 0, 0, 0);
+    border-radius: 3px;
+    margin-right: 5px;
+    display: inline-grid;
+    float: left;
+}
+.RSSrightblock {
+    margin: 7px 3px 0px 0px;
+    float: right;
+    display: inline-block;
+}
+.RSSmiddleblock {
+    border: 2px solid green;
+    border-radius: 3px;
+    display: inline-block;
+}
+.RSSbuttonboxbe {
+    display: inline-grid;
+    width: 99px;
+}
+/*---------Define the FDP table for the list of feeds -----------*/
+.FDPtable{
+  display: table;
+  border-collapse: collapse;
+}
+  .FDPtable-row{
+    display: table-row;
+  }
+  .FDPtable-row-inactive{
+    display: table-row;
+    background: #f2faff;
+    border-color: gray;
+    border-width: 2px;
+    border-style: groove;
+  }
+    .FDPtable-cell-left {
+        display: table-cell;
+        padding: 2px;
+        border: #0081b9 1px solid;
+        vertical-align: text-top;
+        text-align: center;
+        width: 60px;
+        line-height: 14px;
+        max-width: 48px;
+    }
+    .FDPtable-cell, .FDPtable-head{
+        display: table-cell;
+        padding: 1px;
+        border: #0081b9 1px solid;
+        text-align: left;
+        vertical-align: top;
+        width: 100%;
+        max-width: 500px;
+    }
+    .FDPtable-cell-right {
+        display: table-cell;
+        padding: 4px 1px 2px 3px;
+        vertical-align: top;
+        border: #0081b9 1px solid;
+        width: 98px;
+    }
+    .FDPtable-head{
+        font-weight:bold;
+    }
+    /*-----------------------------------*/
+
+#FDP .RSSrightblock {
+    margin: 7px 3px 0px 0px;
+    width: 104px;
+    display: table-cell;
+    float:right;
+}
+.RSSmidblock {
+    display: table-cell;
+    color:red !important;
+}
+#FDP.RSSleftblock {
+    border: 3px solid rgba(255, 0, 0, 0);
+    border-radius: 3px;
+    display: inline-grid;
+    display: table-cell;
+    float:left;
+}  margin-top: -28px;
+.Activebe {
+	color:green;
+    margin-top: -28px;
+}
+.Inactivebe {
+	color:red;
+    margin-top: -28px;
+}
+.Encldingbe {
+    border: 1px solid #4787ed;
+    width: 74px;
+    height: 19px;
+}
+.Attrbe  {
+    margin-left: 0px;
+    margin-right: 4px;
+    word-break: break-word;
+    white-space: pre-line;
+}
+.RSSimageitem {
+    border: 1px solid gray;
+    border-radius: 3px;
+    background: whitesmoke;
+    margin: -48px 0px 0px -57px;
+    position: relative;
+    z-index: 1;
+    white-space: pre;
+}
+.RSSimagelist {
+    position: sticky;
+	width:50px
+}
+
+/*----------------------------------------------*/
+div.CopyAuthor {
+	position: relative;
+    line-height: 1;
+	float: left;
+	padding: 2px;
+    line-height: 1.428571429;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    -webkit-transition: all 0.2s ease-in-out;
+    -moz-transition: all 0.2s ease-in-out;
+    -o-transition: all 0.2s ease-in-out;
+    transition: all 0.2s ease-in-out;	
+}
+div.AddFeed .Buttons {
+   padding-bottom: 20px;
+}
+#Content UL {
+    padding: 2px 8px 2px 11px !important;
+}
+#Content div.AddFeed ul li div.Info{
+   margin-top: 0px;
+}
+#Content FFcenter {
+	margin-left: 20%;
+}
+#Content FFBOX {
+    border: 1px solid #0F7FE6;
+    border-radius: 5px;
+    padding: 3px 5px 2px 4px;
+    background: #aee7fe !important;
+}
+WideInput.NoInput {
+	border-width: 0;
+    background: initial;
+    pointer-events: none;
+    font-size: 0px;
+    width: 0px;
+}
+#Content FFREFBUTTON {
+    border: 1px solid #357ae8;
+    border-radius: 5px;
+    padding: 0px 4px 0px 3px;
+    font-weight: lighter;
+    text-shadow: initial;
+    /*font-size: 12px !Important;*/
+    margin: 2px 2px 2px 2px;
+    background: #dbf3fc !important;
+    color: #003673!Important;
+}
+#Content FFActive {
+    color: green!Important;
+    margin: 0px 6px 0px 4px;
+}
+#Content FFInactive {
+    color: red!Important;
+    margin: 0px 6px 0px 4px;
+}
+#FDP ffred {
+    color: #ffffff00;
+    font-size: 12px;
+    background: red;
+    border: 1px solid darkred;
+    border-radius: 12px;
+    border-radius: 12px;
+    padding: 0px 4px 0px 3px;
+    margin: 0px 3px 0px 0px;
+    font-family: "Arial", Arial, sanserif;
+}
+#FDP ffgreen {
+    color: #ffffff00;
+    font-size: 12px;
+    background: lightgreen;
+    border: 1px solid darkgreen;
+    border-radius: 12px;
+    padding: 0px 4px 0px 3px;
+    margin: 0px 3px 0px 0px;
+    font-family: "Arial", Arial, sanserif;
+}
+#FDP fforange {
+    color: #ffffff00;
+    font-size: 12px;
+    border: 1px solid #dc7a02;
+    border-radius: 12px;
+    padding: 0px 4px 0px 3px;
+    margin: 0px 3px 0px 0px;
+    background: orange;
+    font-family: "Arial", Arial, sanserif;
+}
+#FDP ffgray {
+    color: #ffffff00;
+    font-size: 12px;
+    border: 1px solid gray;
+    border-radius: 12px;
+    padding: 0px 4px 0px 3px;
+    margin: 0px 3px 0px 0px;
+    background: lightgray;
+    font-family: "Arial", Arial, sanserif;
+}
+#FDP ffcircle {
+    border-radius: 50%;
+    text-align: center;
+    color: white;
+    background: black;
+    display: inline-block;
+    min-width: 23px;
+    font-size: 14px;
+}
+#FDP .FDPlink {
+    padding: 0px 0px 0px 2px;
+    margin: 0;
+    display: inline-block;
+}
+#FDP .FDPlinkitem {
+    padding: 0px 0px 0px 2px;
+    margin: 0;
+    display: inline-table;
+}
+#FDP .FDPlinklist {
+    padding: 0px 0px 0px 2px;
+    margin: 0;
+    display: -webkit-box;
+}
+#Content h1 a {
+	margin-left: 2px;
+}
+#FDP h1 {
+    margin-left: 2px;
+    font-weight: bold;
+    text-shadow: 0 1px 0 #fff;
+    color: #222;
+    background: #dbf3fc;
+    border-top: 1px solid #8bc1de;
+    border-bottom: 1px solid #8bc1de;
+    padding: 10px 20px;
+    /*font-size: 14px;*/
+    margin: 0;
+}
+#Content note {
+    display: block;
+    /*font-size: 14px;*/
+    float: none;
+    margin: 1px 3px 0px 0px;
+}
+#Content FFnote {
+    line-height: 16px;
+    padding-left: 6px;
+    display: flex;
+    align-items: center;
+    /*font-size: 13px;*/
+}
+#Content FFcontinue {
+    display: initial;
+    color: darkslategray;
+    /*font-size: 14px;*/
+    margin: 0px 0px 0px 6px;
+	float:right;
+}
+#Content ffinputs {
+    line-height: 17px;
+    /*font-size: 14px;*/
+    color: black;
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+.Buttons {
+    padding-bottom: 0px !important;
+}
+.UpdateFeedButton {
+	float:right;
+	color:red;
+	min-width:100px;
+}
+.UpdateFeed {
+	padding: 2px 4px 0px 4px !important;
+    margin: 0px 2px 0px 0px !important;
+}
+#FDP .ffdisabled {
+    border: 1px dashed #222;
+    background: #eeeeee !important;
+    color: gray!Important;
+	cursor: none;
+    visibility:hidden;
+    display:none;
+}
+#FDP .ffdisablelb {
+    visibility:hidden;
+    display:none;
+}
+#FDP .ffdisabled:hover {
+    background: #eeeeee !important;
+    color: #eeeeee!Important;
+	cursor: none;
+}
+.FeedItemTitle {
+	font-weight: bold;
+	margin-right: 6px;
+}
+div.ActiveFeeds {
+   padding: 4px;
+   font-size: 0.81rem;
+}
+.DeleteFeed {
+   top: 5px !Important;
+   padding: 2px 4px 0px 4px !important;
+   margin: 0px 2px 0px 0px !important;
+}
+.FeedItem {
+    border-width: 1px 1px 1px 1px !Important;
+    border-style: solid;
+    border-color: #8bc1de!important;
+    border-radius: 8px;
+    margin: 0px 0px 4px 0px !Important;
+    padding: 0px 0px 0px 4px !important;
+}
+div.ActiveFeeds div.FeedItem {
+   border-bottom: 1px solid #e0e0e0;
+   margin: 10px 20px 0px 20px;
+   padding-bottom: 10px;
+   position: relative;
+}
+
+div.ActiveFeeds div.FeedItem div.FeedItemURL {
+   font-weight: bold;
+}
+
+div.ActiveFeeds div.FeedItem div.FeedItemInfo {
+   color: #555555;
+   /*font-size: 90%;*/
+}
+
+div.ActiveFeeds div.FeedItem div.FeedItemInfo span {
+   margin-right: 10px;
+}
+
+div.ActiveFeeds div.FeedItem div.DeleteFeed {
+   position: absolute;
+   top: 0px;
+   right: 0px;
+}
+
+div.Comment div.AutoFeedDiscussion img {
+   float: left;
+   padding: 0px 15px 15px 0px;
+   border: 0px;
+}
+
+div.Comment div.AutoFeedDiscussion {
+   overflow: hidden;
+}

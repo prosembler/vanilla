@@ -1,0 +1,9 @@
+ul.NinetySocialBookmarks  {
+  float:right;
+  display:inline;
+  padding-right:10px;
+}
+
+ul.NinetySocialBookmarks  li {
+  display:inline;
+}
