@@ -1,5 +1,5 @@
 {
-    "name": "vanilla/cli",
+    "name": "prosembler/cli",
     "description": "Setup & scripting utilities for Vanilla",
     "type": "project",
     "license": "AGPL-3.0-only",

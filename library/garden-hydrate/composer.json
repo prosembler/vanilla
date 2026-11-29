@@ -1,5 +1,5 @@
 {
-    "name": "vanilla/garden-hydrate",
+    "name": "prosembler/garden-hydrate",
     "description": "A JSON based templating language for data.",
     "type": "library",
     "license": "MIT",
@@ -12,8 +12,8 @@
     "require": {
         "php": ">=7.4",
         "ext-json": "*",
-        "vanilla/garden-jsont": ">=1.2",
-        "vanilla/garden-schema": ">=3.0",
+        "prosembler/garden-jsont": ">=1.2",
+        "prosembler/garden-schema": ">=3.0",
         "symfony/cache": ">=4.0"
     },
     "autoload": {

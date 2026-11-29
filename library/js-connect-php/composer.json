@@ -1,5 +1,5 @@
 {
-    "name": "vanilla/js-connect-php",
+    "name": "prosembler/js-connect-php",
     "description": "Client library for Vanilla's jsConnect SSO system.",
     "type": "library",
     "require": {
@@ -11,7 +11,7 @@
         "phpunit/phpunit": "~9.0",
         "classpreloader/classpreloader": "^4.0",
         "classpreloader/console": "^3.0",
-        "vanilla/standards": "^1.3",
+        "prosembler/standards": "^1.3",
         "vimeo/psalm": "^3.10"
     },
     "license": "MIT",

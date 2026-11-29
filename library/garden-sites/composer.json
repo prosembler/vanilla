@@ -1,5 +1,5 @@
 {
-    "name": "vanilla/garden-sites",
+    "name": "prosembler/garden-sites",
     "description": "Package containing interfaces and implementations for local and hosted vanilla forums sites management and definitions.",
     "type": "library",
     "require-dev": {
@@ -25,11 +25,11 @@
         }
     ],
     "require": {
-        "vanilla/garden-http": "^3.0",
+        "prosembler/garden-http": "^3.0",
         "psr/http-message": "^1.0.1",
         "ext-json": "*",
         "php": ">=8.0",
-        "vanilla/garden-utils": "^1.0.1",
+        "prosembler/garden-utils": "^1.0.1",
         "symfony/cache-contracts": "^2.5",
         "firebase/php-jwt": "^6.10"
     }

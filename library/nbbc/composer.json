@@ -1,5 +1,5 @@
 {
-	"name": "vanilla/nbbc",
+	"name": "prosembler/nbbc",
 	"description": "A composer-compatible fork of the NBBC BBCode parsing library.",
 	"license": "BSD-2-Clause",
 	"authors": [

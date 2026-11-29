@@ -1,5 +1,5 @@
 {
-  "name": "vanilla/cloud-interops",
+  "name": "prosembler/cloud-interops",
   "description": "Provides Vanilla Cloud contracts",
   "type": "library",
   "license": "proprietary",

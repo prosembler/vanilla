@@ -1,5 +1,5 @@
 {
-    "name": "vanilla/garden-utils",
+    "name": "prosembler/garden-utils",
     "description": "Assorted array, string, and object utilities for PHP.",
     "type": "library",
     "require": {

@@ -1,5 +1,5 @@
 {
-	"name": "vanilla/garden-container",
+	"name": "prosembler/garden-container",
 	"description": "A dependency injection container.",
 	"license": "MIT",
 	"authors": [

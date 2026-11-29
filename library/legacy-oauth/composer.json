@@ -1,5 +1,5 @@
 {
-	"name": "vanilla/legacy-oauth",
+	"name": "prosembler/legacy-oauth",
 	"description": "Provides a way to include OAuth v1 via composer",
 	"type": "library",
 	"license": "MIT",

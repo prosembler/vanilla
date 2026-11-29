@@ -1,5 +1,5 @@
 {
-	"name": "vanilla/garden-schema",
+	"name": "prosembler/garden-schema",
 	"description": "A simple data validation and cleaning library based on JSON Schema.",
 	"type": "library",
 	"license": "MIT",

@@ -1,5 +1,5 @@
 {
-   "name": "vanilla/debugbar",
+   "name": "prosembler/debugbar",
    "type": "library",
    "description": "An addon that adds a debug bar to the bottom of php pages.",
    "keywords": ["php", "vanilla forums"],
@@ -15,7 +15,7 @@
    "repositories": [
       {
          "type": "vcs",
-         "url": "https://github.com/tburry/php-debugbar"
+         "url": "https://github.com/prosembler/php-debugbar"
       }
    ],
    "require": {
