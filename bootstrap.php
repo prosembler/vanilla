@@ -645,38 +645,3 @@ require_once PATH_LIBRARY_CORE . "/functions.render.php";
 if (!defined("CLIENT_NAME")) {
     define("CLIENT_NAME", "vanilla");
 }
-
-register_shutdown_function(function () use ($dic) {
-    $dic->call(function (
-        Gdn_Configuration $config,
-        \Garden\EventManager $eventManager,
-        \Psr\Log\LoggerInterface $log,
-        \Vanilla\Utility\Timers $timers,
-        SchedulerInterface $scheduler
-    ) {
-        // Flush our buffers and close the request.
-        $scheduler->finalizeRequest();
-
-        // Invoke the Schedule Service to process any scheduled drafts
-        Gdn::getContainer()
-            ->get(ScheduledDraftService::class)
-            ->processScheduledDrafts();
-
-        // Now extend our time limit a bit for the local jobs.
-        set_time_limit(60);
-
-        // Now this will continue running.
-        $schedulerDispatchSpan = $timers->startGeneric("scheduler-dispatch");
-        try {
-            $scheduler->dispatchJobs();
-        } finally {
-            $schedulerDispatchSpan->finish();
-            if ($config->get("trace.timers", true)) {
-                $timers->stopAll();
-                $timers->logAll($log, "scheduler_timers");
-                $timers->recordProfile();
-                $timers->reset();
-            }
-        }
-    });
-});
