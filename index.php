@@ -18,6 +18,7 @@ ob_start();
 
 // Minimal environment needed to use most of Vanilla's framework.
 require_once __DIR__ . "/environment.php";
+define("APPLICATION_VERSION", '2026.00');
 
 // Disable Phar stream
 stream_wrapper_unregister("phar");
