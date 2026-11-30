@@ -129,7 +129,6 @@
         "psr-4": {
             "Vanilla\\": "library/Vanilla",
             "Vanilla\\Cli\\": "cli/src",
-            "Vanilla\\CloudInterops\\": "library/cloud-interops/Vanilla/CloudInterops",
             "Vanilla\\JsConnect\\": "library/js-connect-php/src",
             "Garden\\": "library/Garden",
             "Garden\\Container\\": "library/garden-container/src",
