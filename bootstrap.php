@@ -30,7 +30,6 @@ use Vanilla\Models\TrustedDomainModel;
 use Vanilla\Navigation\BreadcrumbModel;
 use Vanilla\PlainTextLengthValidator;
 use Vanilla\Scheduler\DeferredScheduler;
-use Vanilla\Scheduler\SchedulerInterface;
 use Vanilla\Search\AbstractSearchDriver;
 use Vanilla\Search\GlobalSearchType;
 use Vanilla\Search\SearchService;
@@ -54,7 +53,6 @@ use Vanilla\Web\TwigRenderer;
 use Vanilla\Web\UASniffer;
 use Vanilla\Widgets\TabWidgetModule;
 use Vanilla\Widgets\TabWidgetTabService;
-use Vanilla\Forum\Draft\ScheduledDraftService;
 use Vanilla\Widgets\LegacyWidgetService;
 
 if (!defined("APPLICATION")) {
