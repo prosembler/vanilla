@@ -431,9 +431,6 @@ if (!function_exists("formatErrorException")) {
             case $errorCode & E_PARSE:
                 $errorType = "PHP Parse error";
                 break;
-            case $errorCode & E_STRICT:
-                $errorType = "PHP Strict standards";
-                break;
         }
 
         $stackTrace = c("Garden.Errors.StackTrace") ? $exception->getTrace() : null;
