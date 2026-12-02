@@ -107,7 +107,8 @@
         "nette/robot-loader": "^3",
         "phpunit/phpunit": "~9.0",
         "symfony/phpunit-bridge": "^5",
-        "vimeo/psalm": "^7"
+        "phpstan/phpstan": "*",
+        "phing/phing": "^2.17"
     },
     "autoload": {
         "classmap": [
@@ -143,6 +144,9 @@
         }
     },
     "scripts": {
+      "test": "vendor/bin/phpunit --no-coverage --no-extensions --colors=always",
+      "build": "cd build; ../vendor/bin/phing; cd ..",
+      "stan": "vendor/bin/phpstan analyse --debug -vvv"
     },
     "autoload-dev": {
         "psr-4": {

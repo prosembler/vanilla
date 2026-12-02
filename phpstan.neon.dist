@@ -1,0 +1,29 @@
+parameters:
+  level: 0
+  ignoreErrors:
+    - identifier: parameter.implicitlyNullable
+    - identifier: return.missing
+  paths:
+    - library
+    - applications
+  excludePaths:
+    - applications/conversations/views
+    - applications/dashboard/views
+    - applications/dashboard/tests
+    - applications/vanilla/views
+    - applications/vanilla/tests
+    - library/deprecated
+    - library/garden-container/tests
+    - library/garden-git/tests
+    - library/garden-schema/tests
+    - library/garden-sites/tests
+    - library/garden-utils/tests
+    - library/nbbc/doc
+    - library/nbbc/examples
+    - library/nbbc/tests
+    - library/safecurl/tests
+    - library/setup
+    - library/src
+  bootstrapFiles:
+    - environment.php
+  editorUrl: 'phpstorm://open?file=%%file%%&line=%%line%%'
