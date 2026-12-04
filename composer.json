@@ -23,7 +23,7 @@
     ],
     "config": {
         "platform": {
-            "php": "8.4.3"
+            "php": "8.3"
         }
     },
     "repositories": [
@@ -74,11 +74,11 @@
         "ramsey/uuid": "^4",
         "slim/psr7": "^1",
         "smarty/smarty": "^5",
-        "symfony/cache": "^8",
-        "symfony/console": "^8",
-        "symfony/css-selector": "^8",
-        "symfony/filesystem": "^8",
-        "symfony/lock": "^8",
+        "symfony/cache": "^7",
+        "symfony/console": "^7",
+        "symfony/css-selector": "^7",
+        "symfony/filesystem": "^7",
+        "symfony/lock": "^7",
         "symfony/polyfill-intl-idn": "^1",
         "symfony/polyfill-php80": "^1",
         "symfony/polyfill-php81": "^1",
@@ -86,7 +86,7 @@
         "symfony/polyfill-php83": "^1",
         "symfony/polyfill-php84": "^1",
         "symfony/process": "*",
-        "symfony/yaml": "^8",
+        "symfony/yaml": "^7",
         "twig/twig": "^3",
         "prosembler/garden-password": "dev-master",
         "prosembler/htmlawed": "dev-master",
