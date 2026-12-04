@@ -88,7 +88,7 @@ TXT;
      * @param InputInterface $input
      * @param OutputInterface $output
      */
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->logger()->title("Fetching remote branches");
         ShellUtils::shellOrThrow("git fetch --all");

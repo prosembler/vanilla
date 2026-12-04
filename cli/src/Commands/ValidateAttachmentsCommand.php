@@ -130,7 +130,7 @@ class ValidateAttachmentsCommand extends DatabaseCommand
     /**
      * Fetch every file to make sure it's a valid entry.
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $totalStartTime = microtime(true);
         $offset = 0;

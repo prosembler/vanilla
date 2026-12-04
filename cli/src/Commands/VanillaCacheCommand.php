@@ -32,7 +32,7 @@ class VanillaCacheCommand extends Console\Command\Command
     /**
      * @inheritdoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->logger()->info("Clearing PHP file caches.");
         ComposerHelper::clearPhpCache();

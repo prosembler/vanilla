@@ -87,7 +87,7 @@ class RecalculatePoints extends DatabaseCommand
     /**
      * Recalculate the points and badges on a community.
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         ShellUtils::promptYesNo(
             "Recalculating the points will remove the current points data. Are you sure you want to proceed?",

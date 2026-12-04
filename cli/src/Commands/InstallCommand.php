@@ -33,7 +33,7 @@ class InstallCommand extends Console\Command\Command
     /**
      * @inheritdoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         if (self::isInstalled()) {
             $this->logger()->success("vnla is already installed.");

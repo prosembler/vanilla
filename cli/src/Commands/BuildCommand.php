@@ -8,11 +8,8 @@ namespace Vanilla\Cli\Commands;
 use Symfony\Component\Console;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Process\Process;
 use Vanilla\Cli\Utils\InstallDataTrait;
 use Vanilla\Cli\Utils\ScriptLoggerTrait;
-use Vanilla\Cli\Utils\ShellUtils;
-use Webmozart\PathUtil\Path;
 
 /**
  * Build frontend assets.
@@ -93,7 +90,7 @@ class BuildCommand extends Console\Command\Command
      * @param OutputInterface $output
      * @return int
      */
-    public function execute(InputInterface $input, OutputInterface $output)
+    public function execute(InputInterface $input, OutputInterface $output): int
     {
         $env = [
             "BUILD_SECTIONS" => implode(",", $this->sections),

@@ -122,7 +122,7 @@ class IndexMentionsCommand extends DatabaseCommand
     /**
      * Index the user mentions.
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $totalStartTime = microtime(true);
 
@@ -135,7 +135,7 @@ class IndexMentionsCommand extends DatabaseCommand
 
             if (empty($results)) {
                 $this->logger()->success("There are no {$recordType}s to index.");
-                return;
+                return 0;
             }
 
             while ($currentMax < $maxID) {

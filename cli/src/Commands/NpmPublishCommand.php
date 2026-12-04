@@ -55,7 +55,7 @@ class NpmPublishCommand extends Console\Command\Command
      * @param InputInterface $input
      * @param OutputInterface $output
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->validateNpmLogin();
         $this->listCurrentVersions();

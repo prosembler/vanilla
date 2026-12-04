@@ -74,7 +74,7 @@ class SyncFontsCommand extends Console\Command\Command
     /**
      * @inheritdoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         foreach (self::FONTS_SOURCES as $fontName => $fontUrl) {
             $this->syncFont($fontName, $fontUrl);

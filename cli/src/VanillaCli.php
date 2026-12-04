@@ -23,7 +23,6 @@ use UserModel;
 use Vanilla\Addon;
 use Vanilla\AddonManager;
 use Vanilla\Bootstrap;
-use Vanilla\Cli\Docker\Service\AbstractService;
 use Vanilla\Cli\Utils\ScriptLoggerTrait;
 use Vanilla\Cli\Utils\SimpleScriptLogger;
 use Vanilla\Contracts;
@@ -59,7 +58,7 @@ class VanillaCli extends Console\Application
         $addonManager->startAddonsByKey(["dashboard"], Addon::TYPE_ADDON);
 
         foreach ($this->getCommandClasses() as $commandClass) {
-            $this->add($this->container->get($commandClass));
+            $this->addCommand($this->container->get($commandClass));
         }
 
         foreach (Commands\DockerCommand::allServiceInstances() as $service) {
@@ -101,14 +100,14 @@ class VanillaCli extends Console\Application
      */
     protected function addPlaceholderCommands(): void
     {
-        $this->add(
+        $this->addCommand(
             new Commands\PlaceholderCommand(
                 "composer",
                 "Execute a composer command.",
                 new Console\Input\InputDefinition([])
             )
         );
-        $this->add(
+        $this->addCommand(
             new Commands\PlaceholderCommand("php", "Execute a php command.", new Console\Input\InputDefinition([]))
         );
     }
@@ -272,7 +271,7 @@ class VanillaCli extends Console\Application
      * @param OutputInterface $output
      * @return void
      */
-    protected function configureIO(InputInterface $input, OutputInterface $output)
+    protected function configureIO(InputInterface $input, OutputInterface $output): void
     {
         parent::configureIO($input, $output);
         if ($output->isVerbose()) {

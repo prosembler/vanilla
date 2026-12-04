@@ -58,7 +58,7 @@ class SpawnSiteCommand extends Console\Command\Command
     /**
      * @inheritdoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         // Do we have a base path?
         /** @var Console\Helper\QuestionHelper $helper */

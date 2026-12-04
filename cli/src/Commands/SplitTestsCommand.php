@@ -68,7 +68,7 @@ class SplitTestsCommand extends Console\Command\Command
     /**
      * @inheritdoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $outputRegex = $input->getOption("output-regex") ?? false;
 

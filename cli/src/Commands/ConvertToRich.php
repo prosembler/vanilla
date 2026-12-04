@@ -121,7 +121,7 @@ class ConvertToRich extends DatabaseCommand
     /**
      * @inheritdoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $startTime = microtime(true);
         $this->logger()->info("Initializing mock browser. This might take a while.");
