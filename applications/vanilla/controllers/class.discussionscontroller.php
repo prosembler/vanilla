@@ -35,9 +35,10 @@ class DiscussionsController extends VanillaController
     /** @var boolean Value indicating whether to show the category following filter */
     public $enableFollowingFilter = false;
     public mixed $CountCommentsPerPage;
-    public Gdn_DataSet|false $AnnounceData;
+    public Gdn_DataSet|false $AnnounceData = false;
     public bool|PagerModule $Pager;
     public Gdn_DataSet $DiscussionData;
+    public mixed $CanEditDiscussions;
 
     /**
      * @return void
