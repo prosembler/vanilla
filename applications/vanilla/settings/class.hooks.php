@@ -1465,7 +1465,7 @@ class VanillaHooks extends Gdn_Plugin
 
         if ($discussion ?? false) {
             $eventManager = Gdn::eventManager();
-            $eventManager->fire("reactionModel_beforeReact", $discussion);
+            $eventManager->fire("vanillReactionModel_beforeReact", $discussion);
             $category = CategoryModel::categories($discussion->CategoryID);
             $Sender->permission("Vanilla.Discussions.View", true, "Category", $category["PermissionCategoryID"]);
         }

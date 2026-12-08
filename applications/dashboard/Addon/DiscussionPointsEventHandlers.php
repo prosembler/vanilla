@@ -58,7 +58,7 @@ class DiscussionPointsEventHandlers implements EventHandlersInterface
      * @throws ContainerException
      * @throws NotFoundException|NoResultsException
      */
-    public function reactionModel_reaction_handler(VanillaReactionModel $sender, array $args): void
+    public function vanillaReactionModel_reaction_handler(VanillaReactionModel $sender, array $args): void
     {
         $validRecordTypes = array_values(array_filter(array_column(\DiscussionModel::discussionTypes(), "apiType")));
 
@@ -82,7 +82,7 @@ class DiscussionPointsEventHandlers implements EventHandlersInterface
                         // Log error and continue as the action is not registered.
                         $this->log->debug("Action $actionType was not processed as it was not registered.", [
                             Logger::FIELD_CHANNEL => Logger::CHANNEL_APPLICATION,
-                            Logger::FIELD_EVENT => "reactionModel_reaction_handler",
+                            Logger::FIELD_EVENT => "vanillaReactionModel_reaction_handler",
                             Logger::FIELD_TAGS => ["automationRules"],
                             "automationRuleID" => $automationRule["automationRuleID"],
                             "automationRuleRevisionID" => $automationRule["automationRuleRevisionID"],

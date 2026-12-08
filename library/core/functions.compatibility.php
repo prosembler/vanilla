@@ -342,7 +342,8 @@ function setvalr($key, &$collection, $value = null)
         if (is_array($collection)) {
             return $collection[$key] = $value;
         } else {
-            return $collection->$key = $value;
+            @$collection->$key = $value;
+            return $value;
         }
     }
 }

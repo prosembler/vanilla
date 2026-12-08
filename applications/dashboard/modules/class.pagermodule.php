@@ -86,6 +86,11 @@ class PagerModule extends Gdn_Module
      * instead. Default is FALSE, meaning that the simple pager is displayed.
      */
     protected $_Totalled;
+    public mixed $HtmlBefore = '';
+    /**
+     * @var float|mixed
+     */
+    public mixed $_PageCount;
 
     /**
      *

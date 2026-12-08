@@ -95,7 +95,7 @@ class PostReactions implements YagaRule
 
     public function hooks()
     {
-        return ["reactionModel_afterReactionSave"];
+        return ["vanillaReactionModel_afterReactionSave"];
     }
 
     public function description()

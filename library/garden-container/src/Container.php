@@ -615,7 +615,7 @@ class Container implements ContainerInterface, ContainerConfigurationInterface
                     $constructor->invokeArgs($instance, $constructorArgs);
                 } catch (\Throwable $ex) {
                     unset($this->instances[$nid]);
-                    #var_dump($ex); die('this catch block in unhinged');
+                    var_dump($ex); die('this catch block in unhinged');
                     throw $ex;
                 }
             } else {

@@ -27,6 +27,7 @@ class QuickLink implements \JsonSerializable
 
     /** @var int|null */
     private $countLimit;
+    private ?string $permission;
 
     /**
      * Constructor.

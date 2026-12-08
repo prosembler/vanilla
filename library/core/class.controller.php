@@ -1278,14 +1278,14 @@ class Gdn_Controller extends Gdn_Pluggable implements CacheControlConstantsInter
 
             // Find the class and instantiate an instance..
             if (Gdn::factoryExists($Property)) {
-                $this->$Property = Gdn::factory($Property);
+                @$this->$Property = Gdn::factory($Property);
             }
             if (Gdn::factoryExists($Class)) {
                 // Instantiate from the factory.
-                $this->$Property = Gdn::factory($Class);
+                @$this->$Property = Gdn::factory($Class);
             } elseif (class_exists($Class)) {
                 // Instantiate as an object.
-                $this->$Property = new $Class();
+                @$this->$Property = new $Class();
             } else {
                 trigger_error(
                     errorMessage('The "' . $Class . '" class could not be found.', $this->ClassName, "__construct"),

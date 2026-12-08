@@ -13,6 +13,7 @@ class UserProfileFieldsExpander extends \Vanilla\Web\AbstractApiExpander
 {
     /** @var string  */
     private $baseKey = "profileFields";
+    private ProfileFieldModel $profileFieldModel;
 
     /**
      * D.I.

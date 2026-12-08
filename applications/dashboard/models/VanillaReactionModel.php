@@ -16,7 +16,7 @@ use Vanilla\Utility\CamelCaseScheme;
 use Garden\Schema\Schema;
 
 /**
- * Class ReactionModel
+ * Class VanillaReactionModel
  */
 class VanillaReactionModel extends Gdn_Model implements EventFromRowInterface, LoggerAwareInterface
 {
@@ -243,7 +243,7 @@ class VanillaReactionModel extends Gdn_Model implements EventFromRowInterface, L
             $where["UrlCode"] = $urlCode;
         }
 
-        $typesWhere = $this->eventManager->fireFilter("reactionModel_getReactionTypesFilter", $where, $record);
+        $typesWhere = $this->eventManager->fireFilter("vanillaReactionModel_getReactionTypesFilter", $where, $record);
         $types = self::getReactionTypes($typesWhere);
         $tagIDs = array_column($types, "TagID", "TagID");
 
@@ -497,7 +497,7 @@ class VanillaReactionModel extends Gdn_Model implements EventFromRowInterface, L
             "Class" => $classes,
             "Active" => 1,
         ];
-        $typesWhere = $this->eventManager->fireFilter("reactionModel_getReactionTypesFilter", $typesWhere, $row);
+        $typesWhere = $this->eventManager->fireFilter("vanillaReactionModel_getReactionTypesFilter", $typesWhere, $row);
         $result = self::getReactionTypes($typesWhere);
         $result = array_values($result);
 
@@ -1219,7 +1219,7 @@ class VanillaReactionModel extends Gdn_Model implements EventFromRowInterface, L
             "logOperation" => $logOperation,
         ];
         // Allow addons to validate or modify data before save.
-        $data = $this->eventManager->fireFilter("reactionModel_react_saveData", $data, $this, $reactionType);
+        $data = $this->eventManager->fireFilter("vanillaReactionModel_react_saveData", $data, $this, $reactionType);
 
         // Create unique key based on the RecordID and UserID to limit requests on a record.
         $lockKey = "Reactions." . $recordID . "." . $userID;
