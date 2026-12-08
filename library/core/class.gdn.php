@@ -9,6 +9,7 @@
  * @since 2.0
  */
 
+use Garden\Container\Container;
 use Garden\Container\ContainerException;
 use Garden\Container\NotFoundException;
 use Garden\EventManager;
@@ -72,7 +73,7 @@ class Gdn
     const FactoryRealSingleton = "RealSingleton";
 
     /**
-     * @var \Garden\Container\Container
+     * @var Container
      */
     private static $container;
 
@@ -656,17 +657,17 @@ class Gdn
     /**
      * Get the global container.
      *
-     * @return \Garden\Container\Container Returns the container.
+     * @return Container Returns the container.
      */
     public static function getContainer()
     {
         if (self::$container === null) {
             $dic = new Garden\Container\Container();
 
-            $dic->setInstance(\Garden\Container\Container::class, $dic)
+            $dic->setInstance(Container::class, $dic)
                 ->setInstance(\Psr\Container\ContainerInterface::class, $dic)
 
-                ->rule(\Interop\Container\ContainerInterface::class)
+                ->rule(\Psr\Container\ContainerInterface::class)
                 ->setClass(\Vanilla\InteropContainer::class);
 
             self::$container = $dic;
@@ -680,9 +681,9 @@ class Gdn
      * There is intentionally only a setter for the container because use of the Gdn object should begin to be limited in
      * favor of the container.
      *
-     * @param ?\Garden\Container\Container $container
+     * @param ?Container $container
      */
-    public static function setContainer(?\Garden\Container\Container $container = null)
+    public static function setContainer(?Container $container = null)
     {
         self::$container = $container;
 

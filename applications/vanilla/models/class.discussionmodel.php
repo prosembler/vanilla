@@ -19,7 +19,6 @@ use Garden\Web\Redirect;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
 use Vanilla\Attributes;
-use Vanilla\Logging\AuditLogger;
 use Vanilla\Community\Events\DiscussionEvent;
 use Vanilla\Community\Events\DiscussionQueryEvent;
 use Vanilla\Community\Events\DiscussionStatusEvent;
@@ -29,9 +28,7 @@ use Vanilla\Contracts\Formatting\FormatFieldInterface;
 use Vanilla\Contracts\Models\CrawlableInterface;
 use Vanilla\Contracts\Models\FragmentFetcherInterface;
 use Vanilla\Contracts\Models\VectorizeInterface;
-use Vanilla\Dashboard\AiSuggestionModel;
 use Vanilla\Dashboard\Models\AggregateCountableInterface;
-use Vanilla\Dashboard\Models\AiSuggestionSourceService;
 use Vanilla\Dashboard\Models\PremoderationModel;
 use Vanilla\Dashboard\Models\RecordStatusModel;
 use Vanilla\Dashboard\Models\UserMentionsInterface;
@@ -54,7 +51,6 @@ use Vanilla\ImageSrcSet\ImageSrcSetService;
 use Vanilla\ImageSrcSet\MainImageSchema;
 use Vanilla\Logging\ErrorLogger;
 use Vanilla\Logger;
-use Vanilla\Models\CollectionModel;
 use Vanilla\Permissions;
 use Vanilla\PostTypeConversionPayload;
 use Vanilla\Premoderation\PremoderationException;
@@ -84,7 +80,6 @@ use Vanilla\Utility\InstanceValidatorSchema;
 use Vanilla\Utility\ModelUtils;
 use Vanilla\Web\SystemCallableInterface;
 use Vanilla\Formatting\Formats\TextFormat;
-use Vanilla\Dashboard\Events\DiscussionPostTypeChangeEvent;
 
 /**
  * Manages discussions data.
@@ -286,9 +281,7 @@ class DiscussionModel extends Gdn_Model implements
     /** @var DiscussionStatusModel */
     private $discussionStatusModel;
 
-    private AiSuggestionModel $aiSuggestionModel;
-
-    private ReactionModel $reactionModel;
+    private VanillaReactionModel $reactionModel;
 
     private PostMetaModel $postMetaModel;
 
@@ -324,7 +317,6 @@ class DiscussionModel extends Gdn_Model implements
             SiteSectionModel $siteSectionModel,
             UserMentionsModel $userMentionsModel,
             DiscussionStatusModel $discussionStatusModel,
-            AiSuggestionModel $aiSuggestionModel,
             PostMetaModel $postMetaModel,
             PostTypeModel $postTypeModel
         ) {
@@ -334,7 +326,6 @@ class DiscussionModel extends Gdn_Model implements
             $this->siteSectionModel = $siteSectionModel;
             $this->userMentionsModel = $userMentionsModel;
             $this->discussionStatusModel = $discussionStatusModel;
-            $this->aiSuggestionModel = $aiSuggestionModel;
             $this->postMetaModel = $postMetaModel;
             $this->postTypeModel = $postTypeModel;
         });
@@ -352,7 +343,7 @@ class DiscussionModel extends Gdn_Model implements
             trigger_error($ex->getMessage(), E_USER_NOTICE);
         }
         $this->logger = Gdn::getContainer()->get(\Psr\Log\LoggerInterface::class);
-        $this->reactionModel = Gdn::getContainer()->get(ReactionModel::class);
+        $this->reactionModel = Gdn::getContainer()->get(VanillaReactionModel::class);
     }
 
     /**
@@ -4577,25 +4568,6 @@ SQL;
 
         // Get the discussion's parsed body's first image & get the srcset for it.
         $result["image"] = $this->formatterService->parseMainImage($bodyParsed, $format);
-
-        // Return suggestions if suggestions are enabled and exist for the discussion
-        if (FeatureFlagHelper::featureEnabled("AISuggestions")) {
-            $aiConfig = AiSuggestionSourceService::aiSuggestionConfigs();
-            if ($aiConfig["enabled"]) {
-                $aiSuggestion = Gdn::getContainer()->get(AiSuggestionSourceService::class);
-                $suggestAnswers = $aiSuggestion->checkIfUserHasEnabledAiSuggestions();
-                if ($suggestAnswers) {
-                    $result["suggestions"] = $this->aiSuggestionModel->getByDiscussionID($row["DiscussionID"]);
-                    if (count($result["suggestions"]) > 0) {
-                        $result["showSuggestions"] =
-                            $result["attributes"]["showSuggestions"] ?? $result["countComments"] == 0;
-                        if (isset($result["attributes"]["showSuggestions"])) {
-                            unset($result["attributes"]["showSuggestions"]);
-                        }
-                    }
-                }
-            }
-        }
 
         return $result;
     }

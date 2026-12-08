@@ -17,7 +17,7 @@ function smarty_function_knowledge_link($params, &$smarty)
         return "";
     }
 
-    if (gdn::session()->checkPermission("knowledge.kb.view")) {
+    if (Gdn::session()->checkPermission("knowledge.kb.view")) {
         $wrap = val("wrap", $params, "li");
         return Gdn_Theme::link(
             "kb",

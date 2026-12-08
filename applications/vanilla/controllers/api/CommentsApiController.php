@@ -58,19 +58,19 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
      * DI.
      */
     public function __construct(
-        private CommentModel $commentModel,
-        private CommentThreadModel $threadModel,
-        private DiscussionModel $discussionModel,
-        private UserModel $userModel,
-        private ReactionModel $reactionModel,
+        private CommentModel                                          $commentModel,
+        private CommentThreadModel                                    $threadModel,
+        private DiscussionModel                                       $discussionModel,
+        private UserModel                                             $userModel,
+        private VanillaReactionModel                                  $reactionModel,
         private \Vanilla\Forum\Models\CommunityManagement\ReportModel $reportModel,
-        private EscalationModel $escalationModel,
-        private ConfigurationInterface $config,
-        private LayoutViewModel $layoutViewModel,
-        private LayoutModel $layoutModel,
-        private ContentDraftModel $contentDraftModel,
-        private LongRunner $longRunner,
-        private CategoryModel $categoryModel
+        private EscalationModel                                       $escalationModel,
+        private ConfigurationInterface                                $config,
+        private LayoutViewModel                                       $layoutViewModel,
+        private LayoutModel                                           $layoutModel,
+        private ContentDraftModel                                     $contentDraftModel,
+        private LongRunner                                            $longRunner,
+        private CategoryModel                                         $categoryModel
     ) {
     }
 
@@ -1124,8 +1124,8 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         $comment = $this->commentByID($id);
         $this->commentModel->hasViewPermission($comment["parentRecordType"], $comment["parentRecordID"], throw: true);
         $body = $in->validate($body);
-        ReactionModel::checkReactionPermissions($body["reactionType"]);
-        $this->reactionModel->react("Comment", $id, $body["reactionType"], null, false, ReactionModel::FORCE_ADD);
+        VanillaReactionModel::checkReactionPermissions($body["reactionType"]);
+        $this->reactionModel->react("Comment", $id, $body["reactionType"], null, false, VanillaReactionModel::FORCE_ADD);
 
         // Refresh the comment to grab its updated attributes.
         $comment = $this->commentByID($id);
@@ -1167,8 +1167,8 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         $reaction = $this->reactionModel->getUserReaction($userID, "Comment", $id);
         if ($reaction) {
             $urlCode = $reaction["UrlCode"];
-            ReactionModel::checkReactionPermissions($urlCode);
-            $this->reactionModel->react("Comment", $id, $urlCode, $userID, false, ReactionModel::FORCE_REMOVE);
+            VanillaReactionModel::checkReactionPermissions($urlCode);
+            $this->reactionModel->react("Comment", $id, $urlCode, $userID, false, VanillaReactionModel::FORCE_REMOVE);
         } else {
             new NotFoundException("Reaction");
         }

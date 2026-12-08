@@ -9,7 +9,6 @@ use Garden\Container\Container;
 use Garden\EventManager;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
-use Vanilla\Logging\LogEntry;
 use Vanilla\Utility\ArrayUtils;
 use Vanilla\Utility\DebugUtils;
 use Vanilla\Utility\PhpClassParsed;

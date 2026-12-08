@@ -10,12 +10,10 @@ use Garden\EventManager;
 use Garden\Schema\Validation;
 use Garden\Schema\ValidationException;
 use Gdn_Configuration;
-use PermissionModel;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
 use Vanilla\Addon;
 use Vanilla\AddonManager;
-use Vanilla\AddonStructure;
 use Vanilla\Dashboard\Events\AddonToggledEvent;
 use Vanilla\Logger;
 use Vanilla\Logging\AuditLogger;
@@ -428,7 +426,7 @@ class AddonModel implements LoggerAwareInterface
             );
         }
 
-        $addons = array_filter($addons, function (Addon $addon = null) use ($where, $am) {
+        $addons = array_filter($addons, function (?Addon $addon = null) use ($where, $am) {
             if ($addon === null) {
                 return false;
             }

@@ -27,9 +27,7 @@ use Vanilla\Utility\ArrayUtils;
 use Vanilla\Attributes;
 use Vanilla\Community\Events\CommentQueryEvent;
 use Vanilla\Community\Schemas\PostFragmentSchema;
-use Vanilla\Dashboard\AiSuggestionModel;
 use Vanilla\Dashboard\Models\PremoderationModel;
-use Vanilla\Dashboard\Models\AiSuggestionSourceService;
 use Vanilla\Dashboard\Models\UserMentionsInterface;
 use Vanilla\Dashboard\Models\UserMentionsModel;
 use Vanilla\Database\SetLiterals\Increment;
@@ -144,12 +142,9 @@ class CommentModel extends Gdn_Model implements
     /** @var UserMentionsModel */
     private $userMentionsModel;
 
-    /** @var AiSuggestionModel */
-    private $aiSuggestionModel;
-
     private CommentThreadModel $threadModel;
 
-    private ReactionModel $reactionModel;
+    private VanillaReactionModel $reactionModel;
 
     /** @var array<string, AbstractCommentParentHandler> */
     private array $parentHandlers;
@@ -183,8 +178,7 @@ class CommentModel extends Gdn_Model implements
         $this->setMediaModel(Gdn::getContainer()->get(MediaModel::class));
         $this->setSessionInterface(Gdn::getContainer()->get("Session"));
         $this->ownSite = \Gdn::getContainer()->get(OwnSite::class);
-        $this->reactionModel = Gdn::getContainer()->get(ReactionModel::class);
-        $this->aiSuggestionModel = Gdn::getContainer()->get(AiSuggestionModel::class);
+        $this->reactionModel = Gdn::getContainer()->get(VanillaReactionModel::class);
         $this->threadModel = Gdn::getContainer()->get(CommentThreadModel::class);
         $this->layoutViewModel = Gdn::getContainer()->get(LayoutViewModel::class);
         $this->layoutModel = Gdn::getContainer()->get(LayoutModel::class);
@@ -1712,13 +1706,6 @@ TWIG;
 
         // Get the comment's parsed content's first image & get the srcset for it.
         $result["image"] = $this->formatterService->parseMainImage($rawBody, $format);
-
-        if (
-            \Vanilla\FeatureFlagHelper::featureEnabled("AISuggestions") &&
-            isset($result["attributes"]["aiSuggestionID"])
-        ) {
-            $result["suggestion"] = $this->aiSuggestionModel->getByID($result["attributes"]["aiSuggestionID"]);
-        }
 
         return $result;
     }

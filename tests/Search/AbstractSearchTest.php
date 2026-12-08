@@ -119,7 +119,7 @@ abstract class AbstractSearchTest extends AbstractAPIv2Test
         array $searchParams,
         array $expectedFields,
         bool $strictOrder = false,
-        int $count = null
+        ?int $count = null
     ): HttpResponse {
         $response = $this->performSearch($searchParams);
         $this->lastSearchResponse = $response;

@@ -81,7 +81,7 @@ class PageTest extends SiteTestCase
      *
      * @dataProvider providePermissions
      */
-    public function testPermissionCheck(array $permissions, array $args, string $exception = null)
+    public function testPermissionCheck(array $permissions, array $args, ?string $exception = null)
     {
         /** @var PageFixture $fixture */
         $fixture = self::container()->get(PageFixture::class);

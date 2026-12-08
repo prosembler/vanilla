@@ -31,6 +31,7 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
         } else {
             return gettype($key);
         }
+        return '';
     }
 
     /**

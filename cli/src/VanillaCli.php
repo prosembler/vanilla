@@ -75,23 +75,19 @@ class VanillaCli extends Console\Application
     {
         return [
             Commands\BuildCommand::class,
-            Commands\StorybookCommand::class,
             Commands\VanillaCacheCommand::class,
             Commands\InstallCommand::class,
             Commands\SplitTestsCommand::class,
             Commands\IndexMentionsCommand::class,
             Commands\BackportCommand::class,
             Commands\DockerCommand::class,
-            Commands\DockerBuildCommand::class,
             Commands\ValidateAttachmentsCommand::class,
-            Commands\SyncFontsCommand::class,
             Commands\RecalculatePoints::class,
             Commands\ConvertToRich::class,
             Commands\ReparseRich2Quotes::class,
             Commands\SpawnSiteCommand::class,
             Commands\ValidateDataCommand::class,
             Commands\GenerateDataCommand::class,
-            Commands\NpmPublishCommand::class,
         ];
     }
 

@@ -1326,14 +1326,14 @@ class JsConnectPlugin extends SSOAddon implements CacheControlConstantsInterface
                 $sender->addDefinition("JsConnectTestMode", true);
             }
 
-            if (gdn::config("Garden.PrivateCommunity") && $provider["IsDefault"]) {
+            if (Gdn::config("Garden.PrivateCommunity") && $provider["IsDefault"]) {
                 // jsconnect.js needs to know to not to redirect if there is an error
                 // and PrivateCommunity is on and this is the only log in method,
                 // this causes a loop.
                 $sender->addDefinition("PrivateCommunity", true);
                 $sender->addDefinition(
                     "GenericSSOErrorMessage",
-                    gdn::translate("An error has occurred, please try again.")
+                    Gdn::translate("An error has occurred, please try again.")
                 );
             }
 

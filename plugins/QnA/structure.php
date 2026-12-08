@@ -219,7 +219,7 @@ if (c("Plugins.QnA.Reactions", true)) {
 
 /** @psalm-suppress InaccessibleProperty  */
 if ($this->Reactions) {
-    $Rm = new ReactionModel();
+    $Rm = new VanillaReactionModel();
 
     if (
         Gdn::structure()

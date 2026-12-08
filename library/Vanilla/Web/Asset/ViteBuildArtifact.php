@@ -5,7 +5,6 @@
 
 namespace Vanilla\Web\Asset;
 
-use Vanilla\Addon;
 use Vanilla\Contracts\Web\AssetInterface;
 use Vanilla\Contracts\Web\AssetTrait;
 use Webmozart\PathUtil\Path;

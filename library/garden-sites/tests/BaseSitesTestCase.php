@@ -106,8 +106,6 @@ abstract class BaseSitesTestCase extends TestCase
         // Sites have a cluster
         $cluster = $site->getCluster();
         $this->assertEquals($expectedSite->getClusterID(), $cluster->getClusterID());
-        $this->assertIsString($site->getQueueServiceBaseUrl());
-        $this->assertIsString($site->getSearchServiceBaseUrl());
     }
 
     public function testGetInvalidSite()

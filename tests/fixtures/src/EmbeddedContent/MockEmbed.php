@@ -23,7 +23,7 @@ class MockEmbed extends AbstractEmbed
      * @param array $data
      * @param array|null $allowedTypes
      */
-    public function __construct(array $data, array $allowedTypes = null)
+    public function __construct(array $data, ?array $allowedTypes = null)
     {
         if ($allowedTypes) {
             $this->allowedTypes = $allowedTypes;

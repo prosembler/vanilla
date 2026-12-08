@@ -1,7 +1,7 @@
 parameters:
   level: 0
   ignoreErrors:
-    - identifier: parameter.implicitlyNullable
+    #- identifier: parameter.implicitlyNullable
     - identifier: return.missing
   paths:
     - library

@@ -14,6 +14,8 @@ use Vanilla\Formatting\Html\HtmlDocument;
  */
 class TrimWordsProcessor extends HtmlProcessor
 {
+    private ?int $wordCount;
+
     /**
      * TrimWordsProcessor constructor.
      *

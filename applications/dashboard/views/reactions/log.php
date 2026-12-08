@@ -9,7 +9,7 @@
             <td class="ReactionsLog-User"><?php echo userAnchor($Row); ?></td>
             <td class="ReactionsLog-Reaction">
             <?php
-                $ReactionType = ReactionModel::fromTagID($Row['TagID']);
+                $ReactionType = VanillaReactionModel::fromTagID($Row['TagID']);
                 echo htmlspecialchars($ReactionType['Name']);
             ?>
             </td>

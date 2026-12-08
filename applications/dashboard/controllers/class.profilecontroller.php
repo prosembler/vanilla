@@ -2055,7 +2055,7 @@ EOT;
             $private = $this->UserModel->getAttribute($this->User->UserID, "Private", "0");
             $hasPrivateProfile = (bool) $private;
             if (
-                (($this->User->Banned && gdn::config("Vanilla.BannedUsers.PrivateProfiles")) || $hasPrivateProfile) &&
+                (($this->User->Banned && Gdn::config("Vanilla.BannedUsers.PrivateProfiles")) || $hasPrivateProfile) &&
                 !$isOwnProfile
             ) {
                 throw permissionException("@" . t(self::PRIVATE_PROFILE));
@@ -2260,7 +2260,7 @@ EOT;
     {
         $this->permission("Garden.Profiles.View");
 
-        $reactionType = ReactionModel::reactionTypes($reaction);
+        $reactionType = VanillaReactionModel::reactionTypes($reaction);
         if (!$reactionType) {
             throw notFoundException();
         }
@@ -2275,7 +2275,7 @@ EOT;
         $this->setData("_Limit", $limit + 1);
 
         // Try to query five additional records to compensate for user permission and deleted record issues.
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         $data = $reactionModel->getRecordsWhere(
             [
                 "TagID" => $reactionType["TagID"] ?? null,
@@ -2296,7 +2296,7 @@ EOT;
         }
         if (
             checkPermission("Garden.Reactions.View") &&
-            Gdn::config("Vanilla.Reactions.ShowUserReactions", ReactionModel::RECORD_REACTIONS_DEFAULT) === "avatars"
+            Gdn::config("Vanilla.Reactions.ShowUserReactions", VanillaReactionModel::RECORD_REACTIONS_DEFAULT) === "avatars"
         ) {
             $reactionModel->joinUserTags($data);
         }

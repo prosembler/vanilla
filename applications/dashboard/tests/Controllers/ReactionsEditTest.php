@@ -7,7 +7,7 @@ namespace VanillaTests\Dashboard\Controllers;
 
 use Gdn;
 use ReactionsController;
-use ReactionModel;
+use VanillaReactionModel;
 use RoleModel;
 use VanillaTests\Fixtures\TestUploader;
 use VanillaTests\SiteTestCase;
@@ -34,7 +34,7 @@ class ReactionsEditTest extends SiteTestCase
         parent::setUp();
         $this->reactionsController = Gdn::getContainer()->get(ReactionsController::class);
         $this->enableCaching();
-        ReactionModel::$ReactionTypes = null;
+        VanillaReactionModel::$ReactionTypes = null;
     }
 
     /**
@@ -56,7 +56,7 @@ class ReactionsEditTest extends SiteTestCase
         $this->bessy()->post("reactions/edit/Spam", $reactionData)->Data;
 
         // Bust the cache.
-        ReactionModel::$ReactionTypes = null;
+        VanillaReactionModel::$ReactionTypes = null;
 
         // We should get a Photo field back with the path to the svg file
         $updatedReaction = $this->bessy()->get("/reactions/edit/Spam")->Data;

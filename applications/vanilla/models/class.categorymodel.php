@@ -3841,7 +3841,7 @@ class CategoryModel extends Gdn_Model implements
     public function createCollection(): CategoryCollection
     {
         try {
-            $collection = gdn::getContainer()->get(CategoryCollection::class);
+            $collection = Gdn::getContainer()->get(CategoryCollection::class);
 
             // Inject the calculator dependency.
             $collection->setConfig(Gdn::config());

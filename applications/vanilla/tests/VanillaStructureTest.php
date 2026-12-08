@@ -68,13 +68,13 @@ class VanillaStructureTest extends SiteTestCase
         $this->assertEquals("config.png", @\HeroImagePlugin::getHeroImageSlug(null));
 
         $smarty = new \stdClass();
-        $this->assertEquals("${uploadBase}config.png", @\smarty_function_hero_image_link([], $smarty));
+        $this->assertEquals("{$uploadBase}config.png", @\smarty_function_hero_image_link([], $smarty));
 
         $ctrl = new \Gdn_Controller();
         $ctrl->setData("Category.CategoryID", $categoryID);
         \Gdn::controller($ctrl);
 
-        $this->assertEquals("${uploadBase}category.png", @\smarty_function_hero_image_link([], $smarty));
+        $this->assertEquals("{$uploadBase}category.png", @\smarty_function_hero_image_link([], $smarty));
     }
 
     /**

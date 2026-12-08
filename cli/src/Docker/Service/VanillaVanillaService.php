@@ -26,7 +26,7 @@ class VanillaVanillaService extends AbstractService
             new ServiceDescriptor(
                 serviceID: self::SERVICE_ID,
                 label: "Vanilla",
-                containerName: "vanilla-cloud-php",
+                containerName: "vanilla-php",
                 url: $this->getUrls()
             )
         );
@@ -92,7 +92,6 @@ class VanillaVanillaService extends AbstractService
             "EnabledPlugins.themingapi" => false,
 
             // Bunch of feature flags to enable.
-            "Feature.CommunityManagementBeta.Enabled" => false,
             "Feature.customLayout.discussionList.Enabled" => false,
             "Feature.customLayout.home.Enabled" => false,
             "Feature.customLayout.categoryList.Enabled" => false,
@@ -102,10 +101,6 @@ class VanillaVanillaService extends AbstractService
             "Feature.CustomProfileFields.Enabled" => true,
             "Feature.discussionSiteMaps.Enabled" => true,
             "Feature.NewUserManagement.Enabled" => true,
-            "Feature.Digest.Enabled" => true,
-            "Feature.UnsubscribeLink.Enabled" => true,
-            "Feature.widgetBuilder.Enabled" => true,
-            "Agent.Configuration" => "/srv/vanilla-repositories/vanilla/docker/agent.stub.json",
         ];
     }
 
@@ -135,12 +130,6 @@ class VanillaVanillaService extends AbstractService
         $this->forceSymlink("../docker/bootstrap.before.php", $bootstrapBeforePath);
         $this->forceSymlink("../docker/bootstrap.docker.php", $bootstrapEarlyPath);
 
-        $cloudLinkScript = PATH_ROOT . "/cloud/scripts/symlink-addons";
-        if (file_exists($cloudLinkScript)) {
-            // Make sure our cloud addons are all symlinked.
-            $process = new Process([$cloudLinkScript], PATH_ROOT);
-            $process->mustRun();
-        }
         $this->logger()->debug("Symlinks created");
     }
 

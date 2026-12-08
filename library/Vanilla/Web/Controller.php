@@ -58,10 +58,10 @@ abstract class Controller implements InjectableInterface, CacheControlConstantsI
      * @param Upload $upload File upload handler.
      */
     public function setDependencies(
-        SessionInterface $session = null,
-        EventManager $eventManager = null,
-        LocaleInterface $local = null,
-        Upload $upload
+        ?SessionInterface $session = null,
+        ?EventManager $eventManager = null,
+        ?LocaleInterface $local = null,
+        ?Upload $upload = null
     ) {
         $this->session = $session;
         $this->eventManager = $eventManager;

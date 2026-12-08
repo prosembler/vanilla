@@ -498,7 +498,7 @@ class ForumMergePlugin implements Gdn_IPlugin {
       Gdn::structure()->Database->CapturedSql = [];
 
       // Comment table threshold check
-      $currentComments =  GDN::sql()->query("show table status where Name = '{$px}Comment'")->firstRow()->Rows;
+      $currentComments =  Gdn::sql()->query("show table status where Name = '{$px}Comment'")->firstRow()->Rows;
       if ($currentComments > $this->TableRowThreshold) { // Does the number of rows exceed the threshold?
          // Execute functions for generating the SQL related to structural updates.  SQL is saved in CapturedSql
          Gdn::structure()->table('Comment')->column('OldID', 'int', true, 'key')

@@ -18,7 +18,6 @@ use Vanilla\Database\Operation\CurrentUserFieldProcessor;
 use Vanilla\Database\Operation\JsonFieldProcessor;
 use Vanilla\Database\Operation\ResourceEventProcessor;
 use Vanilla\Exception\Database\NoResultsException;
-use Vanilla\Forum\Models\CommunityMachineTranslationModel;
 use Vanilla\Layout\Providers\MutableLayoutProviderInterface;
 use Vanilla\Layout\View\AbstractCustomLayoutView;
 use Vanilla\Models\FullRecordCacheModel;
@@ -379,14 +378,7 @@ class LayoutModel extends FullRecordCacheModel implements MutableLayoutProviderI
      */
     public function getByID($layoutID): array
     {
-        $layout = $this->selectSingle(["layoutID" => $layoutID]);
-        $communityMachineTranslationModel = Gdn::getContainer()->get(CommunityMachineTranslationModel::class);
-        $layout = $communityMachineTranslationModel->replaceTranslatableRecord(
-            "layout",
-            $layout,
-            \Gdn::locale()->current()
-        );
-        return $layout;
+        return $this->selectSingle(["layoutID" => $layoutID]);
     }
 
     /**

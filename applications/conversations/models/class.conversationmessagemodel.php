@@ -33,7 +33,7 @@ class ConversationMessageModel extends ConversationsModel
         parent::__construct("ConversationMessage");
         $this->PrimaryKey = "MessageID";
         if ($conversationModel === null) {
-            $conversationModel = GDN::getContainer()->get(ConversationModel::class);
+            $conversationModel = Gdn::getContainer()->get(ConversationModel::class);
         }
         $this->conversationModel = $conversationModel;
     }

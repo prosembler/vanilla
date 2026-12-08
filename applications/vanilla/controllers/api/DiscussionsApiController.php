@@ -81,24 +81,24 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
      */
     public function __construct(
         private DiscussionModel $discussionModel,
-        private UserModel $userModel,
-        private CategoryModel $categoryModel,
-        private CommentModel $commentModel,
-        private TagModel $tagModel,
-        private SiteSectionModel $siteSectionModel,
+        private UserModel              $userModel,
+        private CategoryModel          $categoryModel,
+        private CommentModel           $commentModel,
+        private TagModel               $tagModel,
+        private SiteSectionModel       $siteSectionModel,
         private DiscussionExpandSchema $discussionExpandSchema,
-        private RecordStatusModel $recordStatusModel,
-        private RecordStatusLogModel $recordStatusLogModel,
-        private LongRunner $longRunner,
-        private DiscussionStatusModel $discussionStatusModel,
-        private ReactionModel $reactionModel,
-        private Gdn_Database $db,
-        private InterestModel $interestModel,
-        private PostTypeModel $postTypeModel,
-        private PostFieldModel $postFieldModel,
-        private DiscussionPermissions $discussionPermissions,
-        private PostMetaModel $postMetaModel,
-        private ContentDraftModel $contentDraftModel
+        private RecordStatusModel      $recordStatusModel,
+        private RecordStatusLogModel   $recordStatusLogModel,
+        private LongRunner             $longRunner,
+        private DiscussionStatusModel  $discussionStatusModel,
+        private VanillaReactionModel   $reactionModel,
+        private Gdn_Database           $db,
+        private InterestModel          $interestModel,
+        private PostTypeModel          $postTypeModel,
+        private PostFieldModel         $postFieldModel,
+        private DiscussionPermissions  $discussionPermissions,
+        private PostMetaModel          $postMetaModel,
+        private ContentDraftModel      $contentDraftModel
     ) {
     }
 
@@ -2498,8 +2498,8 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         $this->reactionModel->canViewDiscussion($discussion, $session);
         $body = $in->validate($body);
 
-        ReactionModel::checkReactionPermissions($body["reactionType"]);
-        $this->reactionModel->react("Discussion", $id, $body["reactionType"], null, false, ReactionModel::FORCE_ADD);
+        VanillaReactionModel::checkReactionPermissions($body["reactionType"]);
+        $this->reactionModel->react("Discussion", $id, $body["reactionType"], null, false, VanillaReactionModel::FORCE_ADD);
 
         // Refresh the discussion to grab its updated attributes.
         $discussion = $this->discussionByID($id);
@@ -2537,8 +2537,8 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         $reaction = $this->reactionModel->getUserReaction($userID, "Discussion", $id);
         if ($reaction) {
             $urlCode = $reaction["UrlCode"];
-            ReactionModel::checkReactionPermissions($urlCode);
-            $this->reactionModel->react("Discussion", $id, $urlCode, $userID, false, ReactionModel::FORCE_REMOVE);
+            VanillaReactionModel::checkReactionPermissions($urlCode);
+            $this->reactionModel->react("Discussion", $id, $urlCode, $userID, false, VanillaReactionModel::FORCE_REMOVE);
         }
     }
 }

@@ -30,7 +30,7 @@ class NullContainer extends \Garden\Container\Container
     /**
      * Make sure that we fail!
      */
-    public function getArgs($id, array $args = [])
+    public function getArgs($id, array $args = []): mixed
     {
         throw new \Exception(
             "NullContainer is being called which means that the bootstrapping process failed somewhere."

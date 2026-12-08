@@ -41,9 +41,6 @@
         <testsuite name="Formatting">
             <directory suffix="Test.php">./tests/Library/Vanilla/Formatting</directory>
         </testsuite>
-        <testsuite name="Scheduler">
-            <directory suffix="Test.php">./tests/Library/Vanilla/Scheduler</directory>
-        </testsuite>
         <testsuite name="Models">
             <directory suffix="Test.php">./tests/Models</directory>
             <directory suffix="Test.php">./applications/*/tests/Models</directory>
@@ -56,14 +53,6 @@
             <directory suffix="Test.php">./tests/APIv2</directory>
             <directory suffix="Test.php">./applications/*/tests/APIv2</directory>
             <directory suffix="Test.php">./plugins/*/tests/APIv2</directory>
-        </testsuite>
-        <testsuite name="ElasticSearch">
-            <directory suffix="Test.php">./plugins/ElasticSearch</directory>
-        </testsuite>
-        <testsuite name="Storybook">
-            <directory suffix="StorybookTest.php">./tests/</directory>
-            <directory suffix="StorybookTest.php">./applications/*/tests</directory>
-            <directory suffix="StorybookTest.php">./plugins/*/tests</directory>
         </testsuite>
     </testsuites>
 

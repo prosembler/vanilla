@@ -11,15 +11,15 @@ use Vanilla\ApiUtils;
  */
 class ReactionsApiController extends AbstractApiController
 {
-    /** @var ReactionModel */
+    /** @var VanillaReactionModel */
     private $reactionModel;
 
     /**
      * ReactionsApiController constructor.
      *
-     * @param ReactionModel $reactionModel
+     * @param VanillaReactionModel $reactionModel
      */
-    public function __construct(ReactionModel $reactionModel)
+    public function __construct(VanillaReactionModel $reactionModel)
     {
         $this->reactionModel = $reactionModel;
     }
@@ -103,7 +103,7 @@ class ReactionsApiController extends AbstractApiController
         $in = $this->schema([], "in")->setDescription("Get a list of reaction types.");
         $out = $this->schema([":a" => $this->fullReactionTypeSchema()], "out");
 
-        $rows = array_values(ReactionModel::reactionTypes());
+        $rows = array_values(VanillaReactionModel::reactionTypes());
         foreach ($rows as &$row) {
             $row = $this->normalizeOutput($row);
         }
@@ -160,7 +160,7 @@ class ReactionsApiController extends AbstractApiController
         $body["custom"] = true;
         $data = $this->normalizeInput($body);
         $this->reactionModel->save($data);
-        ReactionModel::$ReactionTypes = null; // Wipe the types cache.
+        VanillaReactionModel::$ReactionTypes = null; // Wipe the types cache.
 
         $this->validateModel($this->reactionModel);
         $row = $this->normalizeOutput($this->reactionByUrlCode($urlCode));
@@ -196,7 +196,7 @@ class ReactionsApiController extends AbstractApiController
      */
     public function reactionByUrlCode($urlCode)
     {
-        $row = ReactionModel::reactionTypes($urlCode);
+        $row = VanillaReactionModel::reactionTypes($urlCode);
 
         if (!$row) {
             throw new NotFoundException("Reaction");

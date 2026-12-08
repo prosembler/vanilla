@@ -132,7 +132,7 @@ class ResolvedPlugin extends Gdn_Plugin {
         if (!Gdn::session()->checkPermission('Garden.Moderation.Manage')) {
             $discussion = new DiscussionModel();
             $discussion = $discussion->getID($discussionID);
-            if ($discussion && $discussion->InsertUserID !== GDN::session()->UserID) {
+            if ($discussion && $discussion->InsertUserID !== Gdn::session()->UserID) {
                 throw new Exception(t('You do not have a permission to resolve that discussion.'));
             }
         }

@@ -33,7 +33,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function get($key, $default = null)
+    public function get($key, $default = null): mixed
     {
         return $this->session->getAttribute($key, $default);
     }
@@ -41,7 +41,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function set($key, $value, $ttl = null)
+    public function set($key, $value, $ttl = null): bool
     {
         return $this->setMultiple([$key => $value]);
     }
@@ -49,7 +49,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function delete($key)
+    public function delete($key): bool
     {
         return $this->deleteMultiple([$key]);
     }
@@ -57,7 +57,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function getMultiple($keys, $default = null)
+    public function getMultiple($keys, $default = null): iterable
     {
         $result = [];
         foreach ($keys as $key) {
@@ -69,7 +69,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function setMultiple($values, $ttl = null)
+    public function setMultiple($values, $ttl = null): bool
     {
         $success = $this->session->isValid();
         if ($success) {
@@ -86,7 +86,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function deleteMultiple($keys)
+    public function deleteMultiple($keys): bool
     {
         return $this->setMultiple(array_fill_keys($keys, null));
     }
@@ -94,7 +94,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function has($key)
+    public function has($key): bool
     {
         return $this->get($key) !== null;
     }
@@ -102,7 +102,7 @@ class UserAttributeCacheAdapter implements \Psr\SimpleCache\CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function clear()
+    public function clear(): bool
     {
         return false;
     }

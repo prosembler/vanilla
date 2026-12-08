@@ -1177,7 +1177,7 @@ class ImportModel extends Gdn_Model
         $currentUser = $this->SQL->getWhere("User", ["UserID" => Gdn::session()->UserID])->firstRow(DATASET_TYPE_ARRAY);
         $currentPassword = $currentUser["Password"];
         $currentHashMethod = $currentUser["HashMethod"];
-        $currentTransientKey = gdn::session()->transientKey();
+        $currentTransientKey = Gdn::session()->transientKey();
 
         // Delete the current user table.
         $this->SQL->truncate("User");
@@ -1223,7 +1223,7 @@ class ImportModel extends Gdn_Model
         }
 
         Gdn::session()->start(val("UserID", $user), true);
-        gdn::session()->transientKey($currentTransientKey);
+        Gdn::session()->transientKey($currentTransientKey);
 
         return true;
     }

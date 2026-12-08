@@ -288,16 +288,13 @@ class Container implements ContainerInterface, ContainerConfigurationInterface
     /**
      * Finds an entry of the container by its identifier and returns it.
      *
-     * @template T
-     * @param class-string<T>|string $id Identifier of the entry to look for.
+     * @param string $id Identifier of the entry to look for.
      * @param array $args Additional arguments to pass to the constructor.
      *
      * @throws NotFoundException No entry was found for this identifier.
      * @throws ContainerException Error while retrieving the entry.
-     *
-     * @return T|mixed Entry.
      */
-    public function getArgs($id, array $args = [])
+    public function getArgs($id, array $args = []): mixed
     {
         $id = $this->normalizeID($id);
 
@@ -382,13 +379,10 @@ class Container implements ContainerInterface, ContainerConfigurationInterface
     /**
      * Finds an entry of the container by its identifier and returns it.
      *
-     * @template T
-     * @param class-string<T>|string $id Identifier of the entry to look for.
+     * @param string $id Identifier of the entry to look for.
      *
      * @throws NotFoundException  No entry was found for this identifier.
      * @throws ContainerException Error while retrieving the entry.
-     *
-     * @return T|mixed Entry.
      */
     public function get($id)
     {
@@ -621,6 +615,7 @@ class Container implements ContainerInterface, ContainerConfigurationInterface
                     $constructor->invokeArgs($instance, $constructorArgs);
                 } catch (\Throwable $ex) {
                     unset($this->instances[$nid]);
+                    #var_dump($ex); die('this catch block in unhinged');
                     throw $ex;
                 }
             } else {

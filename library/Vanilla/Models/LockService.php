@@ -40,7 +40,7 @@ class LockService extends LockFactory
      * Overridden to apply a custom prefix.
      * @inheritdoc
      */
-    public function createLock(string $resource, ?float $ttl = 300.0, bool $autoRelease = true): LockInterface
+    public function createLock(string $resource, ?float $ttl = 300.0, bool $autoRelease = true): \Symfony\Component\Lock\SharedLockInterface
     {
         if ($this->keyPrefix) {
             $resource = $this->keyPrefix . "." . $resource;

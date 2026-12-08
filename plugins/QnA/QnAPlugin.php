@@ -403,7 +403,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
                 // Update the AcceptAnswer reaction points.
                 try {
                     if ($this->Reactions) {
-                        $reactionModel = new ReactionModel();
+                        $reactionModel = new VanillaReactionModel();
                         $reactionModel->save([
                             "UrlCode" => "AcceptAnswer",
                             "Points" => c("QnA.Points.AcceptedAnswer"),
@@ -1057,7 +1057,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
      * @param string|null $newQnA
      * @param Gdn_Form|null $form
      */
-    protected function updateCommentQnA($discussion, $comment, $newQnA, Gdn_Form $form = null)
+    protected function updateCommentQnA($discussion, $comment, $newQnA, ?Gdn_Form $form = null)
     {
         $this->answerModel->updateCommentQnA($discussion, $comment, $newQnA, $form);
     }
@@ -1428,7 +1428,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
      *
      * @param object $discussion
      */
-    private function getDiscussionQnATagString(object $discussion = null): string
+    private function getDiscussionQnATagString(?object $discussion = null): string
     {
         $tag = "";
         $type = val("Type", $discussion, "discussion") ?? "discussion";
@@ -1641,7 +1641,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
 
         $isCommentAnAnswer = $discussion["Type"] === "Question";
         $isQuestionResolved = $discussion["statusID"] === self::DISCUSSION_STATUS_ACCEPTED;
-        $isCurrentUserOriginalPoster = $discussion["InsertUserID"] == GDN::session()->UserID;
+        $isCurrentUserOriginalPoster = $discussion["InsertUserID"] == Gdn::session()->UserID;
         if (!$isCommentAnAnswer || $isQuestionResolved || $isCurrentUserOriginalPoster) {
             return;
         }
@@ -1655,7 +1655,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
             return;
         }
 
-        CategoryModel::givePoints(GDN::session()->UserID, c("QnA.Points.Answer", 1), "QnA", $discussion["CategoryID"]);
+        CategoryModel::givePoints(Gdn::session()->UserID, c("QnA.Points.Answer", 1), "QnA", $discussion["CategoryID"]);
     }
 
     ##########################
@@ -2248,7 +2248,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
      * @param int $discussionID
      * @return iterable
      */
-    private function getDiscussionsAnswered(int $discussionID = null): iterable
+    private function getDiscussionsAnswered(?int $discussionID = null): iterable
     {
         $timeThreshold = DateTimeFormatter::timeStampToDateTime(
             strtotime("-" . $this->getFollowUpThreshold() . "days")

@@ -377,7 +377,7 @@ trait UsersAndRolesApiTestTrait
      * @param mixed $expected the expected value.
      * @param int|null $userID The userID. Defaults to sessioned user.
      */
-    public function assertUserField(string $field, $expected, int $userID = null)
+    public function assertUserField(string $field, $expected, ?int $userID = null)
     {
         $userID = $userID ?? \Gdn::session()->UserID;
         $user = \Gdn::userModel()->getID($userID, DATASET_TYPE_ARRAY);

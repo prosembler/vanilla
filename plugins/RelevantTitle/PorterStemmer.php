@@ -1,9 +1,9 @@
-<?php 
+<?php
 class PorterStemmer  {
 	/**
 	* This code appears on the Martin Porter (the algorithm author) web site: http://tartarus.org/~martin/PorterStemmer/php.txt
 	* For more see: http://tartarus.org/~martin/PorterStemmer/index.html
-	* 
+	*
     * Copyright (c) 2005 Richard Heyes (http://www.phpguru.org/)
     *
     * All rights reserved.
@@ -388,7 +388,7 @@ class PorterStemmer  {
         {
             $c = self::$regex_consonant;
 
-            return preg_match("#$c{2}$#", $str, $matches) AND $matches[0]{0} == $matches[0]{1};
+            return preg_match("#$c{2}$#", $str, $matches) AND $matches[0][0] == $matches[0][1];
         }
 
 
@@ -405,8 +405,8 @@ class PorterStemmer  {
 
             return     preg_match("#($c$v$c)$#", $str, $matches)
                    AND strlen($matches[1]) == 3
-                   AND $matches[1]{2} != 'w'
-                   AND $matches[1]{2} != 'x'
-                   AND $matches[1]{2} != 'y';
+                   AND $matches[1][2] != 'w'
+                   AND $matches[1][2] != 'x'
+                   AND $matches[1][2] != 'y';
         }
     }

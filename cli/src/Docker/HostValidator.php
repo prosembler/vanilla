@@ -145,7 +145,7 @@ class HostValidator
         $loopbackIPs = ["127.0.0.1", "::1"];
         foreach (self::getExpectedHostnames() as $expectedHostname) {
             foreach ($loopbackIPs as $IP) {
-                $expectedLine = "$IP $expectedHostname # Added by vnla docker";
+                $expectedLine = "$IP $expectedHostname";
                 $hasMatch = str_contains($hostsFile, $expectedLine);
 
                 if (!$hasMatch) {

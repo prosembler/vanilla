@@ -67,16 +67,12 @@ use Vanilla\Dashboard\Layout\View\LegacyProfileLayoutView;
 use Vanilla\Dashboard\Layout\View\LegacyRegistrationLayoutView;
 use Vanilla\Dashboard\Layout\View\LegacySigninLayoutView;
 use Vanilla\Dashboard\Models\ActivityService;
-use Vanilla\Dashboard\Models\AiSuggestionSourceMeta;
-use Vanilla\Dashboard\Models\AiSuggestionSourceService;
 use Vanilla\Dashboard\Models\AttachmentMeta;
 use Vanilla\Dashboard\Models\AutomationRuleModel;
-use Vanilla\Dashboard\Models\CategoryAiSuggestionSource;
 use Vanilla\Dashboard\Models\ModerationMessagesFilterOpenApi;
 use Vanilla\Dashboard\Models\ProfileFieldsOpenApi;
 use Vanilla\Dashboard\Models\RolesExpander;
 use Vanilla\Dashboard\Models\SsoUsersExpander;
-use Vanilla\Dashboard\Models\SuggestedContentMeta;
 use Vanilla\Dashboard\Models\UsersExpander;
 use Vanilla\Dashboard\Models\UserSiteTotalProvider;
 use Vanilla\Dashboard\UserLeaderService;
@@ -236,11 +232,5 @@ class DashboardContainerRules extends AddonContainerRules
 
         //Automation container rules
         $container->rule(AutomationRuleModel::class)->setShared(true);
-
-        $container
-            ->rule(AiSuggestionSourceService::class)
-            ->addCall("registerSuggestionSource", [new Reference(CategoryAiSuggestionSource::class)]);
-        $container->rule(SiteMeta::class)->addCall("addExtra", [new Reference(AiSuggestionSourceMeta::class)]);
-        $container->rule(SiteMeta::class)->addCall("addExtra", [new Reference(SuggestedContentMeta::class)]);
     }
 }

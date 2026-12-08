@@ -305,7 +305,7 @@ abstract class SearchQuery
                 ],
             ],
             "vectorizationModel:s?" => [
-                "enum" => ["OpenAI", "Elastic"],
+                "enum" => ["Elastic"],
             ],
         ]);
 

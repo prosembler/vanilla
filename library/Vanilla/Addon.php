@@ -763,7 +763,7 @@ class Addon
                 $result[$locale][] = $localePath;
 
                 $properPath = $this->path("/locale/$locale.php", self::PATH_ADDON);
-                trigger_error("Locales in $localePath is deprecated. Use $properPath instead.", E_USER_DEPRECATED);
+                #trigger_error("Locales in $localePath is deprecated. Use $properPath instead.", E_USER_DEPRECATED);
             }
         }
 

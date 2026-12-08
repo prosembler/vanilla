@@ -146,7 +146,7 @@
     "scripts": {
       "test": "vendor/bin/phpunit --no-coverage --no-extensions --colors=always",
       "build": "cd build; ../vendor/bin/phing; cd ..",
-      "stan": "vendor/bin/phpstan analyse --debug -vvv"
+      "stan": "vendor/bin/phpstan analyse --debug -vvv --memory-limit=1G"
     },
     "autoload-dev": {
         "psr-4": {

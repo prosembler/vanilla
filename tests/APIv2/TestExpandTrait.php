@@ -82,7 +82,7 @@ trait TestExpandTrait
      * @param array $rows
      * @param string[] $userFields
      */
-    private function assertUsersExpanded(array $rows, array $userFields = null)
+    private function assertUsersExpanded(array $rows, ?array $userFields = null)
     {
         $userFields = $userFields ?? $this->getExpandableUserFields();
 
@@ -102,7 +102,7 @@ trait TestExpandTrait
      * @param array $rows
      * @param array $userFields
      */
-    private function assertUsersNotExpanded(array $rows, array $userFields = null)
+    private function assertUsersNotExpanded(array $rows, ?array $userFields = null)
     {
         $userFields = $userFields ?? $this->getExpandableUserFields();
 

@@ -36,7 +36,7 @@ class SessionModel extends Gdn_Model
         parent::__construct("Session");
         $this->setPruneField("DateExpires");
         $this->setPruneAfter("45 minutes");
-        $this->cache = GDN::getContainer()->get(CacheInterface::class);
+        $this->cache = Gdn::getContainer()->get(CacheInterface::class);
     }
 
     /**

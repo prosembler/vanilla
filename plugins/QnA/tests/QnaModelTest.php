@@ -171,7 +171,7 @@ class QnaModelTest extends SiteTestCase
      * @param int|null $limit
      * @param string $message
      */
-    private function assertCounts(int $expected, int $limit = null, string $message = "")
+    private function assertCounts(int $expected, ?int $limit = null, string $message = "")
     {
         $actual = $this->getQnaModel()->getUnansweredCount($limit);
         $this->assertEquals($expected, $actual, $message);

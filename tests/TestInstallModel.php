@@ -28,6 +28,7 @@ class TestInstallModel extends InstallModel
 
     /** @var array Default site config values. */
     private $configDefaults = [];
+    private string|array|false $dbHost;
 
     /**
      * {@inheritdoc}
@@ -239,8 +240,8 @@ class TestInstallModel extends InstallModel
             \SubcommunityModel::clearStaticCache();
         }
 
-        if (class_exists(\ReactionModel::class)) {
-            \ReactionModel::resetStaticCache();
+        if (class_exists(\VanillaReactionModel::class)) {
+            \VanillaReactionModel::resetStaticCache();
         }
     }
 

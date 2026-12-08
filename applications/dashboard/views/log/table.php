@@ -28,7 +28,7 @@ include $this->fetchViewLocation("helper_functions");
                 }
                 $recordLabel = Gdn_Form::labelCode(mb_convert_case($recordLabel, MB_CASE_TITLE));
                 $user = Gdn::userModel()->getID($row["InsertUserID"] ?? 0);
-                $viewPersonalInfo = gdn::session()->checkPermission("Garden.PersonalInfo.View");
+                $viewPersonalInfo = Gdn::session()->checkPermission("Garden.PersonalInfo.View");
 
                 $userBlock = new MediaItemModule(val("Name", $user), userUrl($user));
                 $userBlock

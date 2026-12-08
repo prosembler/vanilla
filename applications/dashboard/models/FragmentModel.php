@@ -20,7 +20,6 @@ use Vanilla\Models\Model;
 use Vanilla\Models\ModelCache;
 use Vanilla\Theme\ThemeService;
 use Vanilla\Utility\ArrayUtils;
-use Vanilla\Widgets\React\CustomFragmentWidget;
 use Webmozart\Assert\Assert;
 
 class FragmentModel extends FullRecordCacheModel

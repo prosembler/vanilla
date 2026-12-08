@@ -70,7 +70,7 @@ class ModelTest extends BootstrapTestCase
      *
      * @dataProvider provideByteLengths
      */
-    public function testByteLengthValidationOldModel(array $record, string $expectedError = null)
+    public function testByteLengthValidationOldModel(array $record, ?string $expectedError = null)
     {
         $id = $this->oldModel->insert($record);
 
@@ -92,8 +92,8 @@ class ModelTest extends BootstrapTestCase
      */
     public function testByteLengthValidationNewModel(
         array $record,
-        string $expectedError = null,
-        string $expectedNewError = null
+        ?string $expectedError = null,
+        ?string $expectedNewError = null
     ) {
         $expectedNewError = $expectedNewError ?? $expectedError;
         if ($expectedNewError) {

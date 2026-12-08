@@ -5,8 +5,6 @@
 
 namespace Vanilla\Cli\Docker\Service;
 
-use Vanilla\Cli\Commands\DockerCommand;
-
 /**
  * Service for mysql.
  */
@@ -16,9 +14,6 @@ class VanillaMySqlService extends AbstractService
 
     protected bool $needsNginxReload = false;
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         parent::__construct(

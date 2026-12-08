@@ -63,7 +63,7 @@ class DatabaseSchemaGenerationTest extends BootstrapTestCase
         \Gdn_Schema $schema,
         string $fieldName,
         int $expectedLength,
-        int $expectedByteLength = null
+        ?int $expectedByteLength = null
     ) {
         $expectedByteLength = $expectedByteLength ?? $expectedLength;
         $field = $schema->getField($fieldName);
@@ -91,7 +91,7 @@ class DatabaseSchemaGenerationTest extends BootstrapTestCase
         Schema $schema,
         string $fieldName,
         int $expectedLength,
-        int $expectedByteLength = null
+        ?int $expectedByteLength = null
     ) {
         $expectedByteLength = $expectedByteLength ?? $expectedLength;
         $field = $schema->getSchemaArray()["properties"][$fieldName];

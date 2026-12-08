@@ -380,9 +380,9 @@ class CategoriesApiController extends AbstractApiController
                 "items" => [
                     "type" => "string",
                     "enum" => [
-                        Categorymodel::DISPLAY_NESTED,
-                        Categorymodel::DISPLAY_DISCUSSIONS,
-                        Categorymodel::DISPLAY_FLAT,
+                        CategoryModel::DISPLAY_NESTED,
+                        CategoryModel::DISPLAY_DISCUSSIONS,
+                        CategoryModel::DISPLAY_FLAT,
                         CategoryModel::DISPLAY_HEADING,
                     ],
                 ],
@@ -417,9 +417,9 @@ class CategoriesApiController extends AbstractApiController
         $where = [];
         if ($query["layoutViewType"] ?? false) {
             if ($query["layoutViewType"] == CategoryModel::LAYOUT_NESTED_CATEGORY_LIST) {
-                $where["DisplayAs"] = [Categorymodel::DISPLAY_NESTED, Categorymodel::DISPLAY_FLAT];
+                $where["DisplayAs"] = [CategoryModel::DISPLAY_NESTED, CategoryModel::DISPLAY_FLAT];
             } elseif ($query["layoutViewType"] == CategoryModel::LAYOUT_DISCUSSION_CATEGORY_PAGE) {
-                $where["DisplayAs"] = Categorymodel::DISPLAY_DISCUSSIONS;
+                $where["DisplayAs"] = CategoryModel::DISPLAY_DISCUSSIONS;
             }
         }
 
@@ -633,16 +633,16 @@ class CategoriesApiController extends AbstractApiController
 
         if ($query["layoutViewType"] ?? false) {
             switch ($query["layoutViewType"]) {
-                case Categorymodel::LAYOUT_NESTED_CATEGORY_LIST:
-                    $where["DisplayAs"] = [Categorymodel::DISPLAY_NESTED, Categorymodel::DISPLAY_FLAT];
+                case CategoryModel::LAYOUT_NESTED_CATEGORY_LIST:
+                    $where["DisplayAs"] = [CategoryModel::DISPLAY_NESTED, CategoryModel::DISPLAY_FLAT];
                     $format = self::OUTPUT_FORMAT_FLAT;
                     break;
-                case Categorymodel::LAYOUT_DISCUSSION_CATEGORY_PAGE:
-                    $where["DisplayAs"] = Categorymodel::DISPLAY_DISCUSSIONS;
+                case CategoryModel::LAYOUT_DISCUSSION_CATEGORY_PAGE:
+                    $where["DisplayAs"] = CategoryModel::DISPLAY_DISCUSSIONS;
                     $format = self::OUTPUT_FORMAT_FLAT;
                     break;
-                case Categorymodel::LAYOUT_CATEGORY_LIST:
-                    $where["DisplayAs"] = "!= " . Categorymodel::DISPLAY_HEADING;
+                case CategoryModel::LAYOUT_CATEGORY_LIST:
+                    $where["DisplayAs"] = "!= " . CategoryModel::DISPLAY_HEADING;
                     $format = self::OUTPUT_FORMAT_FLAT;
                     break;
             }

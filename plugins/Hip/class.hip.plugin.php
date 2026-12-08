@@ -13,7 +13,7 @@
 class HipPlugin extends Gdn_Plugin {
 
 public function Base_AppStartup_Handler() {
-    $session = gdn::Session();
+    $session = Gdn::Session();
     $nip = long2ip(rand(0, "4294967295"));
 
     if($session->User->Admin){

@@ -62,7 +62,7 @@ class MockUserProvider implements UserProviderInterface
      * @param string|null $label
      * @return array
      */
-    public function addMockUser(string $label = null)
+    public function addMockUser(?string $label = null)
     {
         $record = [
             "userID" => $this->currentID,

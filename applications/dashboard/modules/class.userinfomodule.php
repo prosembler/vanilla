@@ -48,7 +48,7 @@ class UserInfoModule extends Gdn_Module
         $this->setData(
             "_canViewPersonalInfo",
             Gdn::session()->UserID === $this->User->UserID ||
-                gdn::session()->checkPermission("Garden.PersonalInfo.View")
+                Gdn::session()->checkPermission("Garden.PersonalInfo.View")
         );
     }
 

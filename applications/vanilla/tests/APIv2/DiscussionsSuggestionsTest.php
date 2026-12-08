@@ -29,6 +29,16 @@ class DiscussionsSuggestionsTest extends SiteTestCase
     private static $data = [];
 
     protected static $addons = ["QnA", "stubcontent", "test-mock-issue"];
+    private string $baseUrl;
+    private string $resourceName;
+    /**
+     * @var array|string[]
+     */
+    private array $patchFields;
+    /**
+     * @var array|string[]
+     */
+    private array $sortFields;
 
     /**
      * {@inheritdoc}

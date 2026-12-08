@@ -16,32 +16,21 @@ services:
                     - "e2e-tests.vanilla.local"
                     - "vanilla.test"
                     - "vanilla.local"
-                    - "queue.vanilla.local"
-                    - "elastic.vanilla.local"
-                    - "kibana.vanilla.local"
-                    - "search.vanilla.local"
                     - "frontend.vanilla.local"
-                    - "files.vanilla.local"
-                    - "files-api.vanilla.local"
-                    - "management.vanilla.local"
         volumes:
             - "./images/nginx/certs:/usr/local/share/ca-certificates" # Mount self-signed certificates
 
             # Link our parents so other useful minimal repos like our sso stubs and embed stubs can work.
             # Also needed so relatively symlinked customer repositories work.
-            - "../../:/srv/vanilla-repositories"
+            - "../../:/srv/git"
 
             # Needed in case our current directory is not named vanilla
-            - "../:/srv/vanilla-repositories/vanilla:cached"
+            - "../:/srv/git/vanilla:cached"
 
             # A few exclusions so that we don't have to sync some large directories.
-            - "/srv/vanilla-repositories/vanilla/.git" # Don't sync this one.
-            - "/srv/vanilla-repositories/vanilla/node_modules" # Don't sync this one.
-            - "/srv/vanilla-repositories/vanilla/.yarn" # Don't sync this one either.
-
-            # Specifically excluded because it runs in its own container.
-            - /srv/vanilla-repositories/vanilla-queue-service
-            - /srv/vanilla-repositories/vanilla-search-service
+            - "/srv/git/vanilla/.git" # Don't sync this one.
+            - "/srv/git/vanilla/node_modules" # Don't sync this one.
+            - "/srv/git/vanilla/.yarn" # Don't sync this one either.
 
             # Mount nginx configs
             - "./images/nginx/sites-enabled:/etc/nginx/sites-enabled"

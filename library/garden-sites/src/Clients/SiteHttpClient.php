@@ -26,7 +26,7 @@ class SiteHttpClient extends HttpClient
      * @param Site $site
      * @param HttpHandlerInterface|null $handler
      */
-    public function __construct(Site $site, HttpHandlerInterface $handler = null)
+    public function __construct(Site $site, ?HttpHandlerInterface $handler = null)
     {
         $this->site = $site;
         parent::__construct($site->getBaseUrl(), $handler);

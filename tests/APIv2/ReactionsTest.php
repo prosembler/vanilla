@@ -4,7 +4,7 @@
 
 namespace VanillaTests\APIv2;
 
-use ReactionModel;
+use VanillaReactionModel;
 
 /**
  * Test the /api/v2/reactions endpoints.
@@ -88,7 +88,7 @@ class ReactionsTest extends AbstractResourceTest
      */
     public function setup(): void
     {
-        ReactionModel::$ReactionTypes = null;
+        VanillaReactionModel::$ReactionTypes = null;
         parent::setUp();
     }
 

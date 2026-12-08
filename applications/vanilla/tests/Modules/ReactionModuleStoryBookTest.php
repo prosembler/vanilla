@@ -28,10 +28,10 @@ class ReactionModuleStoryBookTest extends StorybookGenerationTestCase
     {
         parent::setUp();
         $this->createUserFixtures();
-        $this->container()->call(function (\ReactionModel $reactionModel) {
+        $this->container()->call(function (\VanillaReactionModel $reactionModel) {
             $this->reactionModel = $reactionModel;
         });
-        \ReactionModel::$ReactionTypes = null;
+        \VanillaReactionModel::$ReactionTypes = null;
     }
 
     /**

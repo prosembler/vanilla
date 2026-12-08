@@ -101,7 +101,7 @@ class ThemesTest extends AbstractAPIv2Test
         string $assetKey,
         string $rawBody,
         string $contentType,
-        string $expectedAsset = null
+        ?string $expectedAsset = null
     ) {
         $this->runWithPrivateCommunity(function () use ($theme, $assetKey, $rawBody, $contentType, $expectedAsset) {
             $response = $this->api()->get("themes/{$theme}/assets/{$assetKey}");

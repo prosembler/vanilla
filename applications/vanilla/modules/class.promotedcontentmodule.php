@@ -558,7 +558,7 @@ class PromotedContentModule extends Gdn_Module
      */
     protected function selectByPromoted($parameters)
     {
-        if (!class_exists("ReactionModel")) {
+        if (!class_exists("VanillaReactionModel")) {
             return;
         }
 
@@ -570,7 +570,7 @@ class PromotedContentModule extends Gdn_Module
             $recordTypes[] = "Comment";
         }
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         $promotedTagID = $reactionModel->defineTag("Promoted", "BestOf");
         $content = $reactionModel->getRecordsWhere(
             ["TagID" => $promotedTagID, "RecordType" => $recordTypes],
@@ -591,8 +591,8 @@ class PromotedContentModule extends Gdn_Module
      */
     protected function selectByReaction($urlCode)
     {
-        $model = new ReactionModel();
-        $reactionType = ReactionModel::reactionTypes($urlCode);
+        $model = new VanillaReactionModel();
+        $reactionType = VanillaReactionModel::reactionTypes($urlCode);
 
         if (!$reactionType) {
             return;

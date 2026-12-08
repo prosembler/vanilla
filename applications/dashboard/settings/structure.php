@@ -8,25 +8,18 @@
 
 use Ramsey\Uuid\Uuid;
 use Vanilla\Addon;
-use Vanilla\Dashboard\AiSuggestionModel;
-use Vanilla\Dashboard\DocumentModel;
 use Vanilla\Dashboard\Models\ActivityService;
 use Vanilla\Dashboard\Models\EmailTemplateModel;
 use Vanilla\Dashboard\Models\IconModel;
 use Vanilla\Dashboard\Models\InterestModel;
 use Vanilla\Dashboard\Models\ModerationMessageStructure;
-use Vanilla\Dashboard\Models\NexusRagSearchClient;
-use Vanilla\Dashboard\Models\AiConversationModel;
 use Vanilla\Dashboard\Models\ProductMessageModel;
-use Vanilla\Dashboard\Models\QueuedJobModel;
 use Vanilla\Dashboard\Models\RecordStatusModel;
 use Vanilla\Dashboard\Models\RecordStatusLogModel;
 use Vanilla\Dashboard\Models\UserMentionsModel;
 use Vanilla\Dashboard\Models\ProfileFieldModel;
 use Vanilla\Dashboard\Models\FragmentModel;
 use Vanilla\Forum\Models\ResourceModel;
-use Vanilla\Forum\Models\TranslationModel;
-use Vanilla\Forum\Models\TranslationPropertyModel;
 use Vanilla\Layout\LayoutModel;
 use Vanilla\Layout\LayoutViewModel;
 use Vanilla\Logging\AuditLogModel;
@@ -266,55 +259,6 @@ if ($UserExists && !$ConfirmedExists) {
     }
 }
 
-// Make sure the system user is okay.
-$SystemUserID = c("Garden.SystemUserID");
-if ($SystemUserID) {
-    $SysUser = Gdn::userModel()->getID($SystemUserID);
-
-    if (!$SysUser || val("Deleted", $SysUser) || val("Admin", $SysUser) != 2) {
-        $SystemUserID = false;
-        removeFromConfig("Garden.SystemUserID");
-    }
-
-    // Make sure our profile image respects SSL settings.
-    $profileUrl = $SysUser->Photo ?? "";
-    $ownSiteHttp = "http://" . Gdn::request()->getHostAndPort();
-    if ($profileUrl && strpos($profileUrl, $ownSiteHttp) === 0 && Gdn::config("Garden.AllowSSL")) {
-        Gdn::sql()
-            ->update(
-                "User",
-                [
-                    "Photo" => preg_replace("/^http/", "https", $profileUrl),
-                ],
-                ["UserID" => $SystemUserID]
-            )
-            ->put();
-    }
-}
-
-if (!$SystemUserID) {
-    // Try and find a system user.
-    $SystemUserID = Gdn::sql()
-        ->getWhere("User", ["Name" => "System", "Admin" => 2])
-        ->value("UserID");
-    if ($SystemUserID) {
-        saveToConfig("Garden.SystemUserID", $SystemUserID);
-    } else {
-        // Create a new one if we couldn't find one.
-        Gdn::userModel()->getSystemUserID();
-    }
-}
-
-// Make sure there is an update token.
-if (empty(Gdn::config("Garden.UpdateToken"))) {
-    Gdn::config()->saveToConfig("Garden.UpdateToken", InstallModel::generateUpdateToken());
-}
-
-//Make sure there is scheduler token
-if (empty(Gdn::config("Garden.Scheduler.Token"))) {
-    Gdn::config()->saveToConfig("Garden.Scheduler.Token", uniqid("SchedulerToken", true));
-}
-
 // Make sure the site has a random cron offset
 if (Gdn::config(CronModel::CONF_OFFSET_SECONDS) === null) {
     $maxSecondsInDay = 60 * 60 * 24;
@@ -337,9 +281,7 @@ $Construct->table("UserIP")->createIndexIfNotExists("IX_UserIP_IPAddress", ["IPA
 
 // UserRole Table
 $Construct->table("UserRole");
-
 $UserRoleExists = $Construct->tableExists();
-
 $Construct
     ->column("UserID", "int", false, "primary")
     ->column("RoleID", "int", false, ["primary", "index"])
@@ -430,58 +372,38 @@ $Construct
     ->column("updateIPAddress", "ipaddress", true)
     ->set($Explicit, $Drop);
 
-// Translation tables
-ResourceModel::structure($Database, $Explicit, $Drop);
-TranslationModel::structure($Database, $Explicit, $Drop);
-TranslationPropertyModel::structure($Database, $Explicit, $Drop);
-
 // User Meta Table
-
 if ($Construct->tableExists("UserMeta") && !$Construct->table("UserMeta")->columnExists("UserMetaID")) {
     // Add a primary key to this table.
-    $Construct->executeQuery("
-ALTER TABLE `GDN_UserMeta`
-DROP PRIMARY KEY, ADD COLUMN `UserMetaID` int NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;
-");
+    $Construct->executeQuery("ALTER TABLE `GDN_UserMeta`
+    DROP PRIMARY KEY, ADD COLUMN `UserMetaID` int NOT NULL AUTO_INCREMENT PRIMARY KEY FIRST;");
 }
-
-$doesntHaveQueryValueColumn =
-    $Construct->tableExists("UserMeta") && !$Construct->table("UserMeta")->columnExists("QueryValue");
-
+$doesntHaveQueryValueColumn = $Construct->tableExists("UserMeta")
+    && !$Construct->table("UserMeta")->columnExists("QueryValue");
 $maxNameLength = UserMetaModel::NAME_LENGTH;
-$Construct
-    ->table("UserMeta")
+$Construct->table("UserMeta")
     ->primaryKey("UserMetaID")
     ->column("UserID", "int", false, "index.UserID_Name")
     ->column("Name", "varchar($maxNameLength)", false, ["index.UserID_Name"])
     ->column("Value", "text", true)
     ->column("QueryValue", "varchar(" . UserMetaModel::QUERY_VALUE_LENGTH . ")", true)
     ->set($Explicit, $Drop);
-
 if ($doesntHaveQueryValueColumn) {
-    $Construct->executeQuery(
-        "
-UPDATE GDN_UserMeta um
-SET QueryValue = CONCAT(um.`Name`, \".\", um.`Value`)
-WHERE QueryValue IS NULL
-"
-    );
+    $Construct->executeQuery("UPDATE GDN_UserMeta um
+        SET QueryValue = CONCAT(um.`Name`, \".\", um.`Value`)
+        WHERE QueryValue IS NULL");
 }
-
-$Construct
-    ->table("UserMeta")
+$Construct->table("UserMeta")
     ->dropIndexIfExists("IX_UserMeta_Name")
     ->dropIndexIfExists("IX_UserMeta_Name_ShortValue")
     ->createIndexIfNotExists("UX_UserMeta_QueryValue_UserID", ["QueryValue", "UserID"])
     ->dropIndexIfExists("IX_UserMeta_QueryValue_UserID");
-
 if ($Construct->table("UserMeta")->columnExists("ShortValue")) {
     $Construct->dropColumn("ShortValue");
 }
 
 // Similar to the user meta table, but without the need to cache the entire dataset.
-$Construct
-    ->table("userAttributes")
+$Construct->table("userAttributes")
     ->column("userID", "int", false, "primary")
     ->column("key", "varchar(100)", false, ["primary", "index"])
     ->column("attributes", "json", true)
@@ -498,6 +420,34 @@ $Construct
     ->column("Points", "int", 0, "index.Points")
     ->set($Explicit, $Drop);
 
+// Make sure the system user is okay.
+$SystemUserID = c("Garden.SystemUserID");
+if ($SystemUserID) {
+    $SysUser = Gdn::userModel()->getID($SystemUserID);
+    if (!$SysUser || val("Deleted", $SysUser) || val("Admin", $SysUser) != 2) {
+        $SystemUserID = false;
+        removeFromConfig("Garden.SystemUserID");
+    }
+
+    // Make sure our profile image respects SSL settings.
+    $profileUrl = $SysUser->Photo ?? "";
+    $ownSiteHttp = "http://" . Gdn::request()->getHostAndPort();
+    if ($profileUrl && strpos($profileUrl, $ownSiteHttp) === 0 && Gdn::config("Garden.AllowSSL")) {
+        Gdn::sql() ->update("User",
+            ["Photo" => preg_replace("/^http/", "https", $profileUrl),],
+            ["UserID" => $SystemUserID]
+        )->put();
+    }
+} else {
+    // Try and find a system user.
+    $SystemUserID = Gdn::sql()->getWhere("User", ["Name" => "System", "Admin" => 2])->value("UserID");
+    if ($SystemUserID) {
+        saveToConfig("Garden.SystemUserID", $SystemUserID);
+    } else { // Create a new one if we couldn't find one.
+        Gdn::userModel()->getSystemUserID();
+    }
+}
+
 // Create the authentication table.
 $Construct
     ->table("UserAuthentication")
@@ -507,7 +457,6 @@ $Construct
     ->set($Explicit, $Drop);
 
 $Construct->table("UserAuthenticationProvider");
-
 if (
     $Construct->tableExists("UserAuthenticationProvider") &&
     !$Construct->columnExists("UserAuthenticationProviderID")
@@ -518,11 +467,9 @@ alter table {$userAuthenticationProvider}
 drop primary key,
 add `UserAuthenticationProviderID` int not null auto_increment primary key first
 SQL;
-
     $Construct->executeQuery($addAuthenticationProviderID);
     $Construct->reset();
 }
-
 $Construct
     ->table("UserAuthenticationProvider")
     ->primaryKey("UserAuthenticationProviderID")
@@ -592,13 +539,6 @@ $Construct
     ->column("DateLastUsed", "timestamp", true)
     ->set($Explicit, $Drop);
 
-// Create or regenerate a system access token.
-// Only run the access token modification on real structure runs so as not to pollute the log.
-if (!$captureOnly) {
-    /** @var AccessTokenModel $accessTokenModel */
-    $accessTokenModel = \Gdn::getContainer()->get(AccessTokenModel::class);
-    $accessTokenModel->ensureSingleSystemToken();
-}
 
 // Fix the sync roles config spelling mistake.
 if (c("Garden.SSO.SynchRoles")) {
@@ -608,7 +548,6 @@ if (c("Garden.SSO.SynchRoles")) {
 }
 
 $Construct->table("Session");
-
 $transientKeyExists = $Construct->columnExists("TransientKey");
 if ($transientKeyExists) {
     $Construct->dropColumn("TransientKey");
@@ -617,7 +556,6 @@ $dateExpireExists = $Construct->columnExists("DateExpire");
 if ($dateExpireExists) {
     $Construct->renameColumn("DateExpire", "DateExpires");
 }
-
 $Construct
     ->column("SessionID", "char(32)", false, "primary")
     ->column("UserID", "int", 0)
@@ -1200,7 +1138,6 @@ if ($Construct->columnExists("Plugins.Tagging.Add")) {
 }
 
 // Job status table.
-QueuedJobModel::structure();
 DeveloperProfileModel::structure($Construct);
 
 $Construct
@@ -1375,7 +1312,6 @@ $Construct
     ->column("dateUpdated", "datetime", false, ["index"])
     ->set($Explicit, $Drop);
 
-AiSuggestionModel::structure($Database, $Explicit, $Drop);
 // Automation Rules Structure
 AutomationRuleRevisionModel::structure($Database, $Explicit, $Drop);
 AutomationRuleModel::structure($Database, $Explicit, $Drop);
@@ -1387,7 +1323,6 @@ RecordStatusLogModel::structure($Database, $Explicit, $Drop);
 LayoutModel::structure($Database, $Explicit, $Drop);
 LayoutViewModel::structure($Database, $Explicit, $Drop);
 LocaleModel::structure($Database, $Explicit, $Drop);
-DocumentModel::structure($Database, $Explicit, $Drop);
 IconModel::structure($Database);
 FragmentModel::structure($Database);
 ProductMessageModel::structure($Database);
@@ -1474,7 +1409,7 @@ AuditLogModel::structure($Construct);
 // User Mentions table.
 UserMentionsModel::structure($Database);
 ProfileFieldModel::structure();
-ReactionModel::structure($Construct);
+VanillaReactionModel::structure($Construct);
 
 // Interests
 InterestModel::structure($Construct, $Explicit, $Drop);
@@ -1502,11 +1437,4 @@ if (!Gdn::config()->get("Garden.Installed")) {
         //"Feature.newCommunityDrafts.Enabled" => true,
         "RichEditor.Quote.Enable" => false,
     ]);
-}
-
-AiConversationModel::structure($Construct);
-if (Gdn::config()->get(AiConversationModel::RAG_SEARCH_FEATURE_CONFIG)) {
-    // Force the token to refresh.
-    $nexusRagSearchClient = Gdn::getContainer()->get(NexusRagSearchClient::class);
-    $nexusRagSearchClient->createToken();
 }

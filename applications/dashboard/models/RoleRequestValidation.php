@@ -34,7 +34,7 @@ class RoleRequestValidation extends Validation
      * @param string $str
      * @return string
      */
-    public function translate($str)
+    public function translate($str): string
     {
         $field = $this->schema->getField(["properties", $str]);
         if (is_array($field)) {

@@ -8,7 +8,6 @@ namespace Vanilla\Cli\Docker\Service;
 use Garden\Schema\Invalid;
 use Garden\Schema\Schema;
 use Garden\Schema\ValidationField;
-use Webmozart\PathUtil\Path;
 
 /**
  * Service for dashboard.vanilla.local

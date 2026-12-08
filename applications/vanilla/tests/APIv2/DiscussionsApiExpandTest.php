@@ -57,7 +57,7 @@ class DiscussionsApiExpandTest extends AbstractAPIv2Test
      * @depends testPrepareData
      * @dataProvider queryDataProvider
      */
-    public function testDiscussionsExpand(array $params, array $expectedResults, string $paramKey = null)
+    public function testDiscussionsExpand(array $params, array $expectedResults, ?string $paramKey = null)
     {
         $this->assertApiResults("/discussions", $params, $expectedResults, false, count($expectedResults[$paramKey]));
     }

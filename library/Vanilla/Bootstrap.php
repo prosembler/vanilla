@@ -21,8 +21,6 @@ use Symfony\Component\Cache\Adapter\Psr16Adapter;
 use Vanilla\Analytics\AnalyticsActionsProvider;
 use Vanilla\Analytics\TrackableDecoratorInterface;
 use Vanilla\Cache\CacheCacheAdapter;
-use Vanilla\Dashboard\Models\AiSuggestionSourceService;
-use Vanilla\Forum\Models\ResourceModel;
 use Vanilla\ImageSrcSet\ImageSrcSetService;
 use Vanilla\ImageSrcSet\Providers\DefaultImageResizeProvider;
 use Vanilla\Layout\GlobalLayoutRecordProvider;
@@ -39,7 +37,6 @@ use Vanilla\Theme\FsThemeProvider;
 use Vanilla\Theme\ThemeFeatures;
 use Vanilla\Utility\ContainerUtils;
 use Vanilla\Web\ContentSecurityPolicy\ContentSecurityPolicyModel;
-use Vanilla\Web\Middleware\TextFragmentationMiddleware;
 use Vanilla\Web\Middleware\LogTransactionMiddleware;
 use Vanilla\Web\Page;
 
@@ -70,9 +67,6 @@ class Bootstrap
         $container
             ->rule(\Psr\Container\ContainerInterface::class)
             ->setAliasOf(\Garden\Container\Container::class)
-
-            ->rule(\Interop\Container\ContainerInterface::class)
-            ->setClass(InteropContainer::class)
             ->setShared(true)
 
             ->rule(InjectableInterface::class)
@@ -180,8 +174,6 @@ class Bootstrap
             ->rule(Vanilla\Dashboard\Models\PremoderationModel::class)
             ->setShared(true);
 
-        $container->rule(Vanilla\OpenAI\OpenAIClient::class)->setShared(true);
-
         // Caches
         $container
             ->rule(\Gdn_Cache::class)
@@ -282,12 +274,10 @@ class Bootstrap
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\CacheControlMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(LogTransactionMiddleware::class)])
             ->addCall("addMiddleware", [new Reference("@smart-id-middleware")])
-            ->addCall("addMiddleware", [new Reference(\Vanilla\Web\Middleware\LocaleMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\DeploymentHeaderMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\ContentSecurityPolicyMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\HttpStrictTransportSecurityMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\APIExpandMiddleware::class)])
-            ->addCall("addMiddleware", [new Reference(TextFragmentationMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\ApiSelectMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(Vanilla\Web\ApiExtensionMiddleware::class)])
             ->addCall("addMiddleware", [new Reference(\Vanilla\Web\Middleware\ValidateUTF8Middleware::class)])
@@ -311,9 +301,6 @@ class Bootstrap
 
             ->rule(\Vanilla\Web\APIExpandMiddleware::class)
             ->setConstructorArgs(["/api/v2/"])
-            ->setShared(true)
-
-            ->rule(\Vanilla\Web\Middleware\LocaleMiddleware::class)
             ->setShared(true)
 
             ->rule(\Vanilla\Web\HttpStrictTransportSecurityModel::class)
@@ -343,9 +330,6 @@ class Bootstrap
                 return $uid;
             })
 
-            ->rule(AiSuggestionSourceService::class)
-            ->setShared(true)
-
             ->rule(\Vanilla\Web\PrivateCommunityMiddleware::class)
             ->setShared(true)
             ->setConstructorArgs([ContainerUtils::config("Garden.PrivateCommunity")])
@@ -369,18 +353,7 @@ class Bootstrap
 
             ->rule(Vanilla\Widgets\DynamicContainerSchemaOptions::class)
             ->setShared(true)
-            //Locale Translation
-            ->rule(Vanilla\Forum\Models\CommunityMachineTranslationModel::class)
-            ->addCall("addTranslatableModel", [
-                new Reference(\MachineTranslation\Providers\CommentTranslatableModel::class),
-            ])
-            ->addCall("addTranslatableModel", [
-                new Reference(\MachineTranslation\Providers\PostTranslatableModel::class),
-            ])
-            ->addCall("addTranslatableModel", [
-                new Reference(\MachineTranslation\Providers\LayoutTranslatableModel::class),
-            ])
-            ->setShared(true)
+
             // Sites
             ->rule(OwnSite::class)
             ->setShared(true);

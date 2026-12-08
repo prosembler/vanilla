@@ -76,7 +76,7 @@ trait CategoriesWidgetTrait
      *
      * @return Schema
      */
-    public static function optionsSchema(string $fieldName = "categoryOptions", array $allowedProperties = null): Schema
+    public static function optionsSchema(string $fieldName = "categoryOptions", ?array $allowedProperties = null): Schema
     {
         $schema = Schema::parse([
             "description:?" => Schema::parse([

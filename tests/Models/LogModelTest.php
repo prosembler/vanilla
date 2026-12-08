@@ -41,7 +41,7 @@ class LogModelTest extends SiteTestCase
 
     private LogModel $logModel;
 
-    private \ReactionModel $reactionModel;
+    private \VanillaReactionModel $reactionModel;
 
     /**
      * Get a new model for each test.
@@ -53,7 +53,7 @@ class LogModelTest extends SiteTestCase
         $this->createUserFixtures();
         $this->eventManager = Gdn::getContainer()->get(EventManager::class);
         $this->logModel = Gdn::getContainer()->get(LogModel::class);
-        $this->reactionModel = Gdn::getContainer()->get(\ReactionModel::class);
+        $this->reactionModel = Gdn::getContainer()->get(\VanillaReactionModel::class);
         $this->resetTable("automationRule");
         $this->resetTable("automationRuleRevision");
     }
@@ -254,7 +254,7 @@ class LogModelTest extends SiteTestCase
             return $comment;
         }, $commentAuthor);
 
-        $this->reactionModel->react("Comment", $comment["commentID"], "Spam", null, false, \ReactionModel::FORCE_ADD);
+        $this->reactionModel->react("Comment", $comment["commentID"], "Spam", null, false, \VanillaReactionModel::FORCE_ADD);
 
         $logs = $this->logModel->getWhere(["RecordType" => "Comment", "RecordUserID" => $commentAuthor["userID"]]);
         $this->assertCount(1, $logs);

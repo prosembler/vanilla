@@ -9,7 +9,6 @@ use Garden\Container\Container;
 use Garden\Schema\Schema;
 use Garden\Schema\Validation;
 use Garden\Schema\ValidationException;
-use Psr\Container\ContainerInterface;
 use PDO;
 
 /**

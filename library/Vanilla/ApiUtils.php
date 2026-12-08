@@ -6,12 +6,9 @@
 namespace Vanilla;
 
 use Garden\Schema\Schema;
-use Garden\Schema\ValidationField;
-use Garden\Web\Data;
 use Vanilla\Utility\CamelCaseScheme;
 use Vanilla\Utility\CapitalCaseScheme;
 use Vanilla\Utility\ModelUtils;
-use function Garden;
 
 /**
  * Utility methods useful for greating API endpoints.

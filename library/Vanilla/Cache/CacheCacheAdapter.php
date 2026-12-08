@@ -51,7 +51,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function get($key, $default = null)
+    public function get($key, $default = null): mixed
     {
         $value = $this->cache->get($key, [Gdn_Cache::FEATURE_DEFAULT => $default]);
         return $value;
@@ -60,7 +60,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function set($key, $value, $ttl = null)
+    public function set($key, $value, $ttl = null): bool
     {
         $options = [];
         if (is_int($ttl) || (is_object($ttl) && $ttl instanceof \DateInterval)) {
@@ -80,7 +80,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function delete($key)
+    public function delete($key): bool
     {
         // Gdn_Cache returns `false` if the item isn't removed while `CacheInterface` only wants false on error.
         try {
@@ -94,7 +94,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function getMultiple($keys, $default = null)
+    public function getMultiple($keys, $default = null): iterable
     {
         if (is_object($keys) && $keys instanceof \Traversable) {
             $keys = iterator_to_array($keys, false);
@@ -113,7 +113,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function setMultiple($values, $ttl = null)
+    public function setMultiple($values, $ttl = null): bool
     {
         $success = true;
         foreach ($values as $key => $value) {
@@ -125,7 +125,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function deleteMultiple($keys)
+    public function deleteMultiple($keys): bool
     {
         $success = true;
         foreach ($keys as $key) {
@@ -137,7 +137,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * {@inheritdoc}
      */
-    public function has($key)
+    public function has($key): bool
     {
         return $this->cache->exists($key);
     }
@@ -145,7 +145,7 @@ class CacheCacheAdapter implements CacheInterface
     /**
      * @inheritdoc
      */
-    public function clear()
+    public function clear(): bool
     {
         return $this->cache->flush();
     }

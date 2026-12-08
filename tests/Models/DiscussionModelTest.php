@@ -1286,7 +1286,7 @@ class DiscussionModelTest extends SiteTestCase
      *
      * @dataProvider provideLengthValidation
      */
-    public function testLengthValidation(array $config, array $record, string $expectError = null)
+    public function testLengthValidation(array $config, array $record, ?string $expectError = null)
     {
         $this->runWithConfig($config, function () use ($record, $expectError) {
             if ($expectError) {

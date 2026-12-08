@@ -8,14 +8,16 @@ services:
         container_name: memcached
         ports:
             - "11211:11211"
-    vanilla-cloud-php:
+    vanilla-php:
         build:
             context: "./images/php"
-            dockerfile: "./8.1/Dockerfile"
+            dockerfile: "./8.3/Dockerfile"
             args:
                 WWWGROUP: "${WWWGROUP}"
                 WWWUSER: "${WWWUSER}"
-        container_name: "vanilla-cloud-php"
+        container_name: "vanilla-php"
+        ports:
+            - "9000:9000"
         networks:
             "vanilla-network":
         volumes:
@@ -23,23 +25,19 @@ services:
 
             # Link our parents so other useful minimal repos like our sso stubs and embed stubs can work.
             # Also needed so relatively symlinked customer repositories work.
-            - "../../:/srv/vanilla-repositories"
+            - "../../:/srv/git"
 
             # Needed in case our current directory is not named vanilla
-            - "../:/srv/vanilla-repositories/vanilla:cached"
+            - "../:/srv/git/vanilla:cached"
 
             # Not cached for consistency.
-            - "../conf:/srv/vanilla-repositories/conf"
-            - "../cache:/srv/vanilla-repositories/cache"
+            - "../conf:/srv/git/conf"
+            - "../cache:/srv/git/cache"
 
             # A few exclusions so that we don't have to sync some large directories.
-            - "/srv/vanilla-repositories/vanilla/.git" # Don't sync this one.
-            - "/srv/vanilla-repositories/vanilla/node_modules" # Don't sync this one.
-            - "/srv/vanilla-repositories/vanilla/.yarn" # Don't sync this one either.
-
-            # Specifically excluded because it runs in its own container.
-            - /srv/vanilla-repositories/vanilla-queue-service
-            - /srv/vanilla-repositories/vanilla-search-service
+            - "/srv/git/vanilla/.git" # Don't sync this one.
+            - "/srv/git/vanilla/node_modules" # Don't sync this one.
+            - "/srv/git/vanilla/.yarn" # Don't sync this one either.
 
 networks:
     vanilla-network:

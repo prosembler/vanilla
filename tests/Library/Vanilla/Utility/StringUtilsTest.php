@@ -217,7 +217,7 @@ class StringUtilsTest extends TestCase
      *
      * @dataProvider provideDecodeJwt
      */
-    public function testDecodeJwt(string $input, ?array $expected, string $expectedExceptionMessage = null)
+    public function testDecodeJwt(string $input, ?array $expected, ?string $expectedExceptionMessage = null)
     {
         if ($expectedExceptionMessage != null) {
             $this->expectExceptionMessage($expectedExceptionMessage);

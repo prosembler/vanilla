@@ -233,7 +233,7 @@ abstract class AbstractAPIv2Test extends SiteTestCase
         array $params,
         array $expectedFields,
         bool $strictOrder = false,
-        int $count = null
+        ?int $count = null
     ) {
         $response = $this->api()->get($api, $params);
         $this->assertEquals(200, $response->getStatusCode());

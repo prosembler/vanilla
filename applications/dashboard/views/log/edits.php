@@ -11,7 +11,7 @@ $links = "<ul>";
 $links .= "<li>" . anchor(t("Posts"), "dashboard/log/edits/discussion") . "</li>";
 $links .= "<li>" . anchor(t("Comments"), "dashboard/log/edits/comment") . "</li>";
 $links .= "<li>" . anchor(t("Users"), "dashboard/log/edits/user") . "</li>";
-if (gdn::session()->checkPermission("site.manage")) {
+if (Gdn::session()->checkPermission("site.manage")) {
     $links .= "<li>" . anchor(t("Configurations"), "dashboard/log/edits/configuration") . "</li>";
     $links .= "<li>" . anchor(t("Spoofs"), "dashboard/log/edits/spoof") . "</li>";
 }

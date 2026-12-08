@@ -82,7 +82,6 @@ class ValidateDataCommand extends DatabaseCommand
         $this->validateGroups();
         $this->validateEvents();
         $this->validateIdeation();
-        $this->validateKB();
 
         if (!empty($this->errors)) {
             $this->logger()->title("Errors log");
@@ -696,76 +695,6 @@ and UserID not in (select UserID from GDN_UserMeta where Name = 'Plugin.Signatur
         // UserEvent
         $this->assertUserExists("GDN_UserEvent", "UserID");
         $this->assertParentExists("GDN_UserEvent", "EventID", "GDN_Event", "EventID");
-    }
-
-    /**
-     * Validate GDN_KnowledgeBase, GDN_KnowledgeCategory, GDN_Article, and GDN_ArticleRevision.
-     *
-     * @return void
-     * @throws Gdn_UserException
-     */
-    private function validateKB(): void
-    {
-        if (!$this->tableExists("GDN_knowledgeBase")) {
-            $this->logger()->info("Skipping validating Knowledge Base because the GDN_knowledgeBase table is missing.");
-            return;
-        }
-        $this->logger()->title("Validating knowledge base");
-
-        // KnowledgeBase
-        $this->assertNotNULLOrEmpty("GDN_knowledgeBase", "description");
-        $this->assertNoRecords(
-            "select * from GDN_knowledgeBase where urlCode like '%/%'",
-            " records in `GDN_knowledgeBase`.`urlCode` with an `/`. This symbol is invalid."
-        );
-        $this->assertNoRecords(
-            "select * from GDN_knowledgeBase where urlCode like '%\_%'",
-            " records in `GDN_knowledgeBase`.`urlCode` with an `_`. This symbol is invalid."
-        );
-        $this->assertNoRecords(
-            "select * from GDN_knowledgeBase where length(description) > 90",
-            "knowledge base descriptions must not exceed 90 chars."
-        );
-
-        $this->assertNoDuplicates("GDN_knowledgeBase", ["urlCode"]);
-        $this->assertNoRecords(
-            "select * from GDN_knowledgeBase where knowledgeBaseID not in (select knowledgeBaseID from GDN_knowledgeCategory where parentID = -1)",
-            "knowledge bases without a root knowledgeCategory."
-        );
-
-        // Knowledge Category
-        $this->assertValidDate("GDN_knowledgeCategory", "dateInserted");
-        $this->assertValidDate("GDN_knowledgeCategory", "dateUpdated");
-        $this->assertUserExists("GDN_knowledgeCategory", "insertUserID");
-        $this->assertParentExists(
-            "GDN_knowledgeCategory",
-            "parentID",
-            "GDN_knowledgeCategory",
-            "knowledgeCategoryID",
-            "parentID > 0"
-        );
-        $this->assertParentExists("GDN_knowledgeCategory", "knowledgeBaseID", "GDN_knowledgeBase", "knowledgeBaseID");
-
-        // article
-        $this->assertValidDate("GDN_article", "dateInserted");
-        $this->assertValidDate("GDN_article", "dateUpdated");
-        $this->assertUserExists("GDN_article", "insertUserID");
-        $this->assertUserExists("GDN_article", "updateUserID");
-        $this->assertParentExists("GDN_article", "knowledgeCategoryID", "GDN_knowledgeCategory", "knowledgeCategoryID");
-        $this->assertNotNULLOrEmpty("GDN_article", "status");
-
-        // article revisions
-        $this->assertValidDate("GDN_articleRevision", "dateInserted");
-        $this->assertUserExists("GDN_articleRevision", "insertUserID");
-        $this->assertParentExists("GDN_articleRevision", "articleID", "GDN_article", "articleID");
-        $this->assertNotNULLOrEmpty("GDN_articleRevision", "body");
-        $this->assertNotNULLOrEmpty("GDN_articleRevision", "bodyRendered");
-        $this->assertNotNULLOrEmpty(
-            "GDN_articleRevision",
-            "status",
-            "This field needs to be set to `published` for the article to show.",
-            level: "warning"
-        );
     }
 
     /**

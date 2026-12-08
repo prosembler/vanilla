@@ -37,7 +37,8 @@ class MemcachedTest extends SimpleCacheTest {
     /**
      * @inheritdoc
      */
-    public function createSimpleCache() {
+    public function createSimpleCache(): \Psr\SimpleCache\CacheInterface
+    {
         return new ValidatingCacheCacheAdapter(self::$memcached);
     }
 

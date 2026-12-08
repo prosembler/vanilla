@@ -194,9 +194,5 @@ function doSomethingWithSite(Site $site)
     // Configs are cached on the `Garden\Sites\Site` instance
     // You can clear them here.
     $site->clearConfigCache();
-
-    // Check services hostnames the site should be using.
-    $baseUrl = $site->getQueueServiceBaseUrl();
-    $baseUrl = $site->getSearchServiceBaseUrl();
 }
 ```

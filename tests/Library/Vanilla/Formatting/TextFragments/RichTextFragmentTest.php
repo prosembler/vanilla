@@ -355,7 +355,7 @@ HTML;
      * @param ?string $expected
      * @dataProvider provideInlineFormattingTests
      */
-    public function testInlineFormatting(string $html, string $expected = null): void
+    public function testInlineFormatting(string $html, ?string $expected = null): void
     {
         $text =
             /** @lang JSON */

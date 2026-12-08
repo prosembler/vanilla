@@ -7,7 +7,6 @@ use Garden\EventManager;
 use Vanilla\CurrentTimeStamp;
 use Vanilla\Events\LegacyDirtyRecordTrait;
 use Vanilla\Formatting\DateTimeFormatter;
-use Webmozart\Assert\Assert;
 
 /**
  * Model base class.

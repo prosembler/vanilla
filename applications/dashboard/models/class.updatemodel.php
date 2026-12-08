@@ -898,7 +898,7 @@ class UpdateModel extends Gdn_Model implements LoggerAwareInterface
      * @param string $status One of the `STATUS_*` constants.
      * @param string|null $message A message to go along with the status
      */
-    private function saveStatus(string $status, string $message = null)
+    private function saveStatus(string $status, ?string $message = null)
     {
         $now = new \DateTimeImmutable("now", new \DateTimeZone("UTC"));
 

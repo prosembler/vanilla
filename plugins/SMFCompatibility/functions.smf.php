@@ -270,76 +270,12 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'tag' => 'code',
 				'type' => 'unparsed_content',
 				'content' => '<div class="codeheader">' . $txt['smf238'] . ':</div><div class="code">' . ($context['browser']['is_gecko'] ? '<pre style="margin-top: 0; display: inline;">$1</pre>' : '$1') . '</div>',
-				// !!! Maybe this can be simplified?
-				'validate' => isset($disabled['code']) ? null : create_function('&$tag, &$data, $disabled', '
-					global $context;
-
-					if (!isset($disabled[\'code\']))
-					{
-						$php_parts = preg_split(\'~(&lt;\?php|\?&gt;)~\', $data, -1, PREG_SPLIT_DELIM_CAPTURE);
-
-						for ($php_i = 0, $php_n = count($php_parts); $php_i < $php_n; $php_i++)
-						{
-							// Do PHP code coloring?
-							if ($php_parts[$php_i] != \'&lt;?php\')
-								continue;
-
-							$php_string = \'\';
-							while ($php_i + 1 < count($php_parts) && $php_parts[$php_i] != \'?&gt;\')
-							{
-								$php_string .= $php_parts[$php_i];
-								$php_parts[$php_i++] = \'\';
-							}
-							$php_parts[$php_i] = highlight_php_code($php_string . $php_parts[$php_i]);
-						}
-
-						// Fix the PHP code stuff...
-						$data = str_replace("<pre style=\"display: inline;\">\t</pre>", "\t", implode(\'\', $php_parts));
-
-						// Older browsers are annoying, aren\'t they?
-						if ($context[\'browser\'][\'is_ie4\'] || $context[\'browser\'][\'is_ie5\'] || $context[\'browser\'][\'is_ie5.5\'])
-							$data = str_replace("\t", "<pre style=\"display: inline;\">\t</pre>", $data);
-						elseif (!$context[\'browser\'][\'is_gecko\'])
-							$data = str_replace("\t", "<span style=\"white-space: pre;\">\t</span>", $data);
-					}'),
 				'block_level' => true,
 			],
 			[
 				'tag' => 'code',
 				'type' => 'unparsed_equals_content',
 				'content' => '<div class="codeheader">' . $txt['smf238'] . ': ($2)</div><div class="code">' . ($context['browser']['is_gecko'] ? '<pre style="margin-top: 0; display: inline;">$1</pre>' : '$1') . '</div>',
-				// !!! Maybe this can be simplified?
-				'validate' => isset($disabled['code']) ? null : create_function('&$tag, &$data, $disabled', '
-					global $context;
-
-					if (!isset($disabled[\'code\']))
-					{
-						$php_parts = preg_split(\'~(&lt;\?php|\?&gt;)~\', $data[0], -1, PREG_SPLIT_DELIM_CAPTURE);
-
-						for ($php_i = 0, $php_n = count($php_parts); $php_i < $php_n; $php_i++)
-						{
-							// Do PHP code coloring?
-							if ($php_parts[$php_i] != \'&lt;?php\')
-								continue;
-
-							$php_string = \'\';
-							while ($php_i + 1 < count($php_parts) && $php_parts[$php_i] != \'?&gt;\')
-							{
-								$php_string .= $php_parts[$php_i];
-								$php_parts[$php_i++] = \'\';
-							}
-							$php_parts[$php_i] = highlight_php_code($php_string . $php_parts[$php_i]);
-						}
-
-						// Fix the PHP code stuff...
-						$data[0] = str_replace("<pre style=\"display: inline;\">\t</pre>", "\t", implode(\'\', $php_parts));
-
-						// Older browsers are annoying, aren\'t they?
-						if ($context[\'browser\'][\'is_ie4\'] || $context[\'browser\'][\'is_ie5\'] || $context[\'browser\'][\'is_ie5.5\'])
-							$data = str_replace("\t", "<pre style=\"display: inline;\">\t</pre>", $data);
-						elseif (!$context[\'browser\'][\'is_gecko\'])
-							$data = str_replace("\t", "<span style=\"white-space: pre;\">\t</span>", $data);
-					}'),
 				'block_level' => true,
 			],
 			[
@@ -359,8 +295,6 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'tag' => 'email',
 				'type' => 'unparsed_content',
 				'content' => '<a href="mailto:$1">$1</a>',
-				// !!! Should this respect guest_hideContacts?
-				'validate' => create_function('&$tag, &$data, $disabled', '$data = strtr($data, array(\'<br />\' => \'\'));'),
 			],
 			[
 				'tag' => 'email',
@@ -375,21 +309,12 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'tag' => 'ftp',
 				'type' => 'unparsed_content',
 				'content' => '<a href="$1" target="_blank">$1</a>',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					$data = strtr($data, array(\'<br />\' => \'\'));
-					if (strpos($data, \'ftp://\') !== 0 && strpos($data, \'ftps://\') !== 0)
-						$data = \'ftp://\' . $data;
-				'),
 			],
 			[
 				'tag' => 'ftp',
 				'type' => 'unparsed_equals',
 				'before' => '<a href="$1" target="_blank">',
 				'after' => '</a>',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					if (strpos($data, \'ftp://\') !== 0 && strpos($data, \'ftps://\') !== 0)
-						$data = \'ftp://\' . $data;
-				'),
 				'disallow_children' => ['email', 'ftp', 'url', 'iurl'],
 				'disabled_after' => ' ($1)',
 			],
@@ -405,12 +330,6 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'type' => 'unparsed_commas_content',
 				'test' => '\d+,\d+\]',
 				'content' => ($context['browser']['is_ie'] && !$context['browser']['is_mac_ie'] ? '<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" width="$2" height="$3"><param name="movie" value="$1" /><param name="play" value="true" /><param name="loop" value="true" /><param name="quality" value="high" /><param name="AllowScriptAccess" value="never" /><embed src="$1" width="$2" height="$3" play="true" loop="true" quality="high" AllowScriptAccess="never" /><noembed><a href="$1" target="_blank">$1</a></noembed></object>' : '<embed type="application/x-shockwave-flash" src="$1" width="$2" height="$3" play="true" loop="true" quality="high" AllowScriptAccess="never" /><noembed><a href="$1" target="_blank">$1</a></noembed>'),
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					if (isset($disabled[\'url\']))
-						$tag[\'content\'] = \'$1\';
-					elseif (strpos($data[0], \'http://\') !== 0 && strpos($data[0], \'https://\') !== 0)
-						$data[0] = \'http://\' . $data[0];
-				'),
 				'disabled_content' => '<a href="$1" target="_blank">$1</a>',
 			],
 			[
@@ -447,22 +366,12 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 					'height' => ['optional' => true, 'value' => ' height="$1"', 'match' => '(\d+)'],
 				],
 				'content' => '<img src="$1" alt="{alt}"{width}{height} border="0" />',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					$data = strtr($data, array(\'<br />\' => \'\'));
-					if (strpos($data, \'http://\') !== 0 && strpos($data, \'https://\') !== 0)
-						$data = \'http://\' . $data;
-				'),
 				'disabled_content' => '($1)',
 			],
 			[
 				'tag' => 'img',
 				'type' => 'unparsed_content',
 				'content' => '<img src="$1" alt="" border="0" />',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					$data = strtr($data, array(\'<br />\' => \'\'));
-					if (strpos($data, \'http://\') !== 0 && strpos($data, \'https://\') !== 0)
-						$data = \'http://\' . $data;
-				'),
 				'disabled_content' => '($1)',
 			],
 			[
@@ -474,23 +383,12 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'tag' => 'iurl',
 				'type' => 'unparsed_content',
 				'content' => '<a href="$1">$1</a>',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					$data = strtr($data, array(\'<br />\' => \'\'));
-					if (strpos($data, \'http://\') !== 0 && strpos($data, \'https://\') !== 0)
-						$data = \'http://\' . $data;
-				'),
 			],
 			[
 				'tag' => 'iurl',
 				'type' => 'unparsed_equals',
 				'before' => '<a href="$1">',
 				'after' => '</a>',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					if (substr($data, 0, 1) == \'#\')
-						$data = \'#post_\' . substr($data, 1);
-					elseif (strpos($data, \'http://\') !== 0 && strpos($data, \'https://\') !== 0)
-						$data = \'http://\' . $data;
-				'),
 				'disallow_children' => ['email', 'ftp', 'url', 'iurl'],
 				'disabled_after' => ' ($1)',
 			],
@@ -565,14 +463,6 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'tag' => 'php',
 				'type' => 'unparsed_content',
 				'content' => '<div class="phpcode">$1</div>',
-				'validate' => isset($disabled['php']) ? null : create_function('&$tag, &$data, $disabled', '
-					if (!isset($disabled[\'php\']))
-					{
-						$add_begin = substr(trim($data), 0, 5) != \'&lt;?\';
-						$data = highlight_php_code($add_begin ? \'&lt;?php \' . $data . \'?&gt;\' : $data);
-						if ($add_begin)
-							$data = preg_replace(array(\'~^(.+?)&lt;\?.{0,40}?php(&nbsp;|\s)~\', \'~\?&gt;((?:</(font|span)>)*)$~\'), \'$1\', $data, 2);
-					}'),
 				'block_level' => true,
 				'disabled_content' => '$1',
 			],
@@ -673,37 +563,11 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'test' => '[#0-9a-zA-Z\-]{3,12},(left|right|top|bottom|[0123]\d{0,2})\]',
 				'before' => $context['browser']['is_ie'] ? '<span style="filter: Shadow(color=$1, direction=$2); height: 1.2em;\">' : '<span style="text-shadow: $1 $2">',
 				'after' => '</span>',
-				'validate' => $context['browser']['is_ie'] ? create_function('&$tag, &$data, $disabled', '
-					if ($data[1] == \'left\')
-						$data[1] = 270;
-					elseif ($data[1] == \'right\')
-						$data[1] = 90;
-					elseif ($data[1] == \'top\')
-						$data[1] = 0;
-					elseif ($data[1] == \'bottom\')
-						$data[1] = 180;
-					else
-						$data[1] = (int) $data[1];') : create_function('&$tag, &$data, $disabled', '
-					if ($data[1] == \'top\' || (is_numeric($data[1]) && $data[1] < 50))
-						return \'0 -2px\';
-					elseif ($data[1] == \'right\' || (is_numeric($data[1]) && $data[1] < 100))
-						return \'2px 0\';
-					elseif ($data[1] == \'bottom\' || (is_numeric($data[1]) && $data[1] < 190))
-						return \'0 2px\';
-					elseif ($data[1] == \'left\' || (is_numeric($data[1]) && $data[1] < 280))
-						return \'-2px 0\';
-					else
-						return \'0 0\';'),
 			],
 			[
 				'tag' => 'time',
 				'type' => 'unparsed_content',
 				'content' => '$1',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					if (is_numeric($data))
-						$data = timeformat($data);
-					else
-						$tag[\'content\'] = \'[time]$1[/time]\';'),
 			],
 			[
 				'tag' => 'tt',
@@ -743,21 +607,12 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 				'tag' => 'url',
 				'type' => 'unparsed_content',
 				'content' => '<a href="$1" target="_blank">$1</a>',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					$data = strtr($data, array(\'<br />\' => \'\'));
-					if (strpos($data, \'http://\') !== 0 && strpos($data, \'https://\') !== 0)
-						$data = \'http://\' . $data;
-				'),
 			],
 			[
 				'tag' => 'url',
 				'type' => 'unparsed_equals',
 				'before' => '<a href="$1" target="_blank">',
 				'after' => '</a>',
-				'validate' => create_function('&$tag, &$data, $disabled', '
-					if (strpos($data, \'http://\') !== 0 && strpos($data, \'https://\') !== 0)
-						$data = \'http://\' . $data;
-				'),
 				'disallow_children' => ['email', 'ftp', 'url', 'iurl'],
 				'disabled_after' => ' ($1)',
 			],
@@ -1078,9 +933,9 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 					}
 
 					// The idea is, if we are LOOKING for a block level tag, we can close them on the way.
-					if (strlen($look_for) > 0 && isset($bbc_codes[$look_for{0}]))
+					if (strlen($look_for) > 0 && isset($bbc_codes[$look_for[0]]))
 					{
-						foreach ($bbc_codes[$look_for{0}] as $temp)
+						foreach ($bbc_codes[$look_for[0]] as $temp)
 							if ($temp['tag'] == $look_for)
 							{
 								$block_level = !empty($temp['block_level']);
@@ -1108,9 +963,9 @@ function parse_bbc($message, $smileys = true, $cache_id = '')
 			}
 			elseif (!empty($to_close) && $tag['tag'] != $look_for)
 			{
-				if ($block_level === null && isset($look_for{0}, $bbc_codes[$look_for{0}]))
+				if ($block_level === null && isset($look_for[0], $bbc_codes[$look_for[0]]))
 				{
-					foreach ($bbc_codes[$look_for{0}] as $temp)
+					foreach ($bbc_codes[$look_for[0]] as $temp)
 						if ($temp['tag'] == $look_for)
 						{
 							$block_level = !empty($temp['block_level']);
@@ -1579,36 +1434,15 @@ function parsesmileys(&$message)
 	// If the smiley array hasn't been set, do it now.
 	if (empty($smileyfromcache))
 	{
+        $smileysfrom = [];
+        $smileysto = [];
+        $smileysdescs = [];
 		// Use the default smileys if it is disabled. (better for "portability" of smileys.)
 		if (empty($modSettings['smiley_enable']))
 		{
 			$smileysfrom = ['>:D', ':D', '::)', '>:(', ':)', ';)', ';D', ':(', ':o', '8)', ':P', '???', ':-[', ':-X', ':-*', ':\'(', ':-\\', '^-^', 'O0', 'C:-)', '0:)'];
 			$smileysto = ['evil.gif', 'cheesy.gif', 'rolleyes.gif', 'angry.gif', 'smiley.gif', 'wink.gif', 'grin.gif', 'sad.gif', 'shocked.gif', 'cool.gif', 'tongue.gif', 'huh.gif', 'embarrassed.gif', 'lipsrsealed.gif', 'kiss.gif', 'cry.gif', 'undecided.gif', 'azn.gif', 'afro.gif', 'police.gif', 'angel.gif'];
 			$smileysdescs = ['', $txt[289], $txt[450], $txt[288], $txt[287], $txt[292], $txt[293], $txt[291], $txt[294], $txt[295], $txt[451], $txt[296], $txt[526], $txt[527], $txt[529], $txt[530], $txt[528], '', '', '', ''];
-		}
-		else
-		{
-			// Load the smileys in reverse order by length so they don't get parsed wrong.
-			if (($temp = cache_get_data('parsing_smileys', 480)) == null)
-			{
-				$result = db_query("
-					SELECT code, filename, description
-					FROM {$db_prefix}smileys", __FILE__, __LINE__);
-				$smileysfrom = [];
-				$smileysto = [];
-				$smileysdescs = [];
-				while ($row = mysql_fetch_assoc($result))
-				{
-					$smileysfrom[] = $row['code'];
-					$smileysto[] = $row['filename'];
-					$smileysdescs[] = $row['description'];
-				}
-				mysql_free_result($result);
-
-				cache_put_data('parsing_smileys', [$smileysfrom, $smileysto, $smileysdescs], 480);
-			}
-			else
-				list ($smileysfrom, $smileysto, $smileysdescs) = $temp;
 		}
 
 		// The non-breaking-space is a complex thing...

@@ -652,7 +652,7 @@ class RoleRequestsTest extends AbstractAPIv2Test
      * @param array|null $request
      * @return array
      */
-    private function applyToRole($override, array &$request = null): array
+    private function applyToRole($override, ?array &$request = null): array
     {
         if (is_int($override)) {
             $override = ["roleID" => $override];

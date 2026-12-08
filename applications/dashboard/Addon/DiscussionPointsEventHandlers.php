@@ -18,7 +18,7 @@ use Vanilla\Dashboard\Models\AutomationRuleDispatchesModel;
 use Vanilla\Dashboard\Models\AutomationRuleModel;
 use Vanilla\Exception\Database\NoResultsException;
 use Vanilla\Logger;
-use ReactionModel;
+use VanillaReactionModel;
 
 /**
  * Event class to trigger actions based on discussion points.
@@ -53,12 +53,12 @@ class DiscussionPointsEventHandlers implements EventHandlersInterface
     /**
      * Fires when a user performs a reaction.
      *
-     * @param ReactionModel $sender Current instance of ReactionModel
+     * @param VanillaReactionModel $sender Current instance of ReactionModel
      * @param array $args Event arguments, passed from ReactionModel, specifically for the event.
      * @throws ContainerException
      * @throws NotFoundException|NoResultsException
      */
-    public function reactionModel_reaction_handler(ReactionModel $sender, array $args): void
+    public function reactionModel_reaction_handler(VanillaReactionModel $sender, array $args): void
     {
         $validRecordTypes = array_values(array_filter(array_column(\DiscussionModel::discussionTypes(), "apiType")));
 
@@ -132,7 +132,7 @@ class DiscussionPointsEventHandlers implements EventHandlersInterface
                     }
 
                     // Check if the automation rule has already been triggered for this record.
-                    $logModel = GDN::getContainer()->get(LogModel::class);
+                    $logModel = Gdn::getContainer()->get(LogModel::class);
 
                     // Process the action for the rule
                     $actionClass = $this->automationRuleService->getAction($actionType);

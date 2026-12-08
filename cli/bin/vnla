@@ -10,7 +10,7 @@ case "$1" in
         ;;
     composer | php)
         # Execute php or composer using the proper PHP version.
-        docker exec -i -t php-fpm sh -c "cd /srv/vanilla-repositories/vanilla && $*"
+        docker exec -i -t php sh -c "cd /srv/git/vanilla && $*"
         ;;
     build | storybook)
         if [ "$2" = "--help" ]; then

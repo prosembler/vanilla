@@ -206,7 +206,7 @@ class AuthenticatorsTest extends AbstractAPIv2Test
      * @param $message string|null Exception message to expect.
      * @dataProvider providerTestPost
      */
-    public function testPost(array $postData, string $exceptionClass = null, string $message = null): void
+    public function testPost(array $postData, ?string $exceptionClass = null, ?string $message = null): void
     {
         // If exceptionClass provided, expect exception.
         if ($exceptionClass !== null) {

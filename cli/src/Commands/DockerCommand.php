@@ -10,21 +10,13 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Vanilla\Cli\Docker\HostValidator;
 use Symfony\Component\Console;
-use Vanilla\Cli\Docker\KibanaHttpClient;
-use Vanilla\Cli\Docker\ElasticSearchHttpClient;
 use Vanilla\Cli\Docker\Service\AbstractLaravelService;
 use Vanilla\Cli\Docker\Service\AbstractService;
-use Vanilla\Cli\Docker\Service\VanillaJobberService;
 use Vanilla\Cli\Docker\Service\VanillaManagementService;
-use Vanilla\Cli\Docker\Service\VanillaElasticService;
-use Vanilla\Cli\Docker\Service\VanillaFilesService;
 use Vanilla\Cli\Docker\Service\VanillaImgProxyService;
-use Vanilla\Cli\Docker\Service\VanillaLogsService;
 use Vanilla\Cli\Docker\Service\VanillaMailhogService;
 use Vanilla\Cli\Docker\Service\VanillaMySqlService;
 use Vanilla\Cli\Docker\Service\VanillaNginxService;
-use Vanilla\Cli\Docker\Service\VanillaQueueService;
-use Vanilla\Cli\Docker\Service\VanillaSearchService;
 use Vanilla\Cli\Docker\Service\VanillaVanillaService;
 use Vanilla\Cli\Utils\DockerUtils;
 use Vanilla\Cli\Utils\InstallDataTrait;
@@ -39,16 +31,9 @@ class DockerCommand extends Console\Command\Command
     const SERVICE_CLASSES = [
         VanillaNginxService::class,
         VanillaMySqlService::class,
-        VanillaManagementService::class,
         VanillaVanillaService::class,
         VanillaImgProxyService::class,
         VanillaMailhogService::class,
-        VanillaElasticService::class,
-        VanillaLogsService::class,
-        VanillaSearchService::class,
-        VanillaQueueService::class,
-        VanillaFilesService::class,
-        VanillaJobberService::class,
     ];
 
     use ScriptLoggerTrait;
@@ -142,10 +127,7 @@ class DockerCommand extends Console\Command\Command
         $validServices = $serviceIDs;
         if (!file_exists(PATH_ROOT . "/cloud")) {
             $validServices = array_diff($validServices, [
-                VanillaSearchService::SERVICE_ID,
-                VanillaQueueService::SERVICE_ID,
                 VanillaManagementService::SERVICE_ID,
-                VanillaJobberService::SERVICE_ID,
             ]);
         }
         return $validServices;

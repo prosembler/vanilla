@@ -91,7 +91,7 @@ class RecordStatusModelTest extends SiteTestCase
      * @throws ClientException Not Applicable.
      */
     private function insertNewStatus(
-        string $recordSubType = null,
+        ?string $recordSubType = null,
         bool $isDefault = false,
         string $statusName = "foo ",
         string $statusState = "open",

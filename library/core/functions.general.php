@@ -1966,7 +1966,7 @@ if (!function_exists("touchValue")) {
         if (is_array($collection) && !array_key_exists($key, $collection)) {
             $collection[$key] = $default;
         } elseif (is_object($collection) && !property_exists($collection, $key)) {
-            $collection->$key = $default;
+            @$collection->$key = $default;
         }
 
         return val($key, $collection);

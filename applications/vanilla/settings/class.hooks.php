@@ -277,7 +277,7 @@ class VanillaHooks extends Gdn_Plugin
             }
         }
 
-        $OrderBy = ReactionModel::commentOrder();
+        $OrderBy = VanillaReactionModel::commentOrder();
         [$OrderColumn, $OrderDirection] = explode(" ", val("0", $OrderBy));
         $OrderColumn = stringBeginsWith($OrderColumn, "c.", true, true);
 
@@ -289,10 +289,10 @@ class VanillaHooks extends Gdn_Plugin
         $sender->addJsFile("jquery-ui.min.js");
         $sender->addJsFile("reactions.js", "vanilla");
 
-        $ReactionModel = new ReactionModel();
+        $ReactionModel = new VanillaReactionModel();
         if (
             checkPermission("Garden.Reactions.View") &&
-            Gdn::config("Vanilla.Reactions.ShowUserReactions", ReactionModel::RECORD_REACTIONS_DEFAULT) == "avatars"
+            Gdn::config("Vanilla.Reactions.ShowUserReactions", VanillaReactionModel::RECORD_REACTIONS_DEFAULT) == "avatars"
         ) {
             $ReactionModel->joinUserTags($sender->Data["Discussion"], "Discussion");
             $ReactionModel->joinUserTags($sender->Data["Comments"], "Comment");
@@ -347,7 +347,7 @@ class VanillaHooks extends Gdn_Plugin
     public function discussionModel_beforeSaveDiscussion_handler($sender, $args)
     {
         // Allow an addon to set disallowed tag names. Reaction types are reserved by default.
-        $reservedTags = array_keys(ReactionModel::reactionTypes());
+        $reservedTags = array_keys(VanillaReactionModel::reactionTypes());
         $sender->EventArguments["ReservedTags"] = &$reservedTags;
         $sender->fireEvent("ReservedTags");
 
@@ -783,7 +783,7 @@ class VanillaHooks extends Gdn_Plugin
             if (checkPermission("Garden.Reactions.View")) {
                 $sender->addDefinition(
                     "ShowUserReactions",
-                    Gdn::config("Vanilla.Reactions.ShowUserReactions", ReactionModel::RECORD_REACTIONS_DEFAULT)
+                    Gdn::config("Vanilla.Reactions.ShowUserReactions", VanillaReactionModel::RECORD_REACTIONS_DEFAULT)
                 );
             }
         }
@@ -961,7 +961,7 @@ class VanillaHooks extends Gdn_Plugin
         $sender->addGroup(t("Favorites"), "favorites", "", 3);
 
         if (Gdn::session()->isValid()) {
-            $contentDraftModel = GDN::getContainer()->get(ContentDraftModel::class);
+            $contentDraftModel = Gdn::getContainer()->get(ContentDraftModel::class);
             $sender->addLink(
                 t("My Bookmarks"),
                 "/discussions/bookmarked",
@@ -1354,13 +1354,13 @@ class VanillaHooks extends Gdn_Plugin
             ->getWhere("UserTag", [
                 "RecordID" => $sender->data("Profile.UserID"),
                 "RecordType" => "User",
-                "UserID" => ReactionModel::USERID_OTHER,
+                "UserID" => VanillaReactionModel::USERID_OTHER,
             ])
             ->resultArray();
         $data = Gdn_DataSet::index($data, ["TagID"]);
 
         $counts = $sender->data("Counts", []);
-        foreach (ReactionModel::reactionTypes() as $code => $type) {
+        foreach (VanillaReactionModel::reactionTypes() as $code => $type) {
             if (!$type["Active"]) {
                 continue;
             }
@@ -1432,7 +1432,7 @@ class VanillaHooks extends Gdn_Plugin
             throw permissionException("Javascript");
         }
 
-        $ReactionType = ReactionModel::reactionTypes($Reaction);
+        $ReactionType = VanillaReactionModel::reactionTypes($Reaction);
         $Sender->EventArguments["ReactionType"] = &$ReactionType;
         $Sender->EventArguments["RecordType"] = $RecordType;
         $Sender->EventArguments["RecordID"] = $ID;
@@ -1483,7 +1483,7 @@ class VanillaHooks extends Gdn_Plugin
             }
         }
 
-        $ReactionModel = new ReactionModel();
+        $ReactionModel = new VanillaReactionModel();
         $ReactionModel->react($RecordType, $ID, $Reaction, null, $selfReact);
         $Sender->render("Blank", "Utility", "Dashboard");
     }
@@ -1499,7 +1499,7 @@ class VanillaHooks extends Gdn_Plugin
     {
         // Load all of the reaction types.
         try {
-            $reactionTypes = ReactionModel::getReactionTypes(["Class" => "Positive", "Active" => 1]);
+            $reactionTypes = VanillaReactionModel::getReactionTypes(["Class" => "Positive", "Active" => 1]);
             $sender->setData("ReactionTypes", $reactionTypes);
         } catch (Exception $ex) {
             $sender->setData("ReactionTypes", []);
@@ -1515,7 +1515,7 @@ class VanillaHooks extends Gdn_Plugin
         [$offset, $limit] = offsetLimit($page, $limit);
         $sender->setData("_Limit", $limit + 1);
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         if ($reaction === "everything") {
             $promotedTagID = $reactionModel->defineTag("Promoted", "BestOf");
             $data = $reactionModel->getRecordsWhere(
@@ -1546,7 +1546,7 @@ class VanillaHooks extends Gdn_Plugin
         }
         if (
             checkPermission("Garden.Reactions.View") &&
-            Gdn::config("Vanilla.Reactions.ShowUserReactions", ReactionModel::RECORD_REACTIONS_DEFAULT) == "avatars"
+            Gdn::config("Vanilla.Reactions.ShowUserReactions", VanillaReactionModel::RECORD_REACTIONS_DEFAULT) == "avatars"
         ) {
             $reactionModel->joinUserTags($data);
         }
@@ -1603,7 +1603,7 @@ class VanillaHooks extends Gdn_Plugin
         Gdn_Theme::section("BestOf");
         // Load all of the reaction types.
         try {
-            $reactionTypes = ReactionModel::getReactionTypes(["Class" => "Positive", "Active" => 1]);
+            $reactionTypes = VanillaReactionModel::getReactionTypes(["Class" => "Positive", "Active" => 1]);
 
             $sender->setData("ReactionTypes", $reactionTypes);
         } catch (Exception $ex) {
@@ -1619,8 +1619,8 @@ class VanillaHooks extends Gdn_Plugin
         $page = Gdn::request()->get("Page", 1);
 
         // Limit the number of pages.
-        if (ReactionModel::BEST_OF_MAX_PAGES && $page > ReactionModel::BEST_OF_MAX_PAGES) {
-            $page = ReactionModel::BEST_OF_MAX_PAGES;
+        if (VanillaReactionModel::BEST_OF_MAX_PAGES && $page > VanillaReactionModel::BEST_OF_MAX_PAGES) {
+            $page = VanillaReactionModel::BEST_OF_MAX_PAGES;
         }
         $page = "p" . $page;
 
@@ -1629,7 +1629,7 @@ class VanillaHooks extends Gdn_Plugin
 
         $sender->setData("_Limit", $limit + 1);
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         Gdn::config()->set("Vanilla.Reactions.ShowUserReactions", false, false);
         if ($reaction == "everything") {
             $promotedTagID = $reactionModel->defineTag("Promoted", "BestOf");

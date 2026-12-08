@@ -10,16 +10,12 @@ use Garden\EventManager;
 use Garden\Http\Mocks\MockHttpHandler;
 use Garden\Web\Exception\ResponseException;
 use Garden\Web\Redirect;
-use PHPUnit\Framework\AssertionFailedError;
 use PHPUnit\Framework\TestCase;
 use Vanilla\Addon;
 use Vanilla\AddonManager;
 use Vanilla\Contracts\ConfigurationInterface;
-use Vanilla\FeatureFlagHelper;
-use Vanilla\Http\InternalClient;
 use Vanilla\Models\AddonModel;
 use Vanilla\Permissions;
-use Vanilla\Site\SiteSectionModel;
 use Vanilla\Theme\ThemeService;
 use Vanilla\Theme\VariablesProviderInterface;
 use Vanilla\Utility\ModelUtils;
@@ -375,7 +371,7 @@ TEMPLATE;
      * @param string|null $sx
      * @return int
      */
-    protected function createUserFixture(string $role, string $sx = null): int
+    protected function createUserFixture(string $role, ?string $sx = null): int
     {
         static $count = 1;
         if ($sx === null) {

@@ -59,5 +59,6 @@ class StorageService
                 }
             }
         }
+        return null;
     }
 }

@@ -60,7 +60,7 @@ class LogModel extends Gdn_Pluggable implements LoggerAwareInterface
 
     private CommunityNotificationGenerator $communityNotificationGenerator;
 
-    private ReactionModel $reactionModel;
+    private VanillaReactionModel $reactionModel;
 
     /**
      * Constructor.
@@ -82,7 +82,7 @@ class LogModel extends Gdn_Pluggable implements LoggerAwareInterface
         }
         $this->discussionModel = Gdn::getContainer()->get(DiscussionModel::class);
         $this->communityNotificationGenerator = Gdn::getContainer()->get(CommunityNotificationGenerator::class);
-        $this->reactionModel = Gdn::getContainer()->get(ReactionModel::class);
+        $this->reactionModel = Gdn::getContainer()->get(VanillaReactionModel::class);
     }
 
     /**
@@ -1342,7 +1342,7 @@ class LogModel extends Gdn_Pluggable implements LoggerAwareInterface
         string $source,
         int $discipliningUserID,
         string $disciplineType,
-        int $disciplinedUserID = null,
+        ?int $disciplinedUserID = null,
         array $options = []
     ): LogPostEvent {
         $discipliningUser = Gdn::userModel()->getFragmentByID($discipliningUserID);

@@ -53,7 +53,6 @@ use Vanilla\Forum\Layout\View\LegacyNewDiscussionLayoutView;
 use Vanilla\Forum\Layout\Middleware\CategoryFilterMiddleware;
 use Vanilla\Forum\Layout\View\NestedCategoryListPageLayoutView;
 use Vanilla\Forum\Layout\View\CreatePostLayoutView;
-use Vanilla\Forum\Models\AiSuggestionSiteMetaExtra;
 use Vanilla\Forum\Models\CategoryCollectionProvider;
 use Vanilla\Forum\Models\CategorySiteMetaExtra;
 use Vanilla\Forum\Models\DiscussionCollectionProvider;
@@ -263,8 +262,7 @@ class ForumContainerRules extends AddonContainerRules
         $container
             ->rule(SiteMeta::class)
             ->addCall("addExtra", [new Reference(PostingSiteMetaExtra::class)])
-            ->addCall("addExtra", [new Reference(CategorySiteMetaExtra::class)])
-            ->addCall("addExtra", [new Reference(AiSuggestionSiteMetaExtra::class)]);
+            ->addCall("addExtra", [new Reference(CategorySiteMetaExtra::class)]);
 
         // Collections.
         $container

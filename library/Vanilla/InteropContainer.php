@@ -5,13 +5,12 @@
 
 namespace Vanilla;
 
-use Interop\Container\ContainerInterface as InteropContainerInterface;
 use Psr\Container\ContainerInterface;
 
 /**
  * Adapts a PSR container to an interop container.
  */
-class InteropContainer implements InteropContainerInterface
+class InteropContainer implements ContainerInterface
 {
     /**
      * @var ContainerInterface
@@ -39,7 +38,7 @@ class InteropContainer implements InteropContainerInterface
     /**
      * {@inheritdoc}
      */
-    public function has($id)
+    public function has($id): bool
     {
         return $this->container->has($id);
     }

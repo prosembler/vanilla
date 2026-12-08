@@ -7,7 +7,7 @@ namespace VanillaTests\APIv2;
 use Exception;
 use Garden\Web\Exception\ForbiddenException;
 use Garden\Web\Exception\NotFoundException;
-use ReactionModel;
+use VanillaReactionModel;
 use VanillaTests\ExpectExceptionTrait;
 use VanillaTests\Forum\Utils\CommunityApiTestTrait;
 use VanillaTests\UsersAndRolesApiTestTrait;
@@ -34,7 +34,7 @@ class ReactionsReactTest extends AbstractAPIv2Test
     public function setUp(): void
     {
         parent::setUp();
-        ReactionModel::$ReactionTypes = null;
+        VanillaReactionModel::$ReactionTypes = null;
         $this->logModel = self::container()->get(\LogModel::class);
     }
 
@@ -179,7 +179,7 @@ class ReactionsReactTest extends AbstractAPIv2Test
             $this->api()->post("/comments/{$comment["commentID"]}/reactions", [
                 "reactionType" => "dislike",
             ]);
-            $reactionScore = ReactionModel::getReactionTypes()["dislike"]["IncrementValue"];
+            $reactionScore = VanillaReactionModel::getReactionTypes()["dislike"]["IncrementValue"];
             $responseBody = $this->api()
                 ->get("/comments/{$comment["commentID"]}", ["expand" => "reactions"])
                 ->getBody();
@@ -232,7 +232,7 @@ class ReactionsReactTest extends AbstractAPIv2Test
 
         // Admin marks post as spam, post should be deleted, and moved to the log
         $this->runWithExpectedExceptionCode(410, function () use ($discussionIDA, $type) {
-            $this->api()->post("/discussions/${discussionIDA}/reactions", [
+            $this->api()->post("/discussions/{$discussionIDA}/reactions", [
                 "reactionType" => $type,
             ]);
         });
@@ -246,7 +246,7 @@ class ReactionsReactTest extends AbstractAPIv2Test
         }, $memberUser);
 
         // Moderator marks post as Spam, Post doesn't get deleted (>= 10 comments).
-        $response = $this->api()->post("/discussions/${discussionIDB}/reactions", [
+        $response = $this->api()->post("/discussions/{$discussionIDB}/reactions", [
             "reactionType" => $type,
         ]);
         $statusSuccess = $response->getStatusCode();
@@ -502,15 +502,15 @@ class ReactionsReactTest extends AbstractAPIv2Test
         $discussion2 = $this->createDiscussion(1, "testGetDiscussionsByUserReactionPart2");
 
         $this->runWithUser(function () use ($type, $discussion1, $discussion2) {
-            $this->api()->post("/discussions/${discussion1["discussionID"]}/reactions", [
+            $this->api()->post("/discussions/{$discussion1["discussionID"]}/reactions", [
                 "reactionType" => $type,
             ]);
-            $this->api()->post("/discussions/${discussion2["discussionID"]}/reactions", [
+            $this->api()->post("/discussions/{$discussion2["discussionID"]}/reactions", [
                 "reactionType" => $type,
             ]);
 
             $newLikedDiscussions = $this->api()
-                ->get("/discussions?reactionType=${type}&expand=reactions")
+                ->get("/discussions?reactionType={$type}&expand=reactions")
                 ->getBody();
 
             $this->assertCount(2, $newLikedDiscussions);
@@ -569,7 +569,7 @@ class ReactionsReactTest extends AbstractAPIv2Test
             $this->api()->post("/discussions/{$discussion["discussionID"]}/reactions", [
                 "reactionType" => "dislike",
             ]);
-            $reactionScore = ReactionModel::getReactionTypes()["dislike"]["IncrementValue"];
+            $reactionScore = VanillaReactionModel::getReactionTypes()["dislike"]["IncrementValue"];
             $responseBody = $this->api()
                 ->get("/discussions/{$discussion["discussionID"]}", ["expand" => "reactions"])
                 ->getBody();

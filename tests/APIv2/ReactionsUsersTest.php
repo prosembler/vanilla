@@ -4,7 +4,7 @@
 
 namespace VanillaTests\APIv2;
 
-use ReactionModel;
+use VanillaReactionModel;
 use VanillaTests\Forum\Utils\CommunityApiTestTrait;
 use VanillaTests\UsersAndRolesApiTestTrait;
 
@@ -15,7 +15,7 @@ class ReactionsUsersTest extends AbstractAPIv2Test
 {
     use CommunityApiTestTrait, UsersAndRolesApiTestTrait;
 
-    /** @var ReactionModel */
+    /** @var VanillaReactionModel */
     private $reactionModel;
 
     /**
@@ -25,10 +25,10 @@ class ReactionsUsersTest extends AbstractAPIv2Test
     {
         parent::setUp();
         $this->createUserFixtures();
-        $this->container()->call(function (ReactionModel $reactionModel) {
+        $this->container()->call(function (VanillaReactionModel $reactionModel) {
             $this->reactionModel = $reactionModel;
         });
-        ReactionModel::$ReactionTypes = null;
+        VanillaReactionModel::$ReactionTypes = null;
     }
 
     /**

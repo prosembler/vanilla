@@ -82,7 +82,7 @@ trait TestLoggerTrait
      *
      * @return array Return the first log entry found.
      */
-    public function assertLog($filter = [], TestLogger $testLogger = null): array
+    public function assertLog($filter = [], ?TestLogger $testLogger = null): array
     {
         $logger = $testLogger ?? $this->getTestLogger();
         $item = $logger->search($filter);
@@ -135,7 +135,7 @@ trait TestLoggerTrait
      * @param array $filter The log filter.
      * @param TestLogger|null $testLogger The logger to search through.
      */
-    public function assertNoLog($filter = [], TestLogger $testLogger = null)
+    public function assertNoLog($filter = [], ?TestLogger $testLogger = null)
     {
         $logger = $testLogger ?? $this->getTestLogger();
         $item = $logger->search($filter);
@@ -159,7 +159,7 @@ trait TestLoggerTrait
      * @param string $message
      * @param TestLogger|null $testLogger
      */
-    public function assertLogMessage(string $message, TestLogger $testLogger = null)
+    public function assertLogMessage(string $message, ?TestLogger $testLogger = null)
     {
         $logger = $testLogger ?? $this->getTestLogger();
         $this->assertTrue(

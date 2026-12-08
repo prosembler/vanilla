@@ -211,7 +211,7 @@ class UserModel extends Gdn_Model implements
     /** @var SessionModel|mixed|object */
     private SessionModel $sessionModel;
 
-    private ReactionModel $reactionModel;
+    private VanillaReactionModel $reactionModel;
 
     /**
      * Class constructor. Defines the related database table name.
@@ -258,7 +258,7 @@ class UserModel extends Gdn_Model implements
         $this->userMetaModel = Gdn::getContainer()->get(UserMetaModel::class);
         $this->sessionModel = Gdn::getContainer()->get(SessionModel::class);
         $this->setLogger(Gdn::getContainer()->get(LoggerInterface::class));
-        $this->reactionModel = Gdn::getContainer()->get(ReactionModel::class);
+        $this->reactionModel = Gdn::getContainer()->get(VanillaReactionModel::class);
     }
 
     /**
@@ -1446,7 +1446,7 @@ class UserModel extends Gdn_Model implements
                 $user = $this->getByEmail($userData["Email"], false, ["dataType" => DATASET_TYPE_ARRAY]);
                 if (
                     !$user &&
-                    GDN::config("Garden.Registration.NameUnique", true) &&
+                    Gdn::config("Garden.Registration.NameUnique", true) &&
                     val("Name", $userData) &&
                     $updateByUsername
                 ) {

@@ -23,7 +23,8 @@ class DirtyCacheTest extends SimpleCacheTest {
     /**
      * @inheritdoc
      */
-    public function createSimpleCache() {
+    public function createSimpleCache(): \Psr\SimpleCache\CacheInterface
+    {
         $cache = new ValidatingCacheCacheAdapter($this->createLegacyCache());
         return $cache;
     }

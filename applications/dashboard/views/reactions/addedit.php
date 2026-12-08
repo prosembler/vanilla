@@ -51,7 +51,7 @@ echo $this->Form->errors();
        <?php
        $photoUrl = $this->data("Reaction.Photo")
            ? $this->data("Reaction.Photo")
-           : ReactionModel::ICON_BASE_URL . strtolower($this->data("Reaction.UrlCode")) . ".svg";
+           : VanillaReactionModel::ICON_BASE_URL . strtolower($this->data("Reaction.UrlCode")) . ".svg";
        $removePicture = $this->data("Reaction.Photo")
            ? anchor(
                t("Remove Picture"),

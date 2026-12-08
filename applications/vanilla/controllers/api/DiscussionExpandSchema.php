@@ -20,16 +20,16 @@ class DiscussionExpandSchema
      * DI.
      */
     public function __construct(
-        private CategoryModel $categoryModel,
-        private TagModel $tagModel,
-        private RecordStatusLogModel $recordStatusLogModel,
-        private RecordStatusModel $recordStatusModel,
-        private AttachmentModel $attachmentModel,
-        private ReactionModel $reactionModel,
+        private CategoryModel                                         $categoryModel,
+        private TagModel                                              $tagModel,
+        private RecordStatusLogModel                                  $recordStatusLogModel,
+        private RecordStatusModel                                     $recordStatusModel,
+        private AttachmentModel                                       $attachmentModel,
+        private VanillaReactionModel                                  $reactionModel,
         private \Vanilla\Forum\Models\CommunityManagement\ReportModel $reportModel,
-        private Gdn_Session $session,
-        private PostMetaModel $postMetaModel,
-        private DiscussionPermissions $discussionPermissions
+        private Gdn_Session                                           $session,
+        private PostMetaModel                                         $postMetaModel,
+        private DiscussionPermissions                                 $discussionPermissions
     ) {
     }
 

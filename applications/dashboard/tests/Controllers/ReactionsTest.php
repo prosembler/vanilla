@@ -103,7 +103,7 @@ class ReactionsTest extends SiteTestCase
     {
         $this->createUserFixtures();
         $spamTestUser = $this->createUser(["name" => "SpamTest", "email" => "spamtestuser@test.com"]);
-        $reactionModel = $this->container()->get(\ReactionModel::class);
+        $reactionModel = $this->container()->get(\VanillaReactionModel::class);
         $logModel = $this->container()->get(\LogModel::class);
         $userPoints = function () use ($spamTestUser) {
             $sql = $this->userModel->createSql();

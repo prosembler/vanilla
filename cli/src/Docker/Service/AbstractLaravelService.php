@@ -6,8 +6,6 @@
 namespace Vanilla\Cli\Docker\Service;
 
 use Garden\Git\Repository;
-use Vanilla\Cli\Commands\DockerContainerCommand;
-use Vanilla\Cli\Commands\DockerJobberCommand;
 use Vanilla\Cli\Commands\DockerLaravelCommand;
 use Vanilla\Cli\Utils\DockerUtils;
 use Vanilla\Cli\Utils\InstallDataTrait;

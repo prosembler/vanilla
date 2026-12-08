@@ -6,7 +6,6 @@
 namespace VanillaTests\Controllers;
 
 use RoleModel;
-use Vanilla\Dashboard\Models\AiConversationModel;
 use Vanilla\Models\ContentDraftModel;
 use VanillaTests\SiteTestCase;
 
@@ -50,7 +49,6 @@ class RoleControllerTest extends SiteTestCase
      */
     public function testFilterFeatureFlags(): void
     {
-        self::disableFeature(AiConversationModel::RAG_SEARCH_FEATURE_FLAG);
         self::disableFeature(ContentDraftModel::FEATURE_SCHEDULE);
         $res = $this->bessy()->getHtml("/role/add");
 
@@ -59,7 +57,6 @@ class RoleControllerTest extends SiteTestCase
         $res->assertCssSelectorNotExists("input[type='checkbox'][value='Garden.RagSearch.View']");
 
         // Enable the feature flags and they should appear.
-        self::enableFeature(AiConversationModel::RAG_SEARCH_FEATURE_FLAG);
         self::enableFeature(ContentDraftModel::FEATURE_SCHEDULE);
         $res = $this->bessy()->getHtml("/role/edit/" . RoleModel::ADMIN_ID);
         $res->assertCssSelectorExists("input[type='checkbox'][value='Garden.Schedule.Allow']");

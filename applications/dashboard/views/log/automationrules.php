@@ -42,7 +42,7 @@ echo $this->Form->errors();
 
                 // Insert user block with date.
                 $user = Gdn::userModel()->getID($row["InsertUserID"] ?? 0);
-                $viewPersonalInfo = gdn::session()->checkPermission("Garden.PersonalInfo.View");
+                $viewPersonalInfo = Gdn::session()->checkPermission("Garden.PersonalInfo.View");
                 $userBlock = new MediaItemModule(val("Name", $user), userUrl($user));
                 $userBlock
                     ->setView("media-sm")

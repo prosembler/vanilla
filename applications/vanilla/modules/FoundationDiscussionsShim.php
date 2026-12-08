@@ -36,7 +36,7 @@ class FoundationDiscussionsShim
     /** @var EventManager */
     private $eventManager;
 
-    private \ReactionModel $reactionModel;
+    private \VanillaReactionModel $reactionModel;
 
     /**
      * DI.
@@ -47,7 +47,7 @@ class FoundationDiscussionsShim
      * @param \CategoryModel $categoryModel
      * @param \TagModel $tagModel
      * @param EventManager $eventManager
-     * @param \ReactionModel $reactionModel
+     * @param \VanillaReactionModel $reactionModel
      */
     public function __construct(
         \DiscussionsApiController $discussionsApiController,
@@ -56,7 +56,7 @@ class FoundationDiscussionsShim
         \CategoryModel $categoryModel,
         \TagModel $tagModel,
         EventManager $eventManager,
-        \ReactionModel $reactionModel
+        \VanillaReactionModel $reactionModel
     ) {
         $this->discussionsApiController = $discussionsApiController;
         $this->container = $container;

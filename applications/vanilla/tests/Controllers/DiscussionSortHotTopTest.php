@@ -6,7 +6,7 @@
 namespace VanillaTests\Cloud\ElasticSearch;
 
 use RoleModel;
-use ReactionModel;
+use VanillaReactionModel;
 use Vanilla\CurrentTimeStamp;
 use VanillaTests\APIv2\AbstractAPIv2Test;
 use VanillaTests\Forum\Utils\CommunityApiTestTrait;
@@ -29,7 +29,7 @@ class DiscussionSortHotTopTest extends AbstractAPIv2Test
      */
     public function testPrepareData()
     {
-        $reactionModel = \Gdn::getContainer()->get(ReactionModel::class);
+        $reactionModel = \Gdn::getContainer()->get(VanillaReactionModel::class);
         $reactionModel::$ReactionTypes = null;
         $this->prepareUsers(5);
         $time = CurrentTimeStamp::mockTime("2023-04-04 12:00:00");
@@ -136,7 +136,7 @@ class DiscussionSortHotTopTest extends AbstractAPIv2Test
      * @depends testPrepareData
      * @dataProvider queryDataProvider
      */
-    public function testDiscussionsSort(array $params, array $expectedResults, string $paramKey = null)
+    public function testDiscussionsSort(array $params, array $expectedResults, ?string $paramKey = null)
     {
         $this->assertApiResults("/discussions", $params, $expectedResults, true, count($expectedResults[$paramKey]));
     }

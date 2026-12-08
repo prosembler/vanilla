@@ -88,7 +88,7 @@ trait EventSpyTestTrait
      *
      * @return array The called handler.
      */
-    public function assertHandlerCalled(string $name, array $contstraints = null): array
+    public function assertHandlerCalled(string $name, ?array $contstraints = null): array
     {
         $foundHandler = null;
         foreach ($this->calledHandlers as $handler) {
@@ -234,7 +234,7 @@ trait EventSpyTestTrait
      *
      * @param string $eventClass The type of event to check.
      */
-    public function assertNoEventsDispatched(string $eventClass = null)
+    public function assertNoEventsDispatched(?string $eventClass = null)
     {
         $events = $this->getEventManager()->getDispatchedEvents();
         $events = array_values(

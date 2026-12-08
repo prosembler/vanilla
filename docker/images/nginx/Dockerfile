@@ -7,7 +7,3 @@ COPY ./fastcgi.conf /etc/nginx/fastcgi.conf
 COPY ./sites-enabled /etc/nginx/sites-enabled
 COPY ./partials /etc/nginx/partials
 COPY ./certs /certificates
-
-COPY ./start-container.sh /start-container.sh
-
-ENTRYPOINT ["/start-container.sh"]

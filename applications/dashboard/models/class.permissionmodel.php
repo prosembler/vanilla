@@ -9,7 +9,6 @@
 use Garden\Web\Exception\NotFoundException;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
-use Vanilla\Dashboard\Models\AiConversationModel;
 use Vanilla\Dashboard\Models\PermissionJunctionModelInterface;
 use Vanilla\FeatureFlagHelper;
 use Vanilla\Logger;
@@ -45,7 +44,6 @@ class PermissionModel extends Gdn_Model implements LoggerAwareInterface
 
     public const FEATURE_FLAGGED_PERMISSIONS = [
         "Garden.Schedule.Allow" => ContentDraftModel::FEATURE_SCHEDULE,
-        AiConversationModel::PERMISSION_KEY => AiConversationModel::RAG_SEARCH_FEATURE_FLAG,
     ];
 
     /**
@@ -710,7 +708,7 @@ class PermissionModel extends Gdn_Model implements LoggerAwareInterface
         }
 
         if (empty($roleID)) {
-            $roleID = GDN::UserModel()->getRoleIDs($userID);
+            $roleID = Gdn::UserModel()->getRoleIDs($userID);
         } else {
             $roleID = (array) $roleID;
         }

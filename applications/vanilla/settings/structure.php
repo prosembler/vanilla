@@ -1,20 +1,7 @@
 <?php
 use Vanilla\Dashboard\Models\RecordStatusModel;
-use Vanilla\Forum\Digest\DigestContentModel;
-use Vanilla\Forum\Digest\DigestModel;
-use Vanilla\Forum\Digest\UserDigestModel;
-use Vanilla\Forum\Models\CommunityManagement\EscalationModel;
-use Vanilla\Forum\Models\CommunityManagement\ReportReasonModel;
-use Vanilla\Forum\Models\CommunityManagement\ReportModel;
-use Vanilla\Forum\Models\EventStructureModel;
-use Vanilla\Forum\Models\GroupStructureModel;
-use Vanilla\Forum\Models\PostFieldModel;
-use Vanilla\Forum\Models\PostMetaModel;
 use Vanilla\Forum\Models\PostTypeModel;
-use Vanilla\Models\KeywordSentimentModel;
-use Vanilla\Models\KeywordsModel;
 use Vanilla\Premoderation\ApprovalPremoderator;
-use Vanilla\Models\ScheduledDraftModel;
 
 if (!defined("APPLICATION")) {
     exit();
@@ -803,17 +790,3 @@ if (!$config->configKeyExists("Garden.Unsubscribe.Salt")) {
 // The size of the discussion name column was increased to 250 bytes,
 // but we want to maintain the original max length using a config setting.
 $config->touch("Vanilla.Discussion.Title.MaxLength", 100);
-
-DigestModel::structure($Construct);
-DigestContentModel::structure($Construct);
-UserDigestModel::structure($Construct);
-ReportModel::structure($Construct);
-ReportReasonModel::structure($Construct);
-EscalationModel::structure($Construct);
-PostFieldModel::structure($Construct);
-PostMetaModel::structure($Construct);
-GroupStructureModel::structure($Construct);
-EventStructureModel::structure($Construct);
-KeywordsModel::structure(Gdn::database());
-KeywordSentimentModel::structure(Gdn::database());
-ScheduledDraftModel::structure($Construct);

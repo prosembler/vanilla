@@ -5,6 +5,7 @@
 
 namespace Garden;
 
+use Garden\SafeCurl\Exception;
 use Psr\Container\ContainerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\ListenerProviderInterface;

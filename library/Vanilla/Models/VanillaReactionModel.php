@@ -11,7 +11,7 @@ use Vanilla\Database\Operation\CurrentDateFieldProcessor;
 /**
  * Handle all-purpose reactions.
  */
-class ReactionModel extends PipelineModel
+class VanillaReactionModel extends PipelineModel
 {
     /** @var Gdn_Session */
     private $session;

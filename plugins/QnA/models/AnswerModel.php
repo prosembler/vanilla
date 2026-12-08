@@ -15,7 +15,7 @@ use Vanilla\QnA\Events\AnswerEvent;
 use Vanilla\Formatting\DateTimeFormatter;
 use Gdn;
 use CategoryModel;
-use ReactionModel;
+use VanillaReactionModel;
 use CommentModel;
 use Vanilla\Scheduler\LongRunner;
 use Vanilla\Scheduler\LongRunnerAction;
@@ -323,7 +323,7 @@ class AnswerModel implements EventFromRowInterface
             // Update reactions
             if ($this->Reactions) {
                 include_once Gdn::controller()->fetchViewLocation("reaction_functions", "reactions", "dashboard");
-                $reactionModel = new ReactionModel();
+                $reactionModel = new VanillaReactionModel();
 
                 // Assume that the reaction is done by the question's owner
                 $questionOwner = $discussionInsertUserID;

@@ -425,6 +425,7 @@ class UploadedFileSchema extends Schema
     public function addStrictContentType(string $mime): self
     {
         $this->strictContentTypes[] = $mime;
+        return $this;
     }
 
     /**

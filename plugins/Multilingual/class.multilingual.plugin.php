@@ -154,7 +154,7 @@ class MultilingualPlugin extends Gdn_Plugin
                 }
             }
 
-            $target = gdn::request()->get("Target");
+            $target = Gdn::request()->get("Target");
             if ($target) {
                 $redirectURL = $target;
             }

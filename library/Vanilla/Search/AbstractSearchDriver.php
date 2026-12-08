@@ -7,9 +7,7 @@ namespace Vanilla\Search;
 use Garden\Schema\Schema;
 use Garden\Sites\Exceptions\SiteNotFoundException;
 use Vanilla\Contracts\Site\VanillaSiteProvider;
-use Vanilla\Dashboard\DocumentModel;
 use Vanilla\InjectableInterface;
-use Vanilla\Utility\DebugUtils;
 
 /**
  * Base search driver class.
@@ -153,11 +151,6 @@ abstract class AbstractSearchDriver implements SearchTypeCollectorInterface, Inj
                 }
                 if ($highlight !== null) {
                     $resultItemForKey->setHighlight($highlight);
-                }
-
-                $expand = $query->getQueryParameter("expand") ?? [];
-                if (DocumentModel::isEnabled() && in_array("vectors", $expand) && isset($record["documentFragment"])) {
-                    $resultItemForKey->setVectorizedData($record["documentFragment"], $expand);
                 }
 
                 $resultItemForKey->setSearchScore($record[SearchResultItem::FIELD_SCORE] ?? null);

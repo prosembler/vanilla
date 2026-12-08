@@ -56,7 +56,7 @@ class SessionModelTest extends SiteTestCase
      *
      * @dataProvider sessionToRefresh
      */
-    public function testRefreshSession(int $expirationDate, string $sessionLength = null, $isRefreshed = false): void
+    public function testRefreshSession(int $expirationDate, ?string $sessionLength = null, $isRefreshed = false): void
     {
         // If we are updating session lenght config, set it.
         if ($sessionLength != null) {

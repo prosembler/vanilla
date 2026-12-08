@@ -28,7 +28,7 @@ class TestLogger implements LoggerInterface
      */
     public $logs = [];
 
-    public function __construct(Logger $parent = null, $level = Logger::DEBUG)
+    public function __construct(?Logger $parent = null, $level = Logger::DEBUG)
     {
         if (!isset($parent)) {
             $parent = new Logger();

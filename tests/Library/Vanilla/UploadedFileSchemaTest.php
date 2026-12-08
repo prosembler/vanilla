@@ -174,7 +174,7 @@ class UploadedFileSchemaTest extends TestCase
     protected function assertUploadedFileMimeType(
         string $file,
         string $mime,
-        bool $expected = null,
+        ?bool $expected = null,
         array $options = []
     ) {
         $file = $this->createUploadFile($file, $mime);

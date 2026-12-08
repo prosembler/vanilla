@@ -24,7 +24,7 @@ class ReactionsEventsTest extends VanillaTestCase
 {
     use CommunityApiTestTrait, SiteTestTrait, SetupTraitsTrait, EventSpyTestTrait;
 
-    /** @var \ReactionModel */
+    /** @var \VanillaReactionModel */
     private $reactionModel;
 
     /** @var \DiscussionModel */
@@ -60,9 +60,9 @@ class ReactionsEventsTest extends VanillaTestCase
         $this->setUpTestTraits();
 
         $this->container()->call(function (
-            \ReactionModel $reactionModel,
-            \DiscussionModel $discussionModel,
-            \CommentModel $commentModel
+            \VanillaReactionModel $reactionModel,
+            \DiscussionModel      $discussionModel,
+            \CommentModel         $commentModel
         ) {
             $this->reactionModel = $reactionModel;
             $this->discussionModel = $discussionModel;
@@ -90,7 +90,7 @@ class ReactionsEventsTest extends VanillaTestCase
 
         $discussion = $this->discussionModel->getID($this->lastInsertedDiscussionID, DATASET_TYPE_ARRAY);
 
-        $types = \ReactionModel::reactionTypes();
+        $types = \VanillaReactionModel::reactionTypes();
         $reaction = reset($types);
 
         $data = [
@@ -123,7 +123,7 @@ class ReactionsEventsTest extends VanillaTestCase
         $discussion = $this->createDiscussion();
         $comment = $this->createComment();
 
-        $types = \ReactionModel::reactionTypes();
+        $types = \VanillaReactionModel::reactionTypes();
         $reaction = reset($types);
 
         $data = [

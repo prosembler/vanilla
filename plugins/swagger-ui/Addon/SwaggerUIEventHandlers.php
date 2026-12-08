@@ -21,7 +21,7 @@ class SwaggerUIEventHandlers implements EventHandlersInterface
     public function dashboardNavModule_init_handler(\DashboardNavModule $nav)
     {
         $nav->addLinkToSectionIf(
-            \gdn::session()->checkPermission("site.manage"),
+            \Gdn::session()->checkPermission("site.manage"),
             "settings",
             t("API"),
             "/settings/api-docs",

@@ -48,6 +48,7 @@ class YouTubeEmbed extends AbstractEmbed
 
             return "https://www.youtube.com/embed/{$videoID}?{$params}";
         }
+        return null;
     }
 
     /**

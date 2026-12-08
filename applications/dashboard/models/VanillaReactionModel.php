@@ -18,7 +18,7 @@ use Garden\Schema\Schema;
 /**
  * Class ReactionModel
  */
-class ReactionModel extends Gdn_Model implements EventFromRowInterface, LoggerAwareInterface
+class VanillaReactionModel extends Gdn_Model implements EventFromRowInterface, LoggerAwareInterface
 {
     use LoggerAwareTrait;
 
@@ -863,8 +863,8 @@ class ReactionModel extends Gdn_Model implements EventFromRowInterface, LoggerAw
      * - TagID: The reaction tag to use.
      * - UserID: The user reacting.
      * - DateInserted: Optional. The date of the reaction.
-     * @param array $record The record being reacted to as obtained from {@link ReactionModel::getRow()}.
-     * @param Gdn_Model $model The model of the record being reacted to as obtained from {@link ReactionModel::getRow()}.
+     * @param array $record The record being reacted to as obtained from {@link VanillaReactionModel::getRow()}.
+     * @param Gdn_Model $model The model of the record being reacted to as obtained from {@link VanillaReactionModel::getRow()}.
      * @param ?string $delete A hint to the toggle. One of the following:
      * - ReactionModel::FORCE_ADD: Add the reaction if it does not exist. Otherwise do nothing.
      * - ReactionModel::FORCE_REMOVE: Remove the reaction if it exists. Otherwise do nothing.
@@ -2011,7 +2011,7 @@ class ReactionModel extends Gdn_Model implements EventFromRowInterface, LoggerAw
         $totals = $this->buildUserTagQuery([
             "RecordID" => $userIDs,
             "RecordType" => "User",
-            "UserID" => ReactionModel::USERID_OTHER,
+            "UserID" => VanillaReactionModel::USERID_OTHER,
         ])
             ->get()
             ->resultArray();
@@ -2554,7 +2554,7 @@ class ReactionModel extends Gdn_Model implements EventFromRowInterface, LoggerAw
             }
             $config->saveToConfig($reactionMigrated, true);
         }
-        ReactionModel::resetStaticCache();
+        VanillaReactionModel::resetStaticCache();
     }
 
     /**

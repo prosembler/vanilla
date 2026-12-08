@@ -3,35 +3,35 @@ $PluginInfo['TopBookmarks'] = array(
     'Name' => 'Top Bookmarks',
 	'Description' => 'Provides views of the most bookmarked discussions and global bookmark count in the meta area.',
     'Version' => '1.1.4',
-    'RequiredApplications' => array('Vanilla' => '2.1'),  
+    'RequiredApplications' => array('Vanilla' => '2.1'),
     'RequiredTheme' => FALSE,
 	'MobileFriendly' => TRUE,
     'HasLocale' => TRUE,
     'SettingsUrl' => '/settings/TopBookmarks',
     'SettingsPermission' => 'Garden.Settings.Manage',
-	'RegisterPermissions' => array('Plugins.TopBookmarks.View','Plugins.TopBookmarks.ViewMarkers'), 
+	'RegisterPermissions' => array('Plugins.TopBookmarks.View','Plugins.TopBookmarks.ViewMarkers'),
     'Author' => "Roger Brahmson",
 	'License' => "GNU GPL2"
 );
-///////////////////////////////////////// 
+/////////////////////////////////////////
 class TopBookmarks extends Gdn_Plugin {
 	// Indicates whether or not we are in the bookmarked view view
   private $CustomView = FALSE;
-  
+
   ///////////////////////////////////////////////
   // Pagination support
   public function DiscussionsController_TopBookmarks_Create($Sender, $Args = array()) {
 	$Page = '{Page}';
 	$Debug=false;
-	if (!$this->Accesscheck('View',0,$Debug)) {	
+	if (!$this->Accesscheck('View',0,$Debug)) {
 		$this->DieMessage('TopBookmarks'.__LINE__.' Access Not allowed');
 		return;
 	}
 	$this->CustomView = TRUE;
     $Sender->View = 'Index';
 	$Parameters = '';
-	foreach ($_GET as $key => $value) {		
-		if ($key == "!msg") {	
+	foreach ($_GET as $key => $value) {
+		if ($key == "!msg") {
 			Gdn::Controller()->Title(t($value));
 		}
 		$Parameters=$Parameters."&".trim($key)."=".trim($value);
@@ -45,7 +45,7 @@ class TopBookmarks extends Gdn_Plugin {
 	if(version_compare(APPLICATION_VERSION, '2.2', '<')) {
 		echo __FUNCTION__.__LINE__.' Hook unexpected in this version of Vanilla.';
 		return;	//Just to be on the safe side
-    } 
+    }
 	$Discussion = $Sender->EventArguments['Discussion'];
 	//$UserID = $Sender->EventArguments['UserID'];
 	$Bookmarked = $Sender->EventArguments['Bookmarked'];
@@ -54,7 +54,7 @@ class TopBookmarks extends Gdn_Plugin {
 	$FunctionCountBookmarks = $Sender->BookmarkCount($DiscussionID);
 	//$Msg= 	'Note:AfterBookmark_Handler'.__LINE__.' DiscussionID:'.$DiscussionID.' Bookmarked:'.$Bookmarked.
 			' Count:'.$CountBookmarks.' FCount:'.$FunctionCountBookmarks.' Version:'.APPLICATION_VERSION;
-	//		  ->set('Postitnote','For Debugging:'.$Msg)		
+	//		  ->set('Postitnote','For Debugging:'.$Msg)
 	$Sender->SQL->update('Discussion')
 		  ->set('CountBookmarks', $FunctionCountBookmarks)
 		  ->where('DiscussionID', $DiscussionID)
@@ -92,7 +92,7 @@ class TopBookmarks extends Gdn_Plugin {
   // Main processing of the custom view
 	public function DiscussionModel_BeforeGet_Handler($Sender) {
 		$Debug=false;
-		if($this->CustomView != TRUE)  return; 
+		if($this->CustomView != TRUE)  return;
 		if (!$this->Accesscheck('View',0,$Debug)) {
 			$this->DieMessage('TopBookmarks'.__LINE__.' Access Not allowed');
 			return;
@@ -127,7 +127,7 @@ class TopBookmarks extends Gdn_Plugin {
  }
  ///////////////////////////////////////////////
  public function discussionsController_afterCountMeta_handler($Sender,$Args) {
-	 
+
 	//echo "<br><b>".__FUNCTION__.' '.__LINE__.' Called by: ' . debug_backtrace()[1]['function'];
 	/*//// T E S T Structure upgrade (assumes Discussion Note lugin)
 	if(version_compare(APPLICATION_VERSION, '2.1', '>')) {
@@ -143,22 +143,22 @@ class TopBookmarks extends Gdn_Plugin {
 		}
 	}
 	*//////////////
-	
+
 	$this->Listinline($Sender,'Meta',false);
  }
  ///////////////////////////////////////////////
  /*public function categoriesController_afterDiscussionTitle_handler($Sender) {
 	$this->Listinline($Sender,'Meta',false);
-	//echo "<br><b>".__FUNCTION__." testing</br>";	
+	//echo "<br><b>".__FUNCTION__." testing</br>";
  }*/
- 
+
  ///////////////////////////////////////////////
  /*public function DiscussionsController_BeforeDiscussionContent_Handler($Sender) {
 		$this->Listinline($Sender,'Meta',false);
  }
  */
 ///////////////////////////////////////////////
- 
+
  /*
  public function discussionsController_afterDiscussionTitle_handler($Sender) {
 		$this->Listinline($Sender,'Meta',false);
@@ -166,7 +166,7 @@ class TopBookmarks extends Gdn_Plugin {
  */
 ///////////////////////////////////////////////
  public function discussionController_DiscussionInfo_Handler($Sender, $Args) {
- 	$this->Listinline($Sender,'Title',false);;	
+ 	$this->Listinline($Sender,'Title',false);;
  }
 ///////////////////////////////////////////////
 // Function to check access to reader list
@@ -214,22 +214,22 @@ class TopBookmarks extends Gdn_Plugin {
 	return $Backstring;
 	}
 ///////////////////////////////////////////////
-// Function to list the top bookmarks 
+// Function to list the top bookmarks
  private function Listinline($Caller, $Section, $Debug = FALSE) {
-	//if ($Debug == TRUE) echo "<br><b>".__FUNCTION__.' '.__LINE__.' '.$Section.' Called by: ' . debug_backtrace()[1]['function'].'<br>';	
+	//if ($Debug == TRUE) echo "<br><b>".__FUNCTION__.' '.__LINE__.' '.$Section.' Called by: ' . debug_backtrace()[1]['function'].'<br>';
 	$Discussion = $Caller->EventArguments['Discussion'];
 	if (!$this->Accesscheck('View','Listinline',$Debug)) return;
 	if ($Section == "Meta") {
-	} elseif ($Section == "Title") { 					
+	} elseif ($Section == "Title") {
 	} else {
-		$this->DieMessage('BV006 - Invalid Parameter:'.$Section.' in line'.__LINE__);	
+		$this->DieMessage('BV006 - Invalid Parameter:'.$Section.' in line'.__LINE__);
 		return;
-	}	
+	}
 	// Get the bookmarked count for the specific discussion
 	$nbsp = "&nbsp;";
 	$Backward = c('Plugins.TopBookmarks.Backward',0);
 	$Backstring = $this->GetBackward($Backward,$Debug);
-	if ($Debug) 
+	if ($Debug)
 		echo '<div class=Highbookmark><br>'.__LINE__.
 		'<br> Backstring:'.$Backstring.
 		'<br> Backward:'.$Backward.
@@ -249,14 +249,14 @@ class TopBookmarks extends Gdn_Plugin {
 	}
 	if ($Backstring == '0' || ($Discussion->DateLastComment >= $Backstring)) {
 		$BookmarkTag = '<span title="'.$CssTitle.'" class="Meta Mitem Highbookmark'.$Section.'"><b>&nbsp;</b>'.t('Top Bookmarked ').'-&nbsp;&nbsp;'.$BookmarkCount.'&nbsp;<span class="Meta Mitem HighbookmarkStar"> '.$Anchor.'</span>&nbsp;</span>';
-		
+
 		echo wrap($BookmarkTag,'span id=Topbookmark'.$Discussion->DiscussionID,' class=HighbookmarkMetaContainer'.$Section);
-		
+
 
 	}
    }
 ///////////////////////////////////////////////
-	// Get control to display the list of the discussion bookmarkers 
+	// Get control to display the list of the discussion bookmarkers
 	// This is less performance intensive as this is done on an individual discussion upon a request through the gear dropdown menu
 	public function PluginController_TopBookmarks_Create($Sender, $Args) {
 		// This function is supposed to be called by the link.  Here we perform several validations that everything is as it should be...
@@ -286,7 +286,7 @@ class TopBookmarks extends Gdn_Plugin {
 		$Discussion = $DiscussionModel->GetID($DiscussionID);
 		//Validate user has access to reader list in this very discussion
 		if (!$this->Accesscheck('Bookmarkers',0,$Debug)) {
-			$this->DieMessage('BV006 - Not allowed'); 
+			$this->DieMessage('BV006 - Not allowed');
 			return;
 		}
 		//All validations were passed, show the bookmarkers list screen
@@ -297,7 +297,7 @@ class TopBookmarks extends Gdn_Plugin {
 /////////////////////////////////////////
 	// Count highest number of bookmrks
 	private function CountHighhestBookmark($Caller,$Debug = FALSE) {
-		GDN::sql()->Reset();
+		Gdn::sql()->Reset();
 		if(version_compare(APPLICATION_VERSION, '2.1', '>')) {
 			$result = Gdn::sql()
 					->Select("ud.DiscussionID, COUNT(ud.Bookmarked) MaxBookmarked, ud.UserID, ud.DateLastViewed")
@@ -321,24 +321,24 @@ class TopBookmarks extends Gdn_Plugin {
 		if ($Rowcount == 0) {
 			$Msg = __FUNCTION__.__LINE__.' '.t('Error: Could not detrmine current highest count of bookmarks for existing discussions.');
 			$Caller->InformMessage($Msg,'DoNotDismiss');
-			echo wrap($Msg,'div'); 
+			echo wrap($Msg,'div');
 			return 987654321;
 		}
-		 
+
 		foreach($result as $Entry){
 			//echo '<br>'.__FUNCTION__.__LINE__;
 			//var_dump($Entry);
-			$MaxBookmarked = $Entry->MaxBookmarked;		
-			if ($Debug) 
+			$MaxBookmarked = $Entry->MaxBookmarked;
+			if ($Debug)
 				echo wrap('Highest Bookmark:'.$MaxBookmarked,'h1');
 		}
 		if (!$MaxBookmarked) {
-			$Msg = __FUNCTION__.__LINE__.' '.t('Error: Could not detrmine current highest count of bookmarks for existing discussions.'); 
+			$Msg = __FUNCTION__.__LINE__.' '.t('Error: Could not detrmine current highest count of bookmarks for existing discussions.');
 			$Caller->InformMessage($Msg,'DoNotDismiss');
-			echo wrap($Msg,'div'); 
+			echo wrap($Msg,'div');
 			return 987654321;
 		}
-		
+
 		return $MaxBookmarked;
 	}
 /////////////////////////////////////////
@@ -358,7 +358,7 @@ class TopBookmarks extends Gdn_Plugin {
 			$Sender->InformMessage(t('This discussion has not been bookmarked'),'DoNotDismiss');
 			return;
 		}
-		
+
 		$Sender->setData('Discussion', $Discussion);
 		$Sender->setData('Limit', $Limit);
 		$Sender->setData('Title', t('Users that bookmarked the discussion'));
@@ -373,7 +373,7 @@ class TopBookmarks extends Gdn_Plugin {
 		$Postback=$Sender->Form->authenticatedPostBack();
 		//if ($Debug) $Sender->InformMessage($Postback.__FUNCTION__.__LINE__);
 		if(!$Postback) {					//Before form submission
-			//if ($Debug) $Sender->InformMessage("=No Postback=>".__FUNCTION__.__LINE__);	
+			//if ($Debug) $Sender->InformMessage("=No Postback=>".__FUNCTION__.__LINE__);
 			$Sender->Form->setValue('Readerlist', $Readerlist);
 			$Sender->Form->setFormValue('Readerlist', $Readerlist);
 		} else {								//After form submission
@@ -381,7 +381,7 @@ class TopBookmarks extends Gdn_Plugin {
 		}
 		//
 		//if ($Debug) $Sender->InformMessage("".__FUNCTION__.__LINE__);
-		$View = dirname(__FILE__).DS.'views/topbookmarks.php';   
+		$View = dirname(__FILE__).DS.'views/topbookmarks.php';
 		//if ($Debug) $Sender->InformMessage($View.__LINE__);
 		$Sender->render($View);
 		//if ($Debug) $Sender->InformMessage(__LINE__);
@@ -408,33 +408,33 @@ class TopBookmarks extends Gdn_Plugin {
 	}
 	return;
  }
- 
-///////////////////////////////////////// 
+
+/////////////////////////////////////////
    public function OnDisable() {
 	   RemoveFromConfig('Plugins.TopBookmarks.IncompleteSetup');
    }
-///////////////////////////////////////// 
+/////////////////////////////////////////
    public function SettingDefaults($Sender,$CallType = '') {
 	   //Set default confi options
 	   $Debug = false;
 	   $Needpermission = c('Plugins.TopBookmarks.Needpermission',TRUE);
 	   SaveToConfig('Plugins.TopBookmarks.Needpermission',$Needpermission);
-	   
+
 	   $ViewMarkers = c('Plugins.TopBookmarks.ViewMarkers',TRUE);
 	   SaveToConfig('Plugins.TopBookmarks.ViewMarkers',$ViewMarkers);
-	   
+
 	   $Backward = c('Plugins.TopBookmarks.Backward',0);
 	   SaveToConfig('Plugins.TopBookmarks.Backward',$Backward);
-	   
+
 	   $MinOnList = c('Plugins.TopBookmarks.MinOnList',0);
 	   if (!$MinOnList) {
 		   $MinOnList = $this->CountHighhestBookmark($Sender,$Debug);
 	   }
 	   SaveToConfig('Plugins.TopBookmarks.MinOnList',$MinOnList);
-	   
+
 	   $AddToMenu = c('Plugins.TopBookmarks.AddToMenu',FALSE);
 	   SaveToConfig('Plugins.TopBookmarks.AddToMenu',$AddToMenu);
-	   
+
 	   $ShowPanelLink = c('Plugins.TopBookmarks.ShowPanelLink',FALSE);
 	   SaveToConfig('Plugins.TopBookmarks.ShowPanelLink',$ShowPanelLink);
 	   if ($CallType != 'Setup') {
@@ -446,19 +446,19 @@ class TopBookmarks extends Gdn_Plugin {
 
 	   $Listinline = c('Plugins.TopBookmarks.Listinline',TRUE);
 	   SaveToConfig('Plugins.TopBookmarks.Listinline',$Listinline);
-	   
+
 	   $ShowLinks = c('Plugins.TopBookmarks.ShowLinks',FALSE);
 	   SaveToConfig('Plugins.TopBookmarks.ShowLinks',$ShowLinks);
-	   
+
 	   $ShowGear = c('Plugins.TopBookmarks.ShowGear',FALSE);
 	   SaveToConfig('Plugins.TopBookmarks.ShowGear',$ShowGear);
    }
- ///////////////////////////////////////// 
+ /////////////////////////////////////////
    public function Structure() {
 	//Database structure/updates
 		if(version_compare(APPLICATION_VERSION, '2.2', '<')) return;	//No structure change for 2.1
 		$Msg = 'Top Bookmarks Plugin: '.t('A one time database update is taking place during plugin setup for Vanilla Version ').APPLICATION_VERSION;
-		Gdn::controller()->informMessage($Msg); 
+		Gdn::controller()->informMessage($Msg);
 		echo wrap(wrap($Msg,'H3 class="SettingNote"'),'BR');
 		$prefix = Gdn::database()->DatabasePrefix;
 		$sql = "UPDATE ".$prefix."Discussion d, 
@@ -470,10 +470,10 @@ class TopBookmarks extends Gdn_Plugin {
 					WHERE d.DiscussionID = ud.DiscussionID";
 		$result = Gdn::sql()->query($sql);
 		$Msg = 'Top Bookmarks Plugin: '.t('The one time database update completed ');
-		Gdn::controller()->informMessage($Msg); 
+		Gdn::controller()->informMessage($Msg);
 		echo wrap(wrap($Msg,'H3 class="SettingNote"'),'BR');
    }
- ///////////////////////////////////////// 
+ /////////////////////////////////////////
    public function Setup() {
 	   $this->Structure();
 	   //Set default config options
@@ -508,7 +508,7 @@ class TopBookmarks extends Gdn_Plugin {
 			//$Sender->Form->SetData($ConfigurationModel->Data);
 			$Validation = new Gdn_Validation();
 			$Feedback = $this->CheckSettings($Sender,'All',$Debug);
-			if ($Feedback){ 
+			if ($Feedback){
 			  $Sender->StatusMessage = t('Verify your settings again. Incomplete settings saved');
 			  $Validation->addValidationResult('Plugins.TopBookmarks.Backward', $Feedback);
 			}
@@ -521,13 +521,13 @@ class TopBookmarks extends Gdn_Plugin {
 			$MinOnListError = $this->CheckField($Sender,$MinOnList,
 							Array('Required'=> 'Integer','Min'=> 1,'Max'=>99999),
 							'Minimum number of bookmarks for a discussion to be considered "Top Bookmarked"',$Debug);
-			
+
 			if (is_numeric($MinOnList) && ($MinOnList > $MaxBookmarked)) {
 				$MinWarning = wrap('Note: The current highest number of bookmarks for a discussion in your forum is '.$MaxBookmarked.
 				'. If you set "(B) Minimum Count" to a higher number, at this time no discussion will be considered Top-Bookmarked'
 							,'span class=SettingNote');
 			}
-			
+
 			$MenuName = getvalue('Plugins.TopBookmarks.MenuName',$Data);
 			$MenuNameError = $this->CheckField($Sender,$MenuName,
 							Array('Required'=> 'Alpha'),
@@ -547,7 +547,7 @@ class TopBookmarks extends Gdn_Plugin {
 				$Validation->addValidationResult('Plugins.TopBookmarks.Backward', 'Errors need to be corrected');
 			}
 			if (!$Validation->validate($FormPostValues)) $Goterror=true;
-			
+
 			if ($Goterror) {
 				$Sender->Form->setValidationResults($Validation->Results());
 				SaveToConfig('Plugins.TopBookmarks.IncompleteSetup',TRUE);
@@ -555,13 +555,13 @@ class TopBookmarks extends Gdn_Plugin {
 				SaveToConfig('Plugins.TopBookmarks.IncompleteSetup',FALSE);
 			}
 		// NOT POSTBACK
-		} else {  
+		} else {
 			$Sender->Form->SetData($ConfigurationModel->Data);
-			$Feedback .= wrap(wrap('Note: See the readme file for help','div class=SettingNote'),'br');		
+			$Feedback .= wrap(wrap('Note: See the readme file for help','div class=SettingNote'),'br');
 			$MinWarning = wrap('<B>★ </b> The current highest number of bookmarks for a discussion in your forum is '.$MaxBookmarked.
 				'. If you set "(B) Minimum Count" to a higher number, at this time no discussion will be considered Top-Bookmarked'
 							,'span class=SettingText');
-        }		
+        }
 		$PluginConfig = $this->SetConfig($Sender,
 						Array(	'Feedback' => $Feedback,
 								'TopError' => $TopError,
@@ -573,9 +573,9 @@ class TopBookmarks extends Gdn_Plugin {
 		$ConfigurationModule->initialize($PluginConfig);
 
 		$ConfigurationModule->renderAll();
-		
+
     }
-///////////////////////////////////////// 
+/////////////////////////////////////////
 // Set Confogiration Array
  public function SetConfig($Sender,$Errors = Array(),$Debug) {
 	$DefaultMenuName=$this->GetMenuName($Sender,'Default',$Debug);
@@ -592,7 +592,7 @@ class TopBookmarks extends Gdn_Plugin {
 	$Feedback = $Errors['Feedback'];
 	if (trim($Errors['TopError'])) $Topmessage = $Errorstyle.$Errors['TopError'].'</span>';
 	if (trim($Errors['TopWarning'])) $Topmessage .= $Warnstyle.$Errors['TopWarning'].'</span>';
-	
+
 	//$Feedback .= __LINE__.$Feedback;
 	//echo '<br>'.__FUNCTION__.__LINE__.$Feedback.'<br>';
 	$PluginConfig = array(
@@ -604,13 +604,13 @@ class TopBookmarks extends Gdn_Plugin {
 								$Headstyle.'<b>Permission Settings (Important!)'.
 								$Textstyle.'(Admins are always authorized)</span></span>',
 			'LabelCode' => 		$Textstyle.'Require "TopBookmarks View" permission in "Roles and Permissions" to see the Top Bookmarks</span>'.$Squeeze,
-			'Default' => TRUE),	
+			'Default' => TRUE),
 		/*- Option to require "TopBookmarks ViewMarkers" permission to see the users who bookmarked a discussion-*/
 			'Plugins.TopBookmarks.ViewMarkers' => array(
 			'Control' => 'CheckBox',
 			'Description' => 	'',
 			'LabelCode' => 		$Textstyle.'Require "TopBookmarks ViewMarkers" permission in "Roles and Permissions" to see who bookmarked the top bookmarked discussions</span>'.$Squeeze,
-			'Default' => TRUE),				
+			'Default' => TRUE),
 		/*- How many days backward to include in the top bookmarks-*/
 			'Plugins.TopBookmarks.Backward' => array(
 			'Control' => 'textbox',
@@ -663,8 +663,8 @@ class TopBookmarks extends Gdn_Plugin {
         );
 	 return $PluginConfig;
  }
-///////////////////////////////////////// 
-// Check speicific field, return error message 
+/////////////////////////////////////////
+// Check speicific field, return error message
  public function CheckField($Sender,$Field=FALSE,$Checks=Array('Required'),$Title = 'Field',$Debug) {
 	$Errormsg='';
 	foreach ($Checks as $Test => $Value) {
@@ -679,9 +679,9 @@ class TopBookmarks extends Gdn_Plugin {
 					$Errormsg='must be alphabetic';
 				}
 			}
-		} elseif  ($Test == 'Integer' && !is_numeric($Field)) { 
+		} elseif  ($Test == 'Integer' && !is_numeric($Field)) {
 			$Errormsg='must be numeric';
-		} elseif  ($Test == 'Alpha' && preg_match("/[0-9]+/", $Field)) { 
+		} elseif  ($Test == 'Alpha' && preg_match("/[0-9]+/", $Field)) {
 			$Errormsg='must be alphabetic';
 		} elseif  ($Test == 'Min') {
 			if ($Field < $Value) $Errormsg='must not be less than '.$Value;
@@ -696,7 +696,7 @@ class TopBookmarks extends Gdn_Plugin {
 	//echo '<br>'.__line__.$Errormsg;
 	return $Errormsg;
  }
-///////////////////////////////////////// 
+/////////////////////////////////////////
 // Check Configuration Settings
  public function CheckSettings($Sender,$Type='All',$Debug) {
 	 if ($Debug) echo "<br><b>".__FUNCTION__.' '.__LINE__.' Called by: ' . debug_backtrace()[1]['function'];
@@ -723,12 +723,12 @@ class TopBookmarks extends Gdn_Plugin {
 		SaveToConfig('Plugins.TopBookmarks.MenuName',$DefaultMenuName);
 		$Error .= '<br>Invalid menu link title:"'.$MenuName.'" ';
 	}
-	//	
+	//
 	if ($Type == 'All' || $Type == 'Errors') {
 		//if ($Debug) echo '<br>'.__LINE__.'Backward:'.$Backward;
 		if ($Backward == '') $Backward = 0;
 		if (!is_numeric($Backward) || $Backward < 0 || $Backward > 600) {
-			if (!is_numeric($Backward)) { 
+			if (!is_numeric($Backward)) {
 				$Error  = $Error .'<br>Invalid Top Bookmark Definition(A): "'.$Backward.'" is not numeric';
 			} else {
 				$Error  = $Error .'<br>Invalid Top Bookmark Definition (A):"'.$Backward.'". Shoule be between 1 and 600)';
@@ -770,12 +770,12 @@ class TopBookmarks extends Gdn_Plugin {
 		$Warn = substr($Warn,4);
 		//$Warn = Wrap(substr($Warn,4),'span class=SettingWarning');
 	}
-	if ($Debug) 
+	if ($Debug)
 		echo wrap('...'.__LINE__.' Error:'.$Error.' Warn:'.$Warn,'p class=SettingWarning');
 	$Result = $Error.$Warn;
 	return $Result;
  }
-	///////////////////////////////////////// 
+	/////////////////////////////////////////
 	// Get the name of the menu
 	public function GetMenuName($Sender,$Request='Saved',$Debug) {
 		$Default="Top-Bookmarks";
@@ -796,11 +796,11 @@ class TopBookmarks extends Gdn_Plugin {
 	///////////////////////////////////////////////
 	// Function to construct the link to the Top-Bookmarks list function
 	private function GetBookMarkersFormUrl($DiscussionID, $Debug = FALSE) {
-		//	Construct the link and add to the gear 
+		//	Construct the link and add to the gear
 		$Text=t('View Bookmarkers...');
-		$Simplekey =(349+Gdn::Session()->UserID); 
+		$Simplekey =(349+Gdn::Session()->UserID);
 		$Encode = $DiscussionID ^ $Simplekey;
-		$Url = '/dashboard/plugin/TopBookmarks/'.$DiscussionID.'&S='.$Encode; 
+		$Url = '/dashboard/plugin/TopBookmarks/'.$DiscussionID.'&S='.$Encode;
 		return $Url;
 	}
 	///////////////////////////////////////////////
@@ -809,12 +809,12 @@ class TopBookmarks extends Gdn_Plugin {
 		$Discussion = $Sender->EventArguments['Discussion'];
 		//Verify user has right to display bookmarkers
 		if (!$this->Accesscheck('Bookmarkers','ShowGear',$Debug)) return;
-		//	Add the link to the gear  
+		//	Add the link to the gear
 		$DiscussionID = $Discussion->DiscussionID;
 		$Url = $this->GetBookMarkersFormUrl($DiscussionID, $Debug);
 		$Text = 'Show Bookmarkers';
-		$Sender->Options .= '<li>'.anchor(t($Text), $Url,'Hijack Popup ReadbyGear').'</li>'; 
-		return;		
+		$Sender->Options .= '<li>'.anchor(t($Text), $Url,'Hijack Popup ReadbyGear').'</li>';
+		return;
 	}
 	///////////////////////////////////////////////
 	public function CategoriesController_DiscussionOptions_Handler($Sender, $Args) {
@@ -838,7 +838,7 @@ class TopBookmarks extends Gdn_Plugin {
 		$Nest +=1;
 		if ($Nest > 20) {
 			echo wrap('****Nesting Truncated****','h1');
-			return;	
+			return;
 		}
 		if ($Message == 'DUMP') echo '<br> Type:'.gettype($Data).'<br>';//var_dump($Data);
 		if  (is_object($Data) || is_array($Data)) {

@@ -502,7 +502,7 @@ final class LayoutHydrator
      *
      * @param string|null $layoutViewType
      */
-    private function applyDynamicSchemas(?string $layoutViewType)
+    private function applyDynamicSchemas(?string $layoutViewType): void
     {
         $this->dynamicSchemaOptions->reset();
         $this->dynamicSchemaOptions->setLayoutViewType($layoutViewType);
@@ -552,27 +552,6 @@ final class LayoutHydrator
 
         if ($hasDiscussion) {
             $this->dynamicSchemaOptions->addTitleChoice("discussion/name", "Discussion Name");
-        }
-
-        switch ($layoutViewType) {
-            case "helpCenterCategory":
-            case "helpCenterArticle":
-            case "helpCenterKnowledgeBase":
-            case "knowledgeBase":
-            case "guideArticle":
-                $this->dynamicSchemaOptions->addTitleChoice("knowledgeBase/name", "Knowledge Base Name");
-                $this->dynamicSchemaOptions->addDescriptionChoice(
-                    "knowledgeBase/description",
-                    "Knowledge Base Description"
-                );
-                $this->dynamicSchemaOptions->addTitleChoice("knowledgeCategory/name", "Knowledge Category Name");
-                $this->dynamicSchemaOptions->addImageSourceChoice("knowledgeBase/bannerImage", "Knowledge Base Banner");
-                break;
-            case "knowledgeHome":
-                $this->dynamicSchemaOptions->addTitleChoice("knowledgeTitle", "Knowledge Home Title");
-                $this->dynamicSchemaOptions->addDescriptionChoice("knowledgeDescription", "Knowledge Home Description");
-                $this->dynamicSchemaOptions->addImageSourceChoice("knowledgeImage", "Knowledge Home Banner");
-                break;
         }
 
         $this->dynamicSchemaOptions->addImageSourceChoice(

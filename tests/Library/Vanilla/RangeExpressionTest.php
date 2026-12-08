@@ -27,7 +27,7 @@ class RangeExpressionTest extends TestCase
      * @param ?string $toOp
      * @dataProvider provideRangeExpressions
      */
-    public function testParseRange(string $expression, string $fromOp, string $toOp = null): void
+    public function testParseRange(string $expression, string $fromOp, ?string $toOp = null): void
     {
         /** @var RangeExpression $range */
         $range = RangeExpression::createSchema()->validate($expression);
@@ -132,7 +132,7 @@ class RangeExpressionTest extends TestCase
      * @param array|null $schema
      * @dataProvider provideCSVStrings
      */
-    public function testCSVParsing($expr, array $expected, array $schema = null): void
+    public function testCSVParsing($expr, array $expected, ?array $schema = null): void
     {
         if ($schema !== null) {
             $schema = Schema::parse($schema);

@@ -756,7 +756,7 @@ class UtilityController extends DashboardController
         $this->form = new Gdn_Form();
 
         if ($this->form->authenticatedPostback()) {
-            $reactionModel = new ReactionModel();
+            $reactionModel = new VanillaReactionModel();
             $reactionModel->recalculateTotals();
             $this->setData("Recalculated", true);
         }

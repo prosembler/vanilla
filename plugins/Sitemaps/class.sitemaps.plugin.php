@@ -40,7 +40,7 @@ class SitemapsPlugin extends Gdn_Plugin
      */
     private function buildHomePageSiteMap(array &$urls)
     {
-        $siteSectionModel = \gdn::getContainer()->get(\Vanilla\Site\SiteSectionModel::class);
+        $siteSectionModel = \Gdn::getContainer()->get(\Vanilla\Site\SiteSectionModel::class);
         foreach ($siteSectionModel->getAll() as $siteSection) {
             if (!empty($siteSection->getBasePath() && !empty($siteSection->getCategoryID()))) {
                 $canView = Gdn::session()->checkPermission(

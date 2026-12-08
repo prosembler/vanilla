@@ -100,7 +100,7 @@ class UsersApiController extends AbstractApiController
     /** @var RoleModel */
     private $roleModel;
 
-    private ReactionModel $reactionModel;
+    private VanillaReactionModel $reactionModel;
 
     /**
      * UsersApiController constructor.
@@ -113,20 +113,20 @@ class UsersApiController extends AbstractApiController
      * @param \Vanilla\Web\APIExpandMiddleware $expandMiddleware
      * @param ProfileFieldModel $profileFieldModel
      * @param RoleModel $roleModel
-     * @param ReactionModel $reactionModel
+     * @param VanillaReactionModel $reactionModel
      * @param LongRunner $longRunner
      */
     public function __construct(
-        UserModel $userModel,
-        Gdn_Configuration $configuration,
-        CounterModel $counterModel,
-        ImageResizer $imageResizer,
-        ActivityModel $activityModel,
+        UserModel                        $userModel,
+        Gdn_Configuration                $configuration,
+        CounterModel                     $counterModel,
+        ImageResizer                     $imageResizer,
+        ActivityModel                    $activityModel,
         \Vanilla\Web\APIExpandMiddleware $expandMiddleware,
-        ProfileFieldModel $profileFieldModel,
-        RoleModel $roleModel,
-        ReactionModel $reactionModel,
-        LongRunner $longRunner
+        ProfileFieldModel                $profileFieldModel,
+        RoleModel                        $roleModel,
+        VanillaReactionModel             $reactionModel,
+        LongRunner                       $longRunner
     ) {
         $this->configuration = $configuration;
         $this->counterModel = $counterModel;
@@ -1899,7 +1899,7 @@ class UsersApiController extends AbstractApiController
         $user = $this->userByID($userID);
 
         // Get the reaction and throw an error if it isn't found.
-        $reactionType = ReactionModel::reactionTypes($validatedQuery["reactionUrlcode"]);
+        $reactionType = VanillaReactionModel::reactionTypes($validatedQuery["reactionUrlcode"]);
         if (!$reactionType) {
             throw new NotFoundException("Reaction");
         }
@@ -1931,7 +1931,7 @@ class UsersApiController extends AbstractApiController
         if (ModelUtils::expandedFields(["reactions"], $expand)) {
             $attributes = array_column($pascalData, "Attributes", "RecordID");
             array_walk($data, function (&$data) use ($attributes) {
-                $withAttributes = ReactionModel::addAttributes($data, $attributes[$data["recordID"]]);
+                $withAttributes = VanillaReactionModel::addAttributes($data, $attributes[$data["recordID"]]);
                 $summary = ApiUtils::convertOutputKeys($this->reactionModel->getRecordSummary($withAttributes));
                 $data["reactions"] = $summary;
             });

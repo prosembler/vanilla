@@ -48,7 +48,7 @@ class ImageResizerTest extends TestCase
      * @param array|null $expected The expected array.
      * @dataProvider provideCalculateSampleCropTests
      */
-    public function testCalculateSampleCrop(array $source, array $expected = null): void
+    public function testCalculateSampleCrop(array $source, ?array $expected = null): void
     {
         $opts = ["width" => 150, "height" => 100, "crop" => true];
 

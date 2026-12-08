@@ -12,7 +12,6 @@ use Garden\Container\NotFoundException;
 use Garden\Container\Reference;
 use Garden\Web\Exception\ClientException;
 use Garden\Web\Exception\ResponseException;
-use MachineTranslation\Services\GptTranslationService;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
 use Vanilla\AddonManager;
@@ -21,7 +20,6 @@ use Vanilla\Dashboard\Events\UserSpoofEvent;
 use Vanilla\Dashboard\Modules\CommunityLeadersModule;
 use Vanilla\Exception\PermissionException;
 use Vanilla\FeatureFlagHelper;
-use Vanilla\Forum\Models\CommunityMachineTranslationModel;
 use Vanilla\Forum\Models\CommunityManagement\EscalationModel;
 use Vanilla\Logging\AuditLogger;
 use Vanilla\Utility\ContainerUtils;
@@ -88,14 +86,18 @@ class DashboardHooks extends Gdn_Plugin implements LoggerAwareInterface
         $dic->rule("HeadModule")
             ->setShared(true)
             ->addAlias("Head")
+
             ->rule("MenuModule")
             ->setShared(true)
             ->addAlias("Menu")
+
             ->rule("Gdn_Dispatcher")
             ->addCall("passProperty", ["Menu", new Reference("MenuModule")])
+
             ->rule(\Vanilla\Menu\CounterModel::class)
             ->addCall("addProvider", [new Reference(ActivityCounterProvider::class)])
             ->addCall("addProvider", [new Reference(RoleCounterProvider::class)])
+
             ->rule(LegacyWidgetService::class)
             ->addCall("registerWidget", [CommunityLeadersModule::class]);
 
@@ -756,7 +758,7 @@ class DashboardHooks extends Gdn_Plugin implements LoggerAwareInterface
             $sender->addModule($messageModule);
         }
 
-        $mysqlVersion = gdn::sql()->version();
+        $mysqlVersion = Gdn::sql()->version();
         if (version_compare($mysqlVersion, "5.6") < 0) {
             $upgradeMessage = [
                 "Content" =>
@@ -1023,7 +1025,7 @@ class DashboardHooks extends Gdn_Plugin implements LoggerAwareInterface
         }
 
         $hasPermission = Gdn::session()->checkPermission("Vanilla.Tagging.Add");
-        if (!$hasPermission && $discussion["InsertUserID"] !== GDN::session()->UserID) {
+        if (!$hasPermission && $discussion["InsertUserID"] !== Gdn::session()->UserID) {
             throw permissionException("Vanilla.Tagging.Add");
         }
         $sender->title(t("Add Tags"));

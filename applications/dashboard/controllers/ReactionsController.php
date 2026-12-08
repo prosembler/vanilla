@@ -32,7 +32,7 @@ class ReactionsController extends DashboardController
         $this->setHighlightRoute();
 
         // Grab all of the reaction types.
-        $ReactionTypes = ReactionModel::getReactionTypes();
+        $ReactionTypes = VanillaReactionModel::getReactionTypes();
         $this->setData("ReactionTypes", $ReactionTypes);
 
         Gdn_Theme::section("Settings");
@@ -50,7 +50,7 @@ class ReactionsController extends DashboardController
     {
         $this->permission("Garden.Community.Manage");
 
-        $reaction = ReactionModel::reactionTypes($urlCode);
+        $reaction = VanillaReactionModel::reactionTypes($urlCode);
         if (!$reaction) {
             throw notFoundException("reaction");
         }
@@ -75,7 +75,7 @@ class ReactionsController extends DashboardController
         $this->title("Add Reaction");
         $this->addSideMenu("reactions");
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         if ($this->Form->authenticatedPostBack()) {
             $reaction = $this->Form->formValues();
             $definedReaction = $reactionModel->defineReactionType($reaction);
@@ -110,7 +110,7 @@ class ReactionsController extends DashboardController
             throw forbiddenException("GET");
         }
 
-        $ReactionModel = new ReactionModel();
+        $ReactionModel = new VanillaReactionModel();
         $ReactionModel->react($Type, $ID, "Undo-" . $Reaction, $UserID);
 
         $this->jsonTarget("!parent", "", "SlideUp");
@@ -132,7 +132,7 @@ class ReactionsController extends DashboardController
     {
         $this->permission("Garden.Reactions.View");
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         $reactionType = $reactionModel::reactionTypes($reaction);
 
         if (
@@ -166,14 +166,14 @@ class ReactionsController extends DashboardController
         $this->title("Edit Reaction");
         $this->setHighlightRoute("reactions");
 
-        $reaction = ReactionModel::reactionTypes($urlCode);
+        $reaction = VanillaReactionModel::reactionTypes($urlCode);
         if (!$reaction) {
             throw notFoundException("reaction");
         }
 
         $this->setData("Reaction", $reaction);
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         $this->Form->setModel($reactionModel);
         $this->Form->setData($reaction);
 
@@ -214,7 +214,7 @@ class ReactionsController extends DashboardController
             }
 
             if ($this->Form->save() !== false) {
-                $reaction = ReactionModel::reactionTypes($urlCode);
+                $reaction = VanillaReactionModel::reactionTypes($urlCode);
                 $this->setData("Reaction", $reaction);
 
                 $this->informMessage(t("Reaction saved."));
@@ -251,7 +251,7 @@ class ReactionsController extends DashboardController
             $basename = pathinfo($targetImage, PATHINFO_BASENAME);
 
             // Delete any previously uploaded image.
-            $reaction = ReactionModel::reactionTypes($urlCode);
+            $reaction = VanillaReactionModel::reactionTypes($urlCode);
             if ($reaction && isset($reaction["Photo"])) {
                 $uploadImage->delete($reaction["Photo"]);
             }
@@ -260,6 +260,7 @@ class ReactionsController extends DashboardController
             $props = $uploadImage->saveAs($tmpImage, "reactions/$basename");
             return sprintf($props["SaveFormat"], "reactions/$basename");
         }
+        return '';
     }
 
     /**
@@ -271,8 +272,8 @@ class ReactionsController extends DashboardController
     public function removePhoto(string $reactionUrl): void
     {
         $this->permission("Garden.Community.Manage");
-        $reactionModel = new ReactionModel();
-        $reaction = ReactionModel::reactionTypes($reactionUrl);
+        $reactionModel = new VanillaReactionModel();
+        $reaction = VanillaReactionModel::reactionTypes($reactionUrl);
         $photo = $reaction["Photo"];
 
         // Only attempt to delete a physical file, not a URL.
@@ -299,7 +300,7 @@ class ReactionsController extends DashboardController
         $this->permission(["Garden.Moderation.Manage", "Moderation.Reactions.Edit"], false);
         $type = ucfirst($type);
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         [$row, $model] = $reactionModel->getRow($type, $iD);
         if (!$row) {
             throw notFoundException(ucfirst($type));
@@ -331,7 +332,7 @@ class ReactionsController extends DashboardController
             throw forbiddenException("GET");
         }
 
-        $reactionModel = new ReactionModel();
+        $reactionModel = new VanillaReactionModel();
         $count = $reactionModel->recalculateRecordCache($day);
         $this->setData("Count", $count);
         $this->setData("Success", true);
@@ -352,12 +353,12 @@ class ReactionsController extends DashboardController
             throw permissionException("PostBack");
         }
 
-        $ReactionType = ReactionModel::reactionTypes($UrlCode);
+        $ReactionType = VanillaReactionModel::reactionTypes($UrlCode);
         if (!$ReactionType) {
             throw notFoundException("Reaction Type");
         }
 
-        $ReactionModel = new ReactionModel();
+        $ReactionModel = new VanillaReactionModel();
         $ReactionType["Active"] = $Active;
         $ReactionModel->update(["Active" => $Active], ["UrlCode" => $UrlCode]);
         Gdn::cache()->remove("ReactionTypes");
@@ -400,7 +401,7 @@ class ReactionsController extends DashboardController
                 ($currentValue == "off" && $showUserReactions != "off") ||
                 ($currentValue != "off" && $showUserReactions == "off")
             ) {
-                ReactionModel::updateReactionViewRole(
+                VanillaReactionModel::updateReactionViewRole(
                     $currentValue == "off" && $showUserReactions != "off" ? "add" : "remove"
                 );
             }
@@ -410,7 +411,7 @@ class ReactionsController extends DashboardController
                 "LabelCode" => "Show Who Reacted to Posts",
                 "Control" => "RadioList",
                 "Items" => ["popup" => "In a popup", "avatars" => "As avatars", "off" => "Don't show"],
-                "Default" => ReactionModel::RECORD_REACTIONS_DEFAULT,
+                "Default" => VanillaReactionModel::RECORD_REACTIONS_DEFAULT,
             ],
             "Vanilla.Reactions.BestOfStyle" => [
                 "LabelCode" => "Best of Style",

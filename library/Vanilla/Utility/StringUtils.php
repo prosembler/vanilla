@@ -203,10 +203,10 @@ final class StringUtils
 
             $headings = self::getCsvHeading($result);
             $result = self::normalizeCsvRows($result, $headings);
-            fputcsv($fp, $headings);
+            fputcsv($fp, $headings, ",", '"', "\\", "\n");
 
             foreach ($result as $fields) {
-                fputcsv($fp, $fields);
+                fputcsv($fp, $fields, ",", '"', "\\", "\n");
             }
 
             // Set the pointer back to the start

@@ -37,7 +37,7 @@ if (!function_exists("writeReactions")) {
 
         static $types = null;
         if ($types === null) {
-            $types = ReactionModel::getReactionTypes(["Class" => ["Positive", "Negative"], "Active" => 1]);
+            $types = VanillaReactionModel::getReactionTypes(["Class" => ["Positive", "Negative"], "Active" => 1]);
         }
         // Since statically cache the types, we do a copy of type for this row so that plugin can modify the value by reference.
         // Not doing so would alter types for every rows and since Discussions and Comments have different behavior that could be a problem.
@@ -57,7 +57,7 @@ if (!function_exists("writeReactions")) {
 
         if (
             checkPermission("Garden.Reactions.View") &&
-            Gdn::config("Vanilla.Reactions.ShowUserReactions", ReactionModel::RECORD_REACTIONS_DEFAULT) == "avatars"
+            Gdn::config("Vanilla.Reactions.ShowUserReactions", VanillaReactionModel::RECORD_REACTIONS_DEFAULT) == "avatars"
         ) {
             writeRecordReactions($row);
         }
@@ -68,7 +68,7 @@ if (!function_exists("writeReactions")) {
         // Write the flags.
         static $flags = null;
         if ($flags === null && checkPermission("Reactions.Flag.Add")) {
-            $flags = ReactionModel::getReactionTypes(["Class" => "Flag", "Active" => 1]);
+            $flags = VanillaReactionModel::getReactionTypes(["Class" => "Flag", "Active" => 1]);
             $flagCodes = [];
             foreach ($flags as $flag) {
                 $flagCodes[] = $flag["UrlCode"];
@@ -261,7 +261,7 @@ if (!function_exists("ReactionButton")) {
      */
     function reactionButton($row, $urlCode, $options = [])
     {
-        $reactionType = ReactionModel::reactionTypes($urlCode);
+        $reactionType = VanillaReactionModel::reactionTypes($urlCode);
 
         $isHeading = val("IsHeading", $options, false);
         if (!$reactionType) {
@@ -309,7 +309,7 @@ if (!function_exists("ReactionButton")) {
             if ($isHeading) {
                 static $types = [];
                 if (!isset($types[$urlCode])) {
-                    $types[$urlCode] = ReactionModel::getReactionTypes(["Class" => $urlCode, "Active" => 1]);
+                    $types[$urlCode] = VanillaReactionModel::getReactionTypes(["Class" => $urlCode, "Active" => 1]);
                 }
 
                 $count = reactionCount($row, $types[$urlCode]);
@@ -552,7 +552,7 @@ if (!function_exists("WriteRecordReactions")) {
                 continue;
             }
 
-            $reactionType = ReactionModel::fromTagID($tag["TagID"]);
+            $reactionType = VanillaReactionModel::fromTagID($tag["TagID"]);
             $skipReaction = $reactionType["Class"] !== "Positive" && !checkPermission("Garden.Moderation.Manage");
             if (!$reactionType || $reactionType["Hidden"] || $skipReaction) {
                 continue;

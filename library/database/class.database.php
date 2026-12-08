@@ -12,8 +12,6 @@ use Garden\Schema\Schema;
 use Vanilla\InjectableInterface;
 use Vanilla\Logging\ErrorLogger;
 use Vanilla\Utility\DebugUtils;
-use Vanilla\Utility\Spans\AbstractSpan;
-use Vanilla\Utility\StringUtils;
 
 /**
  * The Database object contains connection and engine information for a single database.

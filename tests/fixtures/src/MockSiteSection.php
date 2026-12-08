@@ -61,7 +61,7 @@ class MockSiteSection implements SiteSectionInterface
         string $sectionID,
         string $sectionGroup,
         array $defaultRoute = [],
-        string $themeID = null,
+        ?string $themeID = null,
         string $bannerImageLink = ""
     ) {
         $this->sectionName = $sectionName;
