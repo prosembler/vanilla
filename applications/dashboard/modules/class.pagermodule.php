@@ -15,6 +15,7 @@ class PagerModule extends Gdn_Module
 {
     const PREV_NEXT_CLASS = "PrevNextPager";
     const NUMBERED_CLASS = "NumberedPager";
+    public object $Record;
 
     /** @var WebLinking */
     private $webLinking;

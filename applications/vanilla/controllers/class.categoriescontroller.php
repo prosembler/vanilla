@@ -39,6 +39,14 @@ class CategoriesController extends VanillaController
      * @var \Closure $categoriesCompatibilityCallback A backwards-compatible callback to get `$this->data('Categories')`.
      */
     private $categoriesCompatibilityCallback;
+    public mixed $CountCommentsPerPage;
+    public mixed $DiscussionData;
+    /**
+     * @var false|mixed
+     */
+    public mixed $followed;
+    public mixed $AnnounceData;
+    public bool|PagerModule $Pager;
 
     /**
      *
