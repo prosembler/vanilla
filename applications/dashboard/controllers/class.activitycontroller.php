@@ -20,6 +20,9 @@ class ActivityController extends Gdn_Controller
     /** @var ActivityModel */
     public $ActivityModel;
 
+    public $HideActivity;
+    public $ProfileUserID;
+
     /**
      * Create some virtual properties.
      *

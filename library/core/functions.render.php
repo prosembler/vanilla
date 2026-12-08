@@ -1678,7 +1678,7 @@ if (!function_exists("userUrl")) {
 
         // Make sure that the name will not be split if the p parameter is set.
         // Prevent p=/profile/a&b to be translated to $_GET['p'=>'/profile/a?', 'b'=>'']
-        $userName = str_replace(["/", "&"], ["%2f", "%26"], $userName);
+        $userName = str_replace(["/", "&"], ["%2f", "%26"], $userName ?? '');
 
         $result =
             "/profile/" .
