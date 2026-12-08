@@ -35,6 +35,14 @@ class DiscussionController extends VanillaController
 
     /** @var object|null */
     public $Discussion;
+    /**
+     * @var float|int|mixed
+     */
+    public mixed $Offset;
+    public bool|PagerModule $Pager;
+    public $DiscussionID;
+    public bool $CanEditComments;
+    public mixed $CurrentComment;
 
     /**
      *

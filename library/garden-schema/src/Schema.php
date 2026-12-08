@@ -2121,7 +2121,7 @@ class Schema implements \JsonSerializable, \ArrayAccess {
      * @deprecated
      */
     public function getValidationClass() {
-        trigger_error('Schema::getValidationClass() is deprecated. Use Schema::getValidationFactory() instead.', E_USER_DEPRECATED);
+        #trigger_error('Schema::getValidationClass() is deprecated. Use Schema::getValidationFactory() instead.', E_USER_DEPRECATED);
         return $this->validationClass;
     }
 
