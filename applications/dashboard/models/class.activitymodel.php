@@ -136,11 +136,11 @@ class ActivityModel extends Gdn_Model implements SystemCallableInterface
      * @param EventDispatcherInterface|null $eventDispatcher
      */
     public function __construct(
-        Gdn_Validation $validation = null,
+        ?Gdn_Validation $validation = null,
         ?LoggerInterface $logger = null,
         ?FormatService $formatService = null,
         ?EventDispatcherInterface $eventDispatcher = null,
-        ActivityService $activityService = null
+        ?ActivityService $activityService = null
     ) {
         parent::__construct("Activity", $validation);
 

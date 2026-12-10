@@ -40,6 +40,14 @@ class PostController extends VanillaController
     /** @var null|array */
     public $Context = null;
 
+    /** @var array|bool|mixed|stdClass */
+    protected mixed $Discussion;
+    protected mixed $Comment;
+    protected mixed $Draft;
+    protected mixed $Offset;
+    /** @var float|int|mixed|string */
+    private mixed $DiscussionID;
+
     /**
      * DI.
      */

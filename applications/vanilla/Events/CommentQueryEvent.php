@@ -30,24 +30,4 @@ class CommentQueryEvent
     {
         return $this->comment;
     }
-
-    public function applyWheresToQuery(): void
-    {
-        $sql = $this->getCommentSQL();
-        $whereGroups = $this->whereGroups;
-
-        if (count($whereGroups) === 0) {
-            // There are none.
-            return;
-        }
-
-        $sql->beginWhereGroup();
-        foreach ($whereGroups as $where) {
-            $sql->orOp();
-            $sql->beginWhereGroup();
-            $sql->where($where);
-            $sql->endWhereGroup();
-        }
-        $sql->endWhereGroup();
-    }
 }

@@ -65,6 +65,8 @@ abstract class Gdn_Authenticator extends Gdn_Pluggable
     /** @var string */
     public $Token;
 
+    protected $Nonce;
+
     /**
      * Returns the unique id assigned to the user in the database.
      *

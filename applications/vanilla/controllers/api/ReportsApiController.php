@@ -14,16 +14,11 @@ use Garden\Web\Exception\NotFoundException;
 use Garden\Web\Exception\ServerException;
 use Gdn;
 use Vanilla\ApiUtils;
-use Vanilla\Community\Events\SpamEvent;
-use Vanilla\Exception\Database\NoResultsException;
 use Vanilla\Exception\PermissionException;
 use Vanilla\Formatting\FormatService;
-use Vanilla\Forum\Addon\ReportPostTriggerHandler;
-use Vanilla\Forum\Models\CommunityManagement\CommunityManagementNotificationGenerator;
 use Vanilla\Forum\Models\CommunityManagement\CommunityManagementRecordModel;
 use Vanilla\Forum\Models\CommunityManagement\ReportModel;
 use Vanilla\Forum\Models\CommunityManagement\ReportReasonModel;
-use Vanilla\Forum\Models\CommunityManagement\TriageModel;
 use Vanilla\Models\FormatSchema;
 use Vanilla\Models\Model;
 use Vanilla\Schema\RangeExpression;
@@ -226,10 +221,6 @@ class ReportsApiController extends \AbstractApiController
             "reportReasonIDs" => $body["reportReasonIDs"] ?? [],
         ]);
 
-        if (Gdn::config("Feature.AutomationRules.Enabled")) {
-            $reportPostTriggerHandler = \Gdn::getContainer()->get(ReportPostTriggerHandler::class);
-            $reportPostTriggerHandler->handleUserEvent($reportID);
-        }
         return $this->getReport($reportID, checkPermissions: false);
     }
 

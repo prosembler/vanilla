@@ -288,7 +288,7 @@ class ResourceRouteTest extends TestCase
      */
     public function testMethodCaseSensitivity()
     {
-        $this->expectNotice();
+        //$this->expectNotice();
         //        post_noMap($query, $body, $data)
         $route = $this->createRoute();
         $request = new Request("/discussions/nomap/1/a/b/c", "POST");

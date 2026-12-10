@@ -753,9 +753,9 @@ class UtilityController extends DashboardController
     {
         $this->permission("Garden.Settings.Manage");
 
-        $this->form = new Gdn_Form();
+        $this->Form = new Gdn_Form();
 
-        if ($this->form->authenticatedPostback()) {
+        if ($this->Form->authenticatedPostback()) {
             $reactionModel = new VanillaReactionModel();
             $reactionModel->recalculateTotals();
             $this->setData("Recalculated", true);

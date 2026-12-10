@@ -27,3 +27,13 @@ parameters:
   bootstrapFiles:
     - environment.php
   editorUrl: 'phpstorm://open?file=%%file%%&line=%%line%%'
+  scanFiles:
+    - applications/vanilla/views/categories/helper_functions.php
+    - applications/vanilla/views/discussion/helper_functions.php
+    - applications/vanilla/views/discussions/helper_functions.php
+    - applications/dashboard/views/profile/connection_functions.php
+    - applications/dashboard/views/profile/helper_functions.php
+    - applications/dashboard/views/reactions/reaction_functions.php
+    - applications/dashboard/views/reactions/settings_functions.php
+    - applications/dashboard/views/settings/helper_functions.php
+    - plugins/vanillicon/class.vanillicon.plugin.php

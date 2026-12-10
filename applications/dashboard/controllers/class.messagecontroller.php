@@ -16,6 +16,9 @@ class MessageController extends DashboardController
 
     /** @var Gdn_Form */
     public $Form;
+    private array $AssetData;
+    private array|null|false|object $Message;
+    private Gdn_Dataset $MessageData;
 
     /**
      * {@inheritdoc}

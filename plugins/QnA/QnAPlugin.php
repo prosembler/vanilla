@@ -205,6 +205,7 @@ class QnAPlugin extends Gdn_Plugin implements LoggerAwareInterface, PsrEventHand
         self::DEFAULT_COMMENT_ACCEPTED_STATUS,
         self::DEFAULT_COMMENT_REJECTED_STATUS,
     ];
+    protected EventManager $eventManager;
 
     /**
      * QnAPlugin constructor.

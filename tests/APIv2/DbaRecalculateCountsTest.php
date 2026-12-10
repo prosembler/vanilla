@@ -32,6 +32,10 @@ class DbaRecalculateCountsTest extends SiteTestCase
     /** @var \ConversationModel */
     protected $conversationModel;
 
+    protected $conversations;
+    protected $users;
+    protected $sql;
+
     /**
      * @inheritdoc
      */

@@ -536,7 +536,7 @@ class EmailDigestGenerator implements SystemCallableInterface, LoggerAwareInterf
         $additionalAttributes = [];
         if (!empty($digestData["additionalAttributes"])) {
             $additionalAttributes = $digestData["additionalAttributes"];
-            unset($digestData["additionalAttributes"]);
+            unset($digestData["additionalAttributes"]); // @phpstan-ignore unset.offset
         }
 
         $digestHashData = $digestData + [

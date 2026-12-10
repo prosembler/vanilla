@@ -334,7 +334,7 @@ if (!function_exists("buttonGroup")) {
      *  - Text: The text of the link.
      *  - Url: The url of the link.
      * @param string|array $cssClass The css class of the link. This can be a two-item array where the second element will be added to the buttons.
-     * @param string|false $default The url of the default link.
+     * @param mixed $default The url of the default link.
      * @param bool $reorder Reorder HTML for easier styling
      * @since 2.1
      */
@@ -961,7 +961,7 @@ if (!function_exists("formatPossessive")) {
     function formatPossessive($word)
     {
         if (function_exists("formatPossessiveCustom")) {
-            return formatPossesiveCustom($word);
+            return formatPossesiveCustom($word);  // @phpstan-ignore function.notFound
         }
 
         if (is_null($word)) {

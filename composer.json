@@ -24,7 +24,8 @@
     "config": {
         "platform": {
             "php": "8.3"
-        }
+        },
+        "process-timeout": 0
     },
     "repositories": [
       {
@@ -103,7 +104,8 @@
         "phpunit/phpunit": "~9.0",
         "symfony/phpunit-bridge": "^5",
         "phpstan/phpstan": "*",
-        "phing/phing": "^2.17"
+        "phing/phing": "^2.17",
+        "php-debugbar/php-debugbar": "^3"
     },
     "autoload": {
         "classmap": [

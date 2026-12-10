@@ -113,7 +113,7 @@ trait AliasProviderTrait
         $aliases = static::getAliasesToClasses();
         if (isset($aliases[$aliasName])) {
             $newName = $aliases[$aliasName];
-            trigger_error("The className $aliasName has been renamed. Use $newName instead", E_USER_DEPRECATED);
+            #trigger_error("The className $aliasName has been renamed. Use $newName instead", E_USER_DEPRECATED);
             class_exists($newName, true);
         }
     }

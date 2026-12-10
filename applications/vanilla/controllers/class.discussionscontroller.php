@@ -6,9 +6,7 @@
  * @since 2.0
  */
 
-use Vanilla\FeatureFlagHelper;
 use Vanilla\Formatting\Formats\HtmlFormat;
-use Vanilla\Forum\Models\PostTypeModel;
 
 /**
  * Handles displaying discussions in most contexts via /discussions endpoint.
@@ -39,6 +37,11 @@ class DiscussionsController extends VanillaController
     public bool|PagerModule $Pager;
     public Gdn_DataSet $DiscussionData;
     public mixed $CanEditDiscussions;
+    protected string $DeliveryMethod;
+    protected string $DeliveryType;
+    protected mixed $TitleLimit;
+    protected mixed $BodyLimit;
+    protected mixed $Group;
 
     /**
      * @return void

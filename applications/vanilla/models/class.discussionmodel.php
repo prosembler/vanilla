@@ -287,6 +287,10 @@ class DiscussionModel extends Gdn_Model implements
 
     private PostTypeModel $postTypeModel;
 
+    private int $LastDiscussionCount;
+    private null $LastDiscussionID;
+    private int $CountDiscussionBookmarks;
+
     /**
      * Clear out the statically cached values for tests.
      */
@@ -304,7 +308,7 @@ class DiscussionModel extends Gdn_Model implements
      *
      * @param Gdn_Validation $validation The validation dependency.
      */
-    public function __construct(Gdn_Validation $validation = null)
+    public function __construct(?Gdn_Validation $validation = null)
     {
         parent::__construct("Discussion", $validation);
         $this->imageSrcSetService = Gdn::getContainer()->get(ImageSrcSetService::class);
@@ -3659,8 +3663,8 @@ SQL;
      */
     public function createRedirect(
         array $targetDiscussion,
-        array $existingDiscussion = null,
-        string $redirectUrl = null
+        ?array $existingDiscussion = null,
+        ?string $redirectUrl = null
     ) {
         $this->defineSchema();
         $maxNameLength = $this->Schema->getField("Name")->Length;

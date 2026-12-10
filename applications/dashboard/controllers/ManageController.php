@@ -24,7 +24,7 @@ class ManageController extends DashboardController
      *
      * @param string|null $path Any path.
      */
-    public function requests(string $path = null)
+    public function requests(?string $path = null)
     {
         $this->permission("Garden.Community.Manage");
         $this->title(t("Requests"));

@@ -38,7 +38,7 @@ class Validation implements \JsonSerializable {
      * @return Validation Returns a new instance.
      */
     public static function createValidation() {
-        return new static();
+        return new static(); // @phpstan-ignore new.static
     }
 
     /**

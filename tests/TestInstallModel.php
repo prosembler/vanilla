@@ -9,7 +9,6 @@ use Psr\Container\ContainerInterface;
 use Vanilla\FeatureFlagHelper;
 use Vanilla\Models\AddonModel;
 use Vanilla\Models\InstallModel;
-use Vanilla\SchemaFactory;
 
 /**
  * A Vanilla installer that handles uninstalling.

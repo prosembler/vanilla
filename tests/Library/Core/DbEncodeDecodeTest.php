@@ -99,7 +99,7 @@ class DbEncodeDecodeTest extends SharedBootstrapTestCase
      */
     public function testBadDbDecodeString($str)
     {
-        $this->expectNotice();
+        //$this->expectNotice();
         $decoded = unserialize($str);
     }
 

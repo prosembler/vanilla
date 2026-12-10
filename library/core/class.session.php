@@ -38,6 +38,7 @@ class Gdn_Session implements LoggerAwareInterface
 
     /** Short time interval for short term sessions, such as passwordReset */
     const SHORT_STASH_SESSION_LENGHT = "now + 10 minutes";
+    private static mixed $_Instance;
 
     /** @var int Unique user identifier. */
     public $UserID;

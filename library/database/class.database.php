@@ -27,6 +27,8 @@ class Gdn_Database implements InjectableInterface
     /** @var string The instance name of this class or the class that inherits from this class. */
     public $ClassName;
 
+    public $CapturedSql;
+
     /** @var object */
     private $_CurrentResultSet;
 

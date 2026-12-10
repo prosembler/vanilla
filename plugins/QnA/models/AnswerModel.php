@@ -235,7 +235,7 @@ class AnswerModel implements EventFromRowInterface
      *
      * @internal
      */
-    public function updateCommentQnA($discussion, $comment, $newQnA, \Gdn_Form $form = null)
+    public function updateCommentQnA($discussion, $comment, $newQnA, ?\Gdn_Form $form = null)
     {
         $currentQnA = val("QnA", $comment);
 

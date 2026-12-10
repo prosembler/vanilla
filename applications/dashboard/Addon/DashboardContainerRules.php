@@ -68,7 +68,6 @@ use Vanilla\Dashboard\Layout\View\LegacyRegistrationLayoutView;
 use Vanilla\Dashboard\Layout\View\LegacySigninLayoutView;
 use Vanilla\Dashboard\Models\ActivityService;
 use Vanilla\Dashboard\Models\AttachmentMeta;
-use Vanilla\Dashboard\Models\AutomationRuleModel;
 use Vanilla\Dashboard\Models\ModerationMessagesFilterOpenApi;
 use Vanilla\Dashboard\Models\ProfileFieldsOpenApi;
 use Vanilla\Dashboard\Models\RolesExpander;
@@ -229,8 +228,5 @@ class DashboardContainerRules extends AddonContainerRules
                     DiscussionPostTypeChangeEvent::class,
                 ],
             ]);
-
-        //Automation container rules
-        $container->rule(AutomationRuleModel::class)->setShared(true);
     }
 }

@@ -6,8 +6,6 @@ namespace Vanilla\Theme\Asset;
 
 use Garden\Web\Exception\ClientException;
 use Vanilla\Theme\ThemeAssetFactory;
-use Vanilla\Utility\ArrayUtils;
-use function Vanilla\Web;
 
 /**
  * JSON theme asset.

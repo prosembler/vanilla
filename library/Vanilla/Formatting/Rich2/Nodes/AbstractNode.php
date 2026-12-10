@@ -155,7 +155,7 @@ abstract class AbstractNode implements \JsonSerializable
      */
     public static function create(): AbstractNode
     {
-        return new static([
+        return new static([ // @phpstan-ignore new.static
             "type" => static::getDefaultTypeName(),
         ]);
     }

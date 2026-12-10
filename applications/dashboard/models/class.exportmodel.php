@@ -107,6 +107,9 @@ class ExportModel
         ],
         "UserRole" => ["UserID" => "int", "RoleID" => "int"],
     ];
+    private float $BeginTime;
+    private float $TotalTime;
+    private float $EndTime;
 
     /**
      * Create the export file and begin the export.

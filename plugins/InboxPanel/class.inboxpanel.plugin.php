@@ -38,8 +38,8 @@ class InboxPanelPlugin extends Gdn_Plugin {
 	$this->Dispatch($Sender, $Sender->RequestArgs);
 
   }
-  //public function settingsController_InboxPanel_create($Sender, $Args) {
-  public function Controller_Index($Sender, $Args) {
+  public function settingsController_InboxPanel_create($Sender, $Args) {
+  //public function Controller_Index($Sender, $Args) {
 	// Manage admin settings for this plugin
 	global $RBDebugActive;			//Declaration of debugging via RBDebug
 	$RBDebugActive = FALSE;			//Set variable to TRUE for debugging

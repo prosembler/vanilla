@@ -6,7 +6,6 @@
 namespace Vanilla\Utility;
 
 use ArrayAccess;
-use function Vanilla\Web;
 
 /**
  * Utility functions that operate on arrays or array-like objects.

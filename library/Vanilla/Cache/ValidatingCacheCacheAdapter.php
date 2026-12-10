@@ -88,7 +88,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function get($key, $default = null) {
+    public function get($key, $default = null): mixed
+    {
         self::validateCacheKey($key);
         return parent::get($key, $default);
     }
@@ -96,7 +97,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function getMultiple($keys, $default = null) {
+    public function getMultiple($keys, $default = null): iterable
+    {
         $keys = self::validateCacheKeys($keys);
         return parent::getMultiple($keys, $default);
     }
@@ -104,7 +106,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function set($key, $value, $ttl = null) {
+    public function set($key, $value, $ttl = null): bool
+    {
         self::validateCacheKey($key);
         return parent::set($key, $value, $ttl);
     }
@@ -112,7 +115,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function setMultiple($values, $ttl = null) {
+    public function setMultiple($values, $ttl = null): bool
+    {
         if (!(is_object($values) && $values instanceof \Traversable) && !is_array($values)) {
             throw new InvalidArgumentException('CacheInterface::getMultiple() expects $keys to be an array or Traversable.', 500);
         }
@@ -132,7 +136,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function has($key) {
+    public function has($key): bool
+    {
         self::validateCacheKey($key);
         return parent::has($key);
     }
@@ -140,7 +145,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function delete($key) {
+    public function delete($key): bool
+    {
         self::validateCacheKey($key);
         return parent::delete($key);
     }
@@ -148,7 +154,8 @@ class ValidatingCacheCacheAdapter extends CacheCacheAdapter {
     /**
      * {@inheritdoc}
      */
-    public function deleteMultiple($keys) {
+    public function deleteMultiple($keys): bool
+    {
         $keys = self::validateCacheKeys($keys);
         return parent::deleteMultiple($keys);
     }

@@ -236,7 +236,7 @@ class InstallModel
      * @return array Returns the validated data.
      * @throws ValidationException Throws an exception if the data isn't valid.
      */
-    public function validate(array $data)
+    public function validate(array $data): array
     {
         $validation = new Validation();
 
@@ -366,6 +366,7 @@ class InstallModel
      */
     protected function createPDO(array $info): PDO
     {
+        #var_dump($info, $this->getDatabaseDsn($info)); exit('dbinfo');
         if ($this->pdo === null) {
             $this->pdo = new PDO($this->getDatabaseDsn($info), $info["user"], $info["password"], [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,

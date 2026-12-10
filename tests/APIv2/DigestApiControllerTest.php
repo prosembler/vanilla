@@ -19,6 +19,8 @@ class DigestApiControllerTest extends AbstractAPIv2Test
 
     protected ScheduleWeeklyDigestJob $scheduleWeeklyDigestJob;
 
+    protected $baseUrl;
+
     public function setUp(): void
     {
         parent::setUp();

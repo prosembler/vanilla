@@ -19,20 +19,15 @@ use Vanilla\Dashboard\Models\RecordStatusLogModel;
 use Vanilla\Dashboard\Models\UserMentionsModel;
 use Vanilla\Dashboard\Models\ProfileFieldModel;
 use Vanilla\Dashboard\Models\FragmentModel;
-use Vanilla\Forum\Models\ResourceModel;
 use Vanilla\Layout\LayoutModel;
 use Vanilla\Layout\LayoutViewModel;
 use Vanilla\Logging\AuditLogModel;
 use Vanilla\Models\ContentDraftModel;
 use Vanilla\Models\CustomPageModel;
 use Vanilla\Models\DeveloperProfileModel;
-use Vanilla\Models\InstallModel;
 use Vanilla\Scheduler\CronModel;
 use Vanilla\Theme\ThemeService;
 use Vanilla\Theme\ThemeServiceHelper;
-use Vanilla\Dashboard\Models\AutomationRuleDispatchesModel;
-use Vanilla\Dashboard\Models\AutomationRuleModel;
-use Vanilla\Dashboard\Models\AutomationRuleRevisionModel;
 
 $LEGACYADDON = [
     "EnabledPlugins.recaptcha",
@@ -1312,10 +1307,6 @@ $Construct
     ->column("dateUpdated", "datetime", false, ["index"])
     ->set($Explicit, $Drop);
 
-// Automation Rules Structure
-AutomationRuleRevisionModel::structure($Database, $Explicit, $Drop);
-AutomationRuleModel::structure($Database, $Explicit, $Drop);
-AutomationRuleDispatchesModel::structure($Database, $Explicit, $Drop);
 // Email Template Structure
 EmailTemplateModel::structure($Database, $Explicit, $Drop);
 RecordStatusModel::structure($Database);

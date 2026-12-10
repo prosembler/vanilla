@@ -7,13 +7,10 @@ namespace Vanilla;
 use DateTimeImmutable;
 use Garden\Schema\Invalid;
 use Garden\Schema\Schema;
-use Garden\Schema\Validation;
 use Garden\Schema\ValidationField;
 use Garden\Schema\ValidationException;
-use Garden\Web\Exception\ServerException;
 use Vanilla\Schema\DateRangeExpression;
 use Vanilla\Schema\LegacyDateRangeExpression;
-use Vanilla\Schema\RangeExpression;
 
 /**
  * Validate and parse a date filter string into an easy-to-use array representation.
@@ -126,7 +123,7 @@ class DateFilterSchema extends Schema
             return Invalid::value();
         }
 
-        $fakeField = new ValidationField($this->createValidation(), null, null);
+        $fakeField = new ValidationField($this->createValidation(), [], null, null);
 
         // Convert strings to datetime objects.
         /** @var DateTimeImmutable[] $dateTimes */

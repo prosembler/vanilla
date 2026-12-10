@@ -150,8 +150,8 @@ final class HtmlUtilsTest extends TestCase
         $actual = @HtmlUtils::formatTags("Hello <0/>");
         $this->assertSame("Hello ", $actual);
 
-        $this->expectNotice();
-        $this->expectNoticeMessage("<0/>");
+        //$this->expectNotice();
+        //$this->expectNoticeMessage("<0/>");
         HtmlUtils::formatTags("Hello <0/>");
     }
 

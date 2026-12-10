@@ -7,8 +7,6 @@ namespace Vanilla;
 
 use Garden\Container\Container;
 use Garden\EventManager;
-use Vanilla\Contracts;
-use Vanilla\Utility\ArrayUtils;
 use Vanilla\Utility\CamelCaseScheme;
 use Vanilla\Utility\DebugUtils;
 use Vanilla\Utility\Deprecation;
@@ -380,21 +378,21 @@ class Addon
 
         // See which info array is defined.
         /** @psalm-suppress UndefinedVariable */
-        if (!empty($PluginInfo) && is_array($PluginInfo)) {
+        if (!empty($PluginInfo) && is_array($PluginInfo)) { // @phpstan-ignore variable.undefined
             $array = $PluginInfo;
             $type = static::TYPE_ADDON;
             $priority = static::PRIORITY_PLUGIN;
             $oldType = "plugin";
-        } elseif (!empty($ApplicationInfo) && is_array($ApplicationInfo)) {
+        } elseif (!empty($ApplicationInfo) && is_array($ApplicationInfo)) { // @phpstan-ignore variable.undefined
             $array = $ApplicationInfo;
             $type = static::TYPE_ADDON;
             $priority = static::PRIORITY_APPLICATION;
             $oldType = "application";
-        } elseif (!empty($ThemeInfo) && is_array($ThemeInfo)) {
+        } elseif (!empty($ThemeInfo) && is_array($ThemeInfo)) { // @phpstan-ignore variable.undefined
             $array = $ThemeInfo;
             $type = static::TYPE_THEME;
             $priority = static::PRIORITY_THEME;
-        } elseif (!empty($LocaleInfo) && is_array($LocaleInfo)) {
+        } elseif (!empty($LocaleInfo) && is_array($LocaleInfo)) { // @phpstan-ignore variable.undefined
             $array = $LocaleInfo;
             $type = static::TYPE_LOCALE;
             $priority = static::PRIORITY_LOCALE;

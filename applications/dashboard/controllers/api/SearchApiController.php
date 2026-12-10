@@ -12,7 +12,6 @@ use Garden\Web\Exception\ClientException;
 use Garden\Web\Exception\ServerException;
 use UserModel;
 use Vanilla\ApiUtils;
-use Vanilla\Dashboard\Models\OpenAiSummaryService;
 use Vanilla\Search\SearchOptions;
 use Vanilla\Search\SearchService;
 use Vanilla\Search\SearchResultItem;
@@ -38,7 +37,6 @@ class SearchApiController extends AbstractApiController
     public function __construct(
         private UserModel $userModel,
         private SearchService $searchService,
-        private OpenAiSummaryService $ragSummaryService
     ) {
     }
 
@@ -191,7 +189,7 @@ class SearchApiController extends AbstractApiController
         );
 
         $textFragments = $this->combineTextFragments($searchResults->getResultItems());
-        $result = $this->ragSummaryService->getSummary($textFragments, $query["query"]);
+        $result = []; //$this->ragSummaryService->getSummary($textFragments, $query["query"]);
         return new Data($result);
     }
 

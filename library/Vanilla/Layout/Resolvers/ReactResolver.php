@@ -123,7 +123,7 @@ class ReactResolver extends AbstractDataResolver implements
                 if (method_exists($module, $method = "set" . ucfirst($name))) {
                     $module->$method($value);
                 } else {
-                    $module->$name = $value;
+                    @$module->$name = $value;
                 }
             }
 

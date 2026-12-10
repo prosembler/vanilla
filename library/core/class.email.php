@@ -66,6 +66,7 @@ class Gdn_Email extends Gdn_Pluggable implements LoggerAwareInterface
 
     /** @var string[] The supported email formats. */
     public static $supportedFormats = ["html", "text"];
+    public string $_MasterView;
 
     /**
      * Constructor.

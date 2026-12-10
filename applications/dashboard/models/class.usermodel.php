@@ -3539,38 +3539,6 @@ class UserModel extends Gdn_Model implements
                     $this->sendEmailConfirmationEmail($user, true);
                 }
 
-                if ($userID) {
-                    if (FeatureFlagHelper::featureEnabled("AISuggestions")) {
-                        $currentSuggestAnswers = $this->userMetaModel->getUserMeta($userID, "SuggestAnswers")[
-                            "SuggestAnswers"
-                        ];
-                        if (
-                            array_key_exists("SuggestAnswers", $formPostValues) &&
-                            ($currentSuggestAnswers === null ||
-                                $currentSuggestAnswers != $formPostValues["SuggestAnswers"])
-                        ) {
-                            if (
-                                $formPostValues["SuggestAnswers"] &&
-                                !$this->userMetaModel->hasUserAcceptedCookie($userID)
-                            ) {
-                                $suggestionUser = AiSuggestionSourceService::getSuggestionUser();
-                                throw new Exception(
-                                    $suggestionUser["Name"] .
-                                        " " .
-                                        t("Answers is not available if you have not accepted cookies."),
-                                    400
-                                );
-                            } else {
-                                $this->userMetaModel->setUserMeta(
-                                    $userID,
-                                    "SuggestAnswers",
-                                    forceBool($formPostValues["SuggestAnswers"], "1", "1", "0")
-                                );
-                            }
-                        }
-                    }
-                }
-
                 $this->clearCache($userID, [self::CACHE_TYPE_USER]);
                 $this->EventArguments["UserID"] = $userID;
                 $this->fireEvent("AfterSave");
@@ -3728,14 +3696,6 @@ class UserModel extends Gdn_Model implements
             $result["sortName"] = mb_convert_case(Normalizer::normalize($result["name"]), MB_CASE_LOWER);
             if ($this->session->checkPermission("personalInfo.view")) {
                 $result["sortEmail"] = mb_convert_case(Normalizer::normalize($result["email"]), MB_CASE_LOWER);
-            }
-        }
-
-        if (FeatureFlagHelper::featureEnabled("AISuggestions")) {
-            $aiConfig = AiSuggestionSourceService::aiSuggestionConfigs();
-            if ($aiConfig["enabled"]) {
-                $aiSuggestion = Gdn::getContainer()->get(AiSuggestionSourceService::class);
-                $result["suggestAnswers"] = $aiSuggestion->checkIfUserHasEnabledAiSuggestions($userID);
             }
         }
 

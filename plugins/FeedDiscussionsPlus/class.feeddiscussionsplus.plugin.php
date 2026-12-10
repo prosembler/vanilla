@@ -1,5 +1,5 @@
 <?php if (!defined('APPLICATION')) exit();
-/** 
+/**
  * Feed Discussions Plus Plugin
  *
  * Automatically creates new discussions based on content imported from supplied RSS/Atom feeds.
@@ -104,17 +104,17 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
 *
 * @return bool|int
 */
-    public function controller_index($Sender, $Args) {
+    public function controller_index($sender) {
         //$this->DebugData('', '', true, true);
         //$this->DebugData($Args, '---Args---', 1);
-        $Sender->Permission('Garden.Settings.Manage');
+        $sender->Permission('Garden.Settings.Manage');
         if (!Gdn::Session()->IsValid()) {   //Don't bother for users who are not logged on
             return;
         }
         $this->Checkprereqs();   //Check system requirements for the plugin
         //$this->controller_listfeeds($Sender, $Args);
         //return;
-        $this->redirecttourl($Sender, 'plugin/feeddiscussionsplus/listfeeds?'.__LINE__, $Msg);
+        $this->redirecttourl($sender, 'plugin/feeddiscussionsplus/listfeeds?'.__LINE__);
     }
     /**
 * Add plugin menu for the settingsController.
@@ -148,7 +148,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
 * Set up Admin Panel link (Vanilla 2.5)
 */
     public function dashboardNavModule_init_handler($Sender) {
-        $Sender->addLinkToSection('Forum', t('Feed Discussions Plus'), 
+        $Sender->addLinkToSection('Forum', t('Feed Discussions Plus'),
         'plugin/feeddiscussionsplus', 'Garden.Settings.Manage', '', [], ['icon' => 'icon']);
     }
 /**
@@ -162,7 +162,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         if(version_compare(APPLICATION_VERSION, '2.5', '>=')) {
             $Sender->addCssFile('feeddiscussionsplus.css', 'plugins/FeedDiscussionsPlus');
         } else {
-            $Sender->addCssFile('feeddiscussionspluspopup.css', 'plugins/FeedDiscussionsPlus', 
+            $Sender->addCssFile('feeddiscussionspluspopup.css', 'plugins/FeedDiscussionsPlus',
                                 ['Sort' => 2000]);
         }
     }
@@ -630,7 +630,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             $this->renderview($Sender, 'feeddiscussionsplusedit', $Msg);
             return;
         }
-        //  
+        //
         $Defaults = $this->feeddefaults();
         $Feedarray = array_merge($Defaults, $Feedarray);
         //$this->DebugData($Feedarray, '---Feedarray---', 1);
@@ -945,7 +945,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             } else {
                 $Msg = __LINE__.' Make your choices and press a button';
                 $this->renderview($Sender, 'feeddiscussionsplusconfig', $Msg);
-            }  
+            }
        } else {  //Initial Form setup
             //Some of the config options are hidden from the admin
             $Getlogo  = c('Plugins.FeedDiscussionsPlus.GetLogo', true);
@@ -998,7 +998,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         $Postback = $Sender->Form->AuthenticatedPostback();
         $i = 0;
         if (isset($Args[0])) {
-            if ($Args[0] == 'relogon') { 
+            if ($Args[0] == 'relogon') {
                 $i +=1;
                 $Msg = $this->postmsg($Sender, 'You are now logged on and can proceed.', false, true, false, true);
                 echo $Msg;
@@ -1069,7 +1069,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         } else {  //Initial Form setup
             //Initial form setting
             touchConfig('Plugins.FeedDiscussionsPlus.Popup', 'Popup');
-            //$Msg = $this->GetStash('Msg', false, false);    
+            //$Msg = $this->GetStash('Msg', false, false);
             //$Msg = $this->GetStash('Msg');
             $Msg = $this->getmsg('', 'get:'.__FUNCTION__.__LINE__);
             //$this->DebugData($Msg, '---Msg---', 1);
@@ -1393,8 +1393,8 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
                 '" title="' . t('Restore recently deleted feed').' '.$RestoreFeedURL.'"><ffred> ↻ </ffred>'.t("Undo Delete").'</a>';
             //
             $Restorebutton = '<a class="Button ffcolumn ffundelete" href="' . Url('/plugin/feeddiscussionsplus/restorefeed/'.$RestoreFeedURL).
-          '" title="' . t('Restore recently deleted feed').' '.$RestoreFeedURL.'"> ↻ '.t("Undo Delete").'</a>';   
-            //    
+          '" title="' . t('Restore recently deleted feed').' '.$RestoreFeedURL.'"> ↻ '.t("Undo Delete").'</a>';
+            //
             $Msg = $this->setmsg('Feed "'.$Feed["Feedtitle"].'" was deleted. Click '.$Restorebutton. ' to restore it.');
         } else {
             $Msg = $this->setmsg(' Invalid prameters');
@@ -2298,12 +2298,12 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             //$this->DebugData($Instadate, '---Instadate---', 1);
             $Instacaption = strip_tags($Instaitem["caption"]);
             $Instacaption = $Instaitem["caption"];
-            //$Instacaption = Gdn_Format::replaceButProtectCodeBlocks('/(^|[\s,\.>])\#([\w\-]+)(?=[\s,\.!?<]|$)/i', 
+            //$Instacaption = Gdn_Format::replaceButProtectCodeBlocks('/(^|[\s,\.>])\#([\w\-]+)(?=[\s,\.!?<]|$)/i',
             //                  '', $Instacaption);
             $Instacaption = preg_replace('/#([\w-]+)/i', '', $Instacaption);
             $Instacaption = preg_replace('/@([\w-]+)/i', '', $Instacaption);
             $Instatitle = str_replace(array('()', ' ) ', ' >'),
-                                        array(' ', '', '', ''),  
+                                        array(' ', '', '', ''),
                                      $Instacaption);
             //
             $Instatitle = SliceString($Instatitle, 150);
@@ -2312,7 +2312,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             } elseif($Instatypename == "GraphImage") {
                 $RSSitem .= '<item>';
                 $RSSitem .= '<title><![CDATA[' . $Instatitle . ' >]]></title>';
-                $Instadesc = '<description><![CDATA[' . $Instacaption . ' ' . 
+                $Instadesc = '<description><![CDATA[' . $Instacaption . ' ' .
                               '<br><img height="300" src="' . $Instathumbnail . '" >]]></description>';
                 //$this->DebugData($Instadesc, '---Instadesc---', 1);
                 $RSSitem .= $Instadesc;
@@ -2323,9 +2323,9 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             }
             $RSSdata .= $RSSitem;
             //$this->DebugData($RSSdata, '---RSSdata---', 1);
-        
+
         }
-        $Response["FeedRSS"] = $RSShead . 
+        $Response["FeedRSS"] = $RSShead .
                                '<lastBuildDate>' . $Instapubdate . '</lastBuildDate>'.
                                '<pubDate>' . $Instapubdate . '</pubDate>'.
                                '<description>Instagram RSS feed for ' . $InstaID . '</description><language>en-us</language>'.
@@ -2369,9 +2369,9 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         if (!is_array($FeedOptionKey)) {
             $FeedOptionKey = array($FeedOptionKey => $FeedOptionValue);
         }
-        if (is_array($Feed)) { 
+        if (is_array($Feed)) {
             $Feed = array_merge($Feed, $FeedOptionKey);
-        } 
+        }
         $Feed['FeedKey'] = $FeedKey;
         $EncodedFeed = json_encode($Feed);
         $this->SetUserMeta(0, "Feed.{$FeedKey}", $EncodedFeed);
@@ -2464,12 +2464,12 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             $Markid = $Classprefix . $Useencoding . 'img';
             $Markimage = $Useencoding . 'Mark.png';
             $Bottom = 25;
-            $Addmark = '<img class=' . $Markclass . ' style="Bottom:' . $Bottom . 'px;" id=' . $Markid . ' src="' . 
+            $Addmark = '<img class=' . $Markclass . ' style="Bottom:' . $Bottom . 'px;" id=' . $Markid . ' src="' .
                                 url('plugins/FeedDiscussionsPlus/design/' . $Markimage) . '" >' ;
         }
         //
-        $Logo = '<span class="'.trim($Logowrapclass . ' ' . $Addwrapclass).'" id="'.$Logowrapclass.'"><img src="' . $Logourl . 
-                '" id=RSSimage class="'.$Logoclass.'" title="'.$Tooltip.'"> ' . $Addmark . '</span> ';                
+        $Logo = '<span class="'.trim($Logowrapclass . ' ' . $Addwrapclass).'" id="'.$Logowrapclass.'"><img src="' . $Logourl .
+                '" id=RSSimage class="'.$Logoclass.'" title="'.$Tooltip.'"> ' . $Addmark . '</span> ';
         if ($Link) {
             //$this->DebugData($Link, '---Link---', 1);
             $Logo = ' '.anchor($Logo, $Link, $Linkclass, array('rel' => 'nofollow', 'target' => '_BLANK', 'id' => 'RSSlink', 'class' => $Classprefix . 'link'));
@@ -2486,7 +2486,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
 * @return none
 */
     public function embedrssimage($Sender, $Type = 'list') {
-        //$this->DebugData(__LINE__, '', 1);        
+        //$this->DebugData(__LINE__, '', 1);
         //echo '<!––  DEBUG '.__FUNCTION__.' L#'.__LINE__.' ––> ';
         if ($Type == 'list') {
             if (!c('EnabledPlugins.IndexPhotos',false)) {
@@ -2564,7 +2564,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         //$this->DebugData($FeedURL, '---FeedURL---', 1);
         //$this->DebugData(htmlspecialchars($Logo), '---htmlspecialchars(Logo)---', 1);
         $Logo = $this->wraplogo($RSSimage, $Type, $Itemurl, $Feed["Feedtitle"], $Encoding, $Marklogo);
-        //  
+        //
         if ($Type == 'list') {            //Discussion list
             echo $Logo;
             $this->repositionfeedimage($Type);
@@ -2576,7 +2576,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             echo wrap(
                     wrap(
                         ' '.anchor(T('Imported from:').$Feed["Feedtitle"].'<span class="Hiddentext RSSsourcetext" title="'.
-                        t('Click to view the feed source').'">ℹ</span> ', $Itemurl, 'PopupWindow ', 
+                        t('Click to view the feed source').'">ℹ</span> ', $Itemurl, 'PopupWindow ',
                         array('rel' => 'nofollow', 'target' => '_BLANK', 'class' => 'RSStextlink')),
                         'span',
                         array('class' => 'RSSsource')
@@ -2806,7 +2806,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
 */
     public function discussionController_AfterDiscussionBody_handler($Sender, $Args) {
         //$this->DebugData(__LINE__, '', 1);        // Discussion View Event
-        //echo '<div>L#'.__LINE__.'</div>';        
+        //echo '<div>L#'.__LINE__.'</div>';
         //echo '<!––  DEBUG '.__FUNCTION__.' L#'.__LINE__.' ––> ';
         if (c('Vanilla.Comment.UserPhotoFirst',false)) {
             echo '<!–– (UserPhotoFirst) '.__LINE__.' ––> ';
@@ -2834,7 +2834,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             }
             if ($Itemurl) {
                 echo anchor('<i class="fas fa-external-link-square-alt"></i> '
-                            .T('See original at:').$Feed["Feedtitle"], $Itemurl, 'PopupWindow RSSfollowtext', 
+                            .T('See original at:').$Feed["Feedtitle"], $Itemurl, 'PopupWindow RSSfollowtext',
                         array('rel' => 'nofollow', 'title' =>  t('Click to view the feed source')));
             }
         }
@@ -2889,12 +2889,12 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         //echo '<span>L#'.__LINE__.'</span>';
         $this->EmbedRSSImage($Sender, 'list');
     }
-    
+
     public function base_beforediscussionname_handler($Sender, $Args) {
         //echo '<span>L#'.__LINE__.'</span>';     //  Discussion List Event
         //echo '<!––  DEBUG '.__FUNCTION__.' L#'.__LINE__.' ––> ';
         $this->setfdpspan($Sender->EventArguments['Discussion']);
-        
+
     }
 /**
 * For Discussion List Close Close <span id=FDP> or  <span id=NOFDP>.
@@ -2965,7 +2965,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
                 return $Urldata["InternalURL"];
             }
             $Url = $Urldata["InternalURL"];
-            //$Url = 'https://'.substr($Url,1).'.com';  
+            //$Url = 'https://'.substr($Url,1).'.com';
             //$this->DebugData($Url, '---Url---', 1);
         } elseif ($Encoding == '#Twitter') {
             return 'https://pbs.twimg.com/profile_images/588413275659972608/twWBhD7b_400x400.png';
@@ -3131,7 +3131,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
                         return $Response;
                     }
                 } elseif (!$Response["Scheme"]) {
-                    $Response["Scheme"] = parse_url($Rurl, PHP_URL_SCHEME);                    
+                    $Response["Scheme"] = parse_url($Rurl, PHP_URL_SCHEME);
                 }
                 //$this->DebugData($Scheme, '---Scheme---', 1);
                 //var_dump($Proxy);
@@ -3144,14 +3144,14 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
                     <meta name="referrer" content="always"><noscript><META http-equiv="refresh" content="0;URL=http://for.tn/2leJLTJ"></noscript><title>http://for.tn/2leJLTJ</title></head><script>window.opener = null; location.replace("http:\/\/for.tn\/2leJLTJ")</script>
                   and
                     <META http-equiv="refresh" content="0;URL=http://bitly.com/2ykaWkG">
-                  and 
+                  and
                     <noscript><meta content="0; URL=https://mobile.twitter.com/i/nojs_router?path=%2Fhp%2Fprofile_image%3Fsize%3Doriginal" http-equiv="refresh" /></noscript>
                 */
                 $Redirect = $this->getbetweentexts($Response["data"], '<META http-equiv="refresh" content="0;URL=', '"');
                 //$this->DebugData($Response["InternalURL"], '---Response["InternalURL"]---', 1);
                 //$this->DebugData($ResponseHeaders["location"], '---ResponseHeaders["location"]---', 1);
                 //if($Follow > 3) die(0);
-                
+
                 if (!$Redirect) {
                     $Redirect = $this->getbetweentexts($Response["data"], '<noscript><meta content="0; URL=', '" http-equiv="refresh"');
                     if ($Redirect) {
@@ -3221,8 +3221,8 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
                $Setscheme =  "http";
             } else {
                $Setscheme =  "https";
-            }                
-        } 
+            }
+        }
         if ($Setscheme) {
             $Url = $Setscheme . '://' . $Domain . $Path;
         } else {
@@ -3469,7 +3469,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
                 $Msg = debug_backtrace()[0]['line'] . ' ' . $Msg;
             }
         }
-        //$this->DebugData($Msg, '---Msg---', 1);                    
+        //$this->DebugData($Msg, '---Msg---', 1);
         if ($Addversion) {
             $Plugininfo = Gdn::pluginManager()->getPluginInfo('FeedDiscussionsPlus');
             $Msg = $Plugininfo["Version"] . ':' . $Msg;
@@ -3521,7 +3521,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         } else {
             //$this->DebugData($Msg, '---Msg---', 1);
             if ($Stash) {
-                //$this->SetStash($Msg, 'Msg', false); //false: use the cookie method     
+                //$this->SetStash($Msg, 'Msg', false); //false: use the cookie method
                 $Qmsg = $this->getmsg($Msg, 'get:'.__FUNCTION__.__LINE__);
                 //$this->DebugData($Qmsg, '---Qmsg---', 1);
             }
@@ -3749,9 +3749,9 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             case 'Atom':
             case 'Pinterest':
             case 'RSS':     //bypass simplexml parsing error
-                $FeedRSS = strtr($FeedRSS, 
-                            array("<content:encoded>" => '<description2>', 
-                                  "</content:encoded>" => "</description2>", 
+                $FeedRSS = strtr($FeedRSS,
+                            array("<content:encoded>" => '<description2>',
+                                  "</content:encoded>" => "</description2>",
                                   'class="SC_TBlock">loading...' => ">"
                                   ));
                 //$this->DebugData(htmlspecialchars(substr($FeedRSS,0,2500)), "---FeedRSS(0:2500)---", 1);
@@ -3815,7 +3815,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
             $FeedRSS = $Instadata["FeedRSS"];
             if ($Instadata["RSSimage"]) {
                 $Response["RSSimage"] = $Instadata["RSSimage"];
-            } else {                
+            } else {
                 $Response["RSSimage"] = $this->Getlogo($Response['URL'], $Encoding);
             }
             //$Response["RSSimage"] = '';
@@ -3824,7 +3824,7 @@ class FeedDiscussionsPlusPlugin extends Gdn_Plugin {
         }
         libxml_use_internal_errors(true);
         $RSSdata = simplexml_load_string($FeedRSS, 'SimpleXMLElement', LIBXML_NOCDATA );
-        
+
         //$RSSdata = simplexml_load_string($FeedRSS, 'SimpleXMLElement', LIBXML_NOCDATA | LIBXML_NOBLANKS );
         //$this->DebugData(gettype($RSSdata), '---gettype(/$RSSdata)---', 1);
         if ($RSSdata === false) {

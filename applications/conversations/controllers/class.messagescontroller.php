@@ -26,6 +26,12 @@ class MessagesController extends ConversationsController
     /** @var int The current offset of the paged data set. Defined and used by $this->Index and $this->All. */
     public $Offset;
 
+    private $ConversationMessageModel;
+    private array|false|object $Conversation;
+    private $MessageData;
+    private string $Participants;
+    private bool|PagerModule $Pager;
+
     /**
      * Highlight route and include JS, CSS, and modules used by all methods.
      *

@@ -14,7 +14,6 @@ use Vanilla\Utility\DebugUtils;
 use Vanilla\Utility\HtmlUtils;
 use Vanilla\Utility\StringUtils;
 use Vanilla\Web\Asset\LegacyAssetModel;
-use Vanilla\Web\Asset\LocaleAsset;
 use Vanilla\Web\Asset\NoScriptStylesAsset;
 use Vanilla\Web\Asset\ViteAssetProvider;
 use Vanilla\Web\CacheControlConstantsInterface;
@@ -238,6 +237,9 @@ class Gdn_Controller extends Gdn_Pluggable implements CacheControlConstantsInter
 
     /** @var bool */
     protected $isReactView = false;
+
+    public $Form;
+    protected $BodyIdentifier;
 
     /**
      * Gdn_Controller constructor.
@@ -2234,11 +2236,12 @@ class Gdn_Controller extends Gdn_Pluggable implements CacheControlConstantsInter
                     // style.css and admin.css deserve some custom processing.
                     if (in_array($cssFile, $cssAnchors)) {
                         // Grab all of the css files from the asset model.
+                        $notFound = null;
                         $cssFiles = $assetModel->getCssFiles(
                             $themeType,
                             ucfirst(substr($cssFile, 0, -4)),
                             $etag,
-                            $_,
+                            $notFound,
                             $this->Theme
                         );
                         foreach ($cssFiles as $Info) {

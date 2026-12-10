@@ -110,7 +110,7 @@ class Schema implements \JsonSerializable, \ArrayAccess {
      * @throws ParseException
      */
     public static function parse(array $arr, ...$args) {
-        $schema = new static([], ...$args);
+        $schema = new static([], ...$args); // @phpstan-ignore new.static
 
         // Patch: Allow parsing of keys like "field:?" => Schema::parse([...])
         foreach ($arr as $key => $value) {

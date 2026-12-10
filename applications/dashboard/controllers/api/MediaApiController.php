@@ -59,6 +59,7 @@ class MediaApiController extends AbstractApiController
 
     /** @var LongRunner */
     private $longRunner;
+    public Gdn_Upload $upload;
 
     /**
      * DI.

@@ -6,7 +6,6 @@
  * @since 2.0
  */
 
-use Garden\Web\Exception\PartialCompletionException;
 use Garden\Web\Exception\ServerException;
 use Vanilla\Scheduler\LongRunner;
 use Vanilla\Scheduler\LongRunnerAction;
@@ -21,6 +20,8 @@ class ModerationController extends VanillaController
 
     /** @var \Garden\EventManager */
     private $eventManager;
+
+    public $Form;
 
     /**
      * ModerationController constructor.

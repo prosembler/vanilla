@@ -704,7 +704,7 @@ class RequestTest extends SharedBootstrapTestCase
             "SERVER_PORT" => "80",
             "SERVER_ADDR" => "172.18.0.7",
             "REMOTE_PORT" => "38172",
-            "REMOTE_ADDR" => "172.18.0.1",
+            "REMOTE_ADDR" => "127.0.0.1",
             "SERVER_PROTOCOL" => "HTTP/1.1",
             "DOCUMENT_ROOT" => "/srv/git/vanilla",
             "SCRIPT_NAME" => "/index.php",

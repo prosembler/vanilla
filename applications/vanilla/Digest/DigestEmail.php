@@ -169,7 +169,7 @@ class DigestEmail extends \Gdn_Email implements LoggerAwareInterface
     /**
      * @inheritdoc
      */
-    public function getFooterContent(string $content = null): string
+    public function getFooterContent(?string $content = null): string
     {
         $footerContent = $content ?? $this->config->get("Garden.Digest.Footer", "");
         if (empty($footerContent)) {

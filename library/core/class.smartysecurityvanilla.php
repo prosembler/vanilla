@@ -9,6 +9,7 @@ use Smarty\Smarty;
  */
 class SmartySecurityVanilla extends \Smarty\Security
 {
+    protected $php_handling;
     /**
      * SmartySecurityVanilla constructor.
      *

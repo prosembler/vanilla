@@ -39,7 +39,7 @@ class ForumBreadcrumbProvider implements BreadcrumbProviderInterface
     /**
      * @inheritdoc
      */
-    public function getForRecord(RecordInterface $record, string $locale = null): array
+    public function getForRecord(RecordInterface $record, ?string $locale = null): array
     {
         // Generally when loading breadcrumbs it will be more efficient to prime the entire categories cache
         // Than to load 100s of individual trees.

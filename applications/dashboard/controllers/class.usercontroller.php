@@ -26,6 +26,16 @@ class UserController extends DashboardController
 
     /** @var UserModel */
     public $userModel;
+    private Gdn_DataSet $UserData;
+    private $Pager;
+    private array $RoleData;
+    private array|false|object $User;
+    private array $UserRoleData;
+    private string $Method;
+    /**
+     * @var array|mixed
+     */
+    private mixed $ResetOptions;
 
     /**
      * Configure the controller.

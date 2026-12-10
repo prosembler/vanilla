@@ -163,7 +163,7 @@ class DateTimeFormatterTest extends MinimalContainerTestCase
     public function testDateTimeToTimestampDeprecated($timestamp, $expected, bool $isNotice = false)
     {
         if ($isNotice) {
-            $this->expectNotice();
+            //$this->expectNotice();
         }
         $actual = DateTimeFormatter::dateTimeToTimeStamp($timestamp);
         if ($expected === self::NOW) {

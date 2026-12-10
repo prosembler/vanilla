@@ -39,16 +39,16 @@ class HashtagPlugin extends Gdn_Plugin {
         if (version_compare(APPLICATION_VERSION, '2.5', '>=')) {
             $Taggingsetting = 'Tagging.Discussions.Enabled';
             $Tagpermission = 'Vanilla.Tagging.Add';
-            $Turnonmsg = anchor("Click to activate tagging", '/settings/tagging', '  PopupWindow', 
+            $Turnonmsg = anchor("Click to activate tagging", '/settings/tagging', '  PopupWindow',
                     array('rel' => 'nofollow'));
-            $RandM = anchor("Roles and Permissions", '/dashboard/role', '  PopupWindow', 
+            $RandM = anchor("Roles and Permissions", '/dashboard/role', '  PopupWindow',
                     array('rel' => 'nofollow'));;
         } else {
             $Taggingsetting = 'EnabledPlugins.Tagging';
             $Tagpermission = 'Plugins.Tagging.Add';
-            $Turnonmsg = anchor("Click to view the plugins list then activate the Tagging plugin", '/settings/plugins/all/Tagging', '  PopupWindow', 
+            $Turnonmsg = anchor("Click to view the plugins list then activate the Tagging plugin", '/settings/plugins/all/Tagging', '  PopupWindow',
                     array('rel' => 'nofollow'));
-            $RandM = anchor("Roles and Permissions", '/dashboard/role', '  PopupWindow', 
+            $RandM = anchor("Roles and Permissions", '/dashboard/role', '  PopupWindow',
                     array('rel' => 'nofollow'));
         }
         if (!c($Taggingsetting)) {
@@ -60,7 +60,7 @@ class HashtagPlugin extends Gdn_Plugin {
 								$Textstyle.' For this plugin to work the following two permissions must be set in '.$RandM.':'.'</span>'.
 								$Textstyle.'<br><b>(1) </b>'. $Tagpermission .'  <i>and</i>  <b>(2)</b> Plugins.Hashtag.Add'.'<br><br></span>';
         //
-        
+
         $Sender->Title($Msg);
         $Sender->setData('Title', $Msg);
         //
@@ -103,7 +103,7 @@ class HashtagPlugin extends Gdn_Plugin {
 					$addError = $Sender->Form->addError($FieldErrors,'Plugins.Hashtag.Maxletters');
 				}
 			}
-			// Validate flags	
+			// Validate flags
 			if ($FieldErrors == '' && $EmbedLinks) {
 				if (!$SearchBody) {
 					$FieldErrors = wrap('You turned on "Link Embedded #Hashtags" which required the "Check Body for #Hashtags" Option.',
@@ -131,7 +131,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			}
 		// NOT POSTBACK
 		} else {
-			if (c('Plugins.Hashtag.IncompleteSetup')) 
+			if (c('Plugins.Hashtag.IncompleteSetup'))
 				$TopWarning = 'Previously saved settings are incomplete/invalid.  Review and save correct values.';
 			$Sender->Form->SetData($ConfigurationModel->Data);
         }
@@ -140,28 +140,28 @@ class HashtagPlugin extends Gdn_Plugin {
 		$ConfigurationModule->initialize($PluginConfig);
 		$ConfigurationModule->renderAll();
     }
-///////////////////////////////////////// 
+/////////////////////////////////////////
    public function SettingDefaults($Sender,$CallType = '') {
 	   //Set default confi options
 	   $Debug = false;
-	   
+
 	   $Minletters = c('Plugins.Hashtag.Minletters',4);
 	   SaveToConfig('Plugins.Hashtag.Minletters',$Minletters);
-	   
+
 	   $Maxletters = c('Plugins.Hashtag.Maxletters',140);
 	   SaveToConfig('Plugins.Hashtag.Maxletters',$Maxletters);
-	   
+
 	   $SearchBody = c('Plugins.Hashtag.SearchBody',false);
 	   SaveToConfig('Plugins.Hashtag.SearchBody',$SearchBody);
-	   
+
 	   $EmbedLinks = c('Plugins.Hashtag.EmbedLinks',false);
 	   SaveToConfig('Plugins.Hashtag.EmbedLinks',$EmbedLinks);
-	   
-	   
+
+
    }
 /////////////////////////////////////////
 // Set Confogiration Array
- public function SetConfig($Sender,$Errors = Array(),$Debug) {
+ public function SetConfig($Sender, $Errors = Array(), $Debug = false) {
 	$Separator = '<span class=SettingSep>&nbsp</span>';
 	$Headstyle = '<span class=SettingHead>#&nbsp&nbsp';
 	$Subhstyle = '<span class=SettingSubh>';
@@ -178,12 +178,12 @@ class HashtagPlugin extends Gdn_Plugin {
     if (version_compare(APPLICATION_VERSION, '2.5', '>=')) {
         $Taggingsetting = 'Tagging.Discussions.Enabled';
         $Tagpermission = 'Vanilla.Tagging.Add';
-        $Turnonmsg = anchor("Click to activate tagging", '/settings/tagging', '  PopupWindow', 
+        $Turnonmsg = anchor("Click to activate tagging", '/settings/tagging', '  PopupWindow',
                 array('rel' => 'nofollow'));;
     } else {
         $Taggingsetting = 'EnabledPlugins.Tagging';
         $Tagpermission = 'Plugins.Tagging.Add';
-        $Turnonmsg = anchor("Click to view the plugins list then activate the Tagging plugin", '/settings/plugins/all/Tagging', '  PopupWindow', 
+        $Turnonmsg = anchor("Click to view the plugins list then activate the Tagging plugin", '/settings/plugins/all/Tagging', '  PopupWindow',
                 array('rel' => 'nofollow'));;
     }
     $Notactivemsg = '';
@@ -226,9 +226,9 @@ class HashtagPlugin extends Gdn_Plugin {
 	);
 	 return $PluginConfig;
  }
- ///////////////////////////////////////// 
+ /////////////////////////////////////////
 // Check Configuration Settings
- public function CheckSettings($Sender,$Type='All',$Debug) {
+ public function CheckSettings($Sender, $Type = 'All', $Debug = false) {
 	 if ($Debug) echo "<br><b>".__FUNCTION__.' '.__LINE__.' Called by: ' . debug_backtrace()[1]['function'];
 	//
 	$Warn = '';
@@ -244,7 +244,7 @@ class HashtagPlugin extends Gdn_Plugin {
 		//if ($Debug) echo '<br>'.__LINE__.'Backward:'.$Backward;
 		if ($Minletters == '') $Minletters = 4;
 		if (!is_numeric($Minletters) || $Minletters < 4 || $Minletters > 10) {
-			if (!is_numeric($Minletters)) { 
+			if (!is_numeric($Minletters)) {
 				$Error  = $Error .'<br>Invalid minimum number of #Hashtag letters: "'.$Minletters.'" is not numeric';
 			} else {
 				$Error  = $Error .'<br>Invalid minimum number of #Hashtag letters:"'.$Minletters.'". Should be between 4 and 10.';
@@ -253,7 +253,7 @@ class HashtagPlugin extends Gdn_Plugin {
 		//
 		if ($Maxletters == '') $Maxletters = 4;
 		if (!is_numeric($Maxletters) || $Maxletters < 4 || $Maxletters > 140) {
-			if (!is_numeric($Maxletters)) { 
+			if (!is_numeric($Maxletters)) {
 				$Error  = $Error .'<br>Invalid Maximum number of #Hashtag letters: "'.$Maxletters.'" is not numeric';
 			} else {
 				$Error  = $Error .'<br>Invalid Maximum number of #Hashtag letters:"'.$Maxletters.'". Should be between 4 and 10.';
@@ -287,13 +287,13 @@ class HashtagPlugin extends Gdn_Plugin {
 		$Warn = substr($Warn,4);
 		$Warn = Wrap(substr($Warn,4),'span class=SettingWarning');
 	}
-	if ($Debug) 
+	if ($Debug)
 		echo wrap('...'.__LINE__.' Error:'.$Error.' Warn:'.$Warn,'p class=SettingWarning');
 	$Result = $Error.$Warn;
 	return $Result;
  }
- ///////////////////////////////////////// 
-// Check speicific field, return error message 
+ /////////////////////////////////////////
+// Check speicific field, return error message
  public function CheckField($Sender,$Field=FALSE,$Checks=Array('Required'),$Title = 'Field', $Fieldname = '', $Style = 'span class=SettingError', $Debug = false) {
 	$Errormsg='';
 	foreach ($Checks as $Test => $Value) {
@@ -312,11 +312,11 @@ class HashtagPlugin extends Gdn_Plugin {
 						$Errormsg='must be alphabetic';
 					}
 				}
-			} elseif  (($Test == 'Integer' | $Test == 'Min' | $Test == 'Max') && !ctype_digit($Field)) { 
+			} elseif  (($Test == 'Integer' | $Test == 'Min' | $Test == 'Max') && !ctype_digit($Field)) {
 				$Errormsg='must be an integer';
-			} elseif  (($Test == 'Numeric' | $Test == 'Min' | $Test == 'Max') && !is_numeric($Field)) { 
+			} elseif  (($Test == 'Numeric' | $Test == 'Min' | $Test == 'Max') && !is_numeric($Field)) {
 				$Errormsg='must be numeric';
-			} elseif  ($Test == 'Alpha' && preg_match("/[0-9]+/", $Field)) { 
+			} elseif  ($Test == 'Alpha' && preg_match("/[0-9]+/", $Field)) {
 				$Errormsg='must be alphabetic';
 			} elseif  ($Test == 'Min') {
 				if ($Field < $Value) $Errormsg='must not be less than '.$Value;
@@ -334,7 +334,7 @@ class HashtagPlugin extends Gdn_Plugin {
 	return $Errormsg;
  }
 	//////////////////////////////////////
-	//Handle auto-linking #hashtags embedded in the body 
+	//Handle auto-linking #hashtags embedded in the body
     public function DiscussionController_AfterCommentFormat_Handler($Sender) {
 		$Debug = false;
 		if ($Debug) {
@@ -343,7 +343,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			echo Wrap($Msg,'br');
 		}
 		//  Do this only if Vanilla doesn't format hashtgs and the admin asked for this option
-		if (c('Garden.Format.Hashtags')) 		return;  
+		if (c('Garden.Format.Hashtags')) 		return;
 		if (!c('Plugins.Hashtag.EmbedLinks')) 	return;
 		if (!c('Plugins.Hashtag.SearchBody')) 	return;
 		if (!Gdn::session()->checkPermission('Plugins.Hashtag.View')) return; //This requires View Hashtags permission
@@ -362,7 +362,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			$this->Showdata($Object,__LINE__.'---Object---','',0,' ',true);
 		}
 		//
-		// Handle #hashtag embedded in the body 
+		// Handle #hashtag embedded in the body
 		// creating links like: /discussions/tagged/hashtag
 		$Mixed = Gdn_Format::replaceButProtectCodeBlocks(
 			'/(^|[\s,\.>])\#([\w\-]+)(?=[\s,\.!?<]|$)/i',
@@ -388,7 +388,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			$this->Showdata($DiscussionID,__LINE__.'---DiscussionID---','',0,' ',true);
 			$this->Showdata($Discussion->Name,__LINE__.'---Name---','',0,' ',true);
 			$this->Showdata($Discussion->Body,__LINE__.'---Body---','',0,' ',true);
-		}	
+		}
 		//
 		$TagSql = clone Gdn::sql();	//Don't interfere with any other sql process
 		$TagSql->Reset();			//Clean slate
@@ -400,8 +400,8 @@ class HashtagPlugin extends Gdn_Plugin {
             ->get()->resultArray();
 		if ($Debug) $this->Showdata($Taglist,__LINE__.'---Taglist---','',0,' ',true);
 		/*Sample Structure:
-			Taglist--- array 
-			....(1) array(5):[0]: value: array 
+			Taglist--- array
+			....(1) array(5):[0]: value: array
 			........(2) _integer:TagID value:"7"
 			........(2) string:Name value:"test"
 			........(2) string:FullName value:"#test"
@@ -409,7 +409,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			........(2) string:tDateinserted value:"2015-05-10 13:28:44"
 			........(2) string:tdDateinserted value:"2015-05-10 23:39:12"
 			........(2) _integer:DiscussionID value:"1627"
-			....(1) array(5):[1]: value: array 
+			....(1) array(5):[1]: value: array
 			........(2) _integer:TagID value:"10"
 			........(2) string:Name value:"self"
 			........(2) string:FullName value:"#self"
@@ -473,7 +473,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			//$this->Showdata($Args,'---Args---','',0,' ',false);
 		}
 		//  Do this only if Vanilla doesn't format hashtgs and the admin asked for this option
-		if (c('Garden.Format.Hashtags')) 		return;  
+		if (c('Garden.Format.Hashtags')) 		return;
 		if (!c('Plugins.Hashtag.EmbedLinks')) 	return;
 		if (!c('Plugins.Hashtag.SearchBody')) 	return;
 		if (!Gdn::session()->checkPermission('Plugins.Hashtag.View')) return; //This required View Hashtags permission
@@ -491,7 +491,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			$this->Showdata($Body,__LINE__.'---Body---','',0,' ',true);
 			//$this->Showdata($Tags,__LINE__.'---Tags---','',0,' ',true);
 		}
-		// Handle #hashtag embedded in the body 
+		// Handle #hashtag embedded in the body
 		// creating links like: /discussions/tagged/hashtag
 		$Mixed = Gdn_Format::replaceButProtectCodeBlocks(
 			'/(^|[\s,\.>])\#([\w\-]+)(?=[\s,\.!?<]|$)/i',
@@ -534,7 +534,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			//$this->Showdata($Discussion->CategoryID,__LINE__.'---CategoryID---','',0,' ',true);
 			//$this->Showdata($Discussion->Name,__LINE__.'---Name---','',0,' ',true);
 			//$this->Showdata($Body,__LINE__.'---Body---','',0,' ',true);
-		//}	
+		//}
 		//Get the hashtags embedded in the comment.
 		$Hashtags = $this->GetHashTags($Sender,'',$Body,0,false,0,$Debug);		//Get the content embedded hashtags
 		//if ($Debug) $this->Showdata($Hashtags,__LINE__.'---Hashtags---','',0,' ',true);
@@ -552,7 +552,7 @@ class HashtagPlugin extends Gdn_Plugin {
 		$Currenttags = $this->GetCurrentTags($Sender,$Discussion,0,$Debug);
 		//if ($Debug) $this->Showdata($Currenttags,__LINE__.'---Currenttags---','',0,' ',true);
 		//  Go over the current tag list and check with hashtags needs to be added to this discussion
-		$Hashtagarray =array_map("trim",  explode(',',$Hashtags)); 
+		$Hashtagarray =array_map("trim",  explode(',',$Hashtags));
 		//if ($Debug) $this->Showdata($Hashtagarray,__LINE__.'---Hashtagarray---','',0,' ',true);
 		// Scan the current tags for this discussion
 		foreach ($Currenttags as $Outerkey => $Outervalue) {
@@ -569,14 +569,14 @@ class HashtagPlugin extends Gdn_Plugin {
 		//
 		if (count($Hashtagarray) == 0) return;
 		echo '<br>'.__LINE__.' Number of tags to add:'.count($Hashtagarray);
-		// Now add the tags for the hashtags not already tagged in this discussion		
+		// Now add the tags for the hashtags not already tagged in this discussion
 		$TagModel = new TagModel;
 		$FormTags = implode(',', $Hashtagarray);
 		$Types = array();
 		TagModel::instance()->saveDiscussion($Discussion->DiscussionID, $FormTags, $Types, $Discussion->CategoryID);
-		
+
 	}
-	///////////////////////////////////////	
+	///////////////////////////////////////
 	//This hook handles the saving of the initial discussion body (but not comments).
 	public function TaggingPlugin_SaveDiscussion_handler($Sender,$Args) {
 		$Debug = false;
@@ -607,7 +607,7 @@ class HashtagPlugin extends Gdn_Plugin {
 		$Tags = val('Tags', $FormPostValues, '');
 		$Name = val('Name', $FormPostValues, '');
 		$Body = val('Body', $FormPostValues, '');
-		
+
 		if ($Debug) {
 			//echo "<br>DiscussionID:".$DiscussionID.'<br>';
 			//echo "<br>CommentID:".$CommentID.'<br>';
@@ -623,7 +623,7 @@ class HashtagPlugin extends Gdn_Plugin {
 			$this->Showdata($FormPostValues,'---FormPostValues---','',0,' ',true);
 			//die(0);
 		}
-		
+
 		$SearchBody = c('Plugins.Hashtag.SearchBody',FALSE);
 		if (!$SearchBody) {									//Automatic Hashtags only set on the discussion title?
 			if ($CommentID) return;							//Then if this is a comment there is nothing more to do
@@ -643,11 +643,11 @@ class HashtagPlugin extends Gdn_Plugin {
 		$Line = "<br>".str_repeat(".",$Nest*4)."<B>(".($Nest).") ".$Message."</B>";
 		if ($Echo) echo $Line;
 		else Gdn::controller()->informMessage($Line);
-		
+
 		$Nest +=1;
 		if ($Nest > 20) {
 			echo wrap('****Nesting Truncated****','h1');
-			return;	
+			return;
 		}
 		if ($Message == 'DUMP') echo '<br> Type:'.gettype($Data).'<br>';//var_dump($Data);
 		if  (is_object($Data) || is_array($Data)) {
@@ -667,7 +667,7 @@ class HashtagPlugin extends Gdn_Plugin {
 				}
 			}
 		} else {
-			if ($Echo) 
+			if ($Echo)
 				echo wrap('"'.$Data.'"','b');
 			else Gdn::controller()->informMessage($Data,'DoNotDismiss');
 			//var_dump($Data);

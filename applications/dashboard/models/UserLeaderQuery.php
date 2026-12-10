@@ -72,9 +72,5 @@ class UserLeaderQuery implements \JsonSerializable
         $this->excludedRoleIDs = $excludedRoleIDs;
         $this->leaderboardType = $leaderboardType ?? UserLeaderService::LEADERBOARD_TYPE_REPUTATION;
         $this->siteSectionID = $siteSectionID;
-        $aiSuggestionsUserID = AiSuggestionSourceService::aiSuggestionConfigs()["userID"] ?? null;
-        if (!empty($aiSuggestionsUserID)) {
-            $this->excludedUserIDs[] = $aiSuggestionsUserID;
-        }
     }
 }

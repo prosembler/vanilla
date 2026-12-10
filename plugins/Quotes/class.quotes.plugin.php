@@ -30,6 +30,8 @@ class QuotesPlugin extends Gdn_Plugin
     /** @var DiscussionModel  */
     private $discussionModel;
 
+    protected $ValidateUsernameRegex;
+
     /**
      * Set some properties we always need.
      */

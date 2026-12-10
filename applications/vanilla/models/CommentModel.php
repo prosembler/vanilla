@@ -160,7 +160,7 @@ class CommentModel extends Gdn_Model implements
      *
      * @param Gdn_Validation $validation The validation dependency.
      */
-    public function __construct(Gdn_Validation $validation = null)
+    public function __construct(?Gdn_Validation $validation = null)
     {
         parent::__construct("Comment", $validation);
 
@@ -836,7 +836,6 @@ class CommentModel extends Gdn_Model implements
                 "Attachments associated with this comment. Requires the 'Garden.Staff.Allow' permission.",
             "reportMeta?" => \Vanilla\Forum\Models\CommunityManagement\ReportModel::reportMetaSchema(),
             "countReports:i?",
-            "suggestion?" => AiSuggestionSourceService::getSuggestionSchema(),
             ModelUtils::SORT_TRENDING . ":f?",
             ModelUtils::SORT_TRENDING . "Debug:o?",
         ]);
@@ -936,7 +935,7 @@ class CommentModel extends Gdn_Model implements
      * @param array|null $parentRecordType
      * @return string
      */
-    public function getParentRecordField(string $functionName, array $parentRecordType = null): string
+    public function getParentRecordField(string $functionName, ?array $parentRecordType = null): string
     {
         $name = [];
         if (!isset($parentRecordType)) {
@@ -959,7 +958,7 @@ class CommentModel extends Gdn_Model implements
      * @param array|null $parentRecordTypes
      * @return void
      */
-    public function addParentRecordTable(Gdn_SQLDriver &$query, array $parentRecordTypes = null): void
+    public function addParentRecordTable(Gdn_SQLDriver &$query, ?array $parentRecordTypes = null): void
     {
         if (!isset($parentRecordTypes)) {
             $parentRecordTypes = $this->getParentRecordTypes();

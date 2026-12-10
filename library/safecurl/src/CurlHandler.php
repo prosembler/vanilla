@@ -65,7 +65,7 @@ class CurlHandler
      * @param int|null $option
      * @return mixed
      */
-    public function getInfo(int $option = null) {
+    public function getInfo(?int $option = null) {
         return curl_getinfo($this->curlResource, $option);
     }
 

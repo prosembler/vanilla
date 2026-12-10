@@ -39,6 +39,7 @@ class Gdn_Upload extends Gdn_Pluggable
     private $eventManager;
 
     private StorageService $storageService;
+    public string $Exception;
 
     /**
      * Class constructor.

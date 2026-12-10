@@ -32,7 +32,7 @@ class CategorySiteTotalProvider implements
     /**
      * @inheritdoc
      */
-    public function calculateSiteTotalCount(SiteSectionInterface $siteSection = null): int
+    public function calculateSiteTotalCount(?SiteSectionInterface $siteSection = null): int
     {
         $rootCategoryID = $siteSection === null ? \CategoryModel::ROOT_ID : $siteSection->getCategoryID();
         // Use collection not filter by permissions.

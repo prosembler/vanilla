@@ -9,7 +9,7 @@
 /**
  * Info about a user ban.
  */
-class UserBanModule extends GDN_Module
+class UserBanModule extends Gdn_Module
 {
     /** @var int The ban(s) to exclude from the reasons. */
     public $ExcludeBans = 0;

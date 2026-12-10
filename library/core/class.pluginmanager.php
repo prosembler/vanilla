@@ -989,7 +989,7 @@ class Gdn_PluginManager extends Gdn_Pluggable implements ContainerInterface
         eval($PluginInfoString);
 
         // Define the folder name and assign the class name for the newly added item.
-        $var = !empty(${$VariableName}) ? ${$VariableName} : null;
+        $var = !empty(${$VariableName}) ? ${$VariableName} : null; // @phpstan-ignore variable.undefined
         if (is_array($var) && !array_key_exists("Name", $var)) {
             reset($var);
             $name = key($var);

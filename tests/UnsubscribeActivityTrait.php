@@ -29,6 +29,9 @@ trait UnsubscribeActivityTrait
     /** @var UserNotificationPreferencesModel */
     protected $userNotificationPreferencesModel;
 
+    protected $config;
+    protected $activityService;
+
     /**
      * Initialize the required classes for the UnsubscribeActivityTrait.
      *

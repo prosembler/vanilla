@@ -31,8 +31,8 @@ trait DiscussionsWidgetSchemaTrait
      */
     public static function optionsSchema(
         string $fieldName = "discussionOptions",
-        array $allowedProperties = null,
-        string $placeholder = null
+        ?array $allowedProperties = null,
+        ?string $placeholder = null
     ): Schema {
         $schema = Schema::parse([
             "excerpt:?" => Schema::parse([
@@ -62,7 +62,7 @@ trait DiscussionsWidgetSchemaTrait
      * @param string|null $description
      * @return Schema
      */
-    public static function metasSchema(string $description = null): Schema
+    public static function metasSchema(?string $description = null): Schema
     {
         $schema = Schema::parse([
             "asIcons:b?" => [

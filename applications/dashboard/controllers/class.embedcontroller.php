@@ -17,6 +17,8 @@ class EmbedController extends DashboardController
     /** @var array Models to include. */
     public $Uses = ["Database", "Form"];
 
+    public $Form;
+
     /**
      * Default method.
      */

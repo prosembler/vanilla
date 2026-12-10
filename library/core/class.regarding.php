@@ -190,56 +190,6 @@ class Gdn_Regarding extends Gdn_Pluggable
         return $this->EventArguments;
     }
 
-    /*
-     * Event system: Hook into core events
-     */
-
-    // Cache regarding data for displayed comments
-    //   public function discussionController_BeforeDiscussionRender_Handler($Sender) {
-    //      if (getValue('RegardingCache', $Sender, NULL) != NULL) return;
-    //
-    //      $Comments = $Sender->data('Comments');
-    //      $CommentIDList = array();
-    //      if ($Comments && $Comments instanceof Gdn_DataSet) {
-    //         $Comments->dataSeek(-1);
-    //         while ($Comment = $Comments->nextRow()) {
-    //            if (!isset($Comment->CommentID) || !is_numeric($Comment->CommentID))
-    //               continue;
-    //            $CommentIDList[] = $Comment->CommentID;
-    //         }
-    //      }
-    //      $this->cacheRegarding($Sender, 'discussion', $Sender->Discussion->DiscussionID, 'comment', $CommentIDList);
-    //   }
-
-    /**
-     *
-     *
-     * @param $sender
-     * @param $parentType
-     * @param $parentID
-     * @param $foreignType
-     * @param $foreignIDs
-     */
-    protected function cacheRegarding($sender, $parentType, $parentID, $foreignType, $foreignIDs)
-    {
-        $sender->RegardingCache = [];
-        $childRegardingData = $this->regardingModel()->getAll($foreignType, $foreignIDs);
-        $parentRegardingData = $this->regardingModel()->get($parentType, $parentID);
-
-        /*
-              $MediaArray = array();
-              if ($MediaData !== FALSE) {
-                 $MediaData->dataSeek(-1);
-                 while ($Media = $MediaData->nextRow()) {
-                    $MediaArray[$Media->ForeignTable.'/'.$Media->ForeignID][] = $Media;
-                    $this->MediaCacheById[GetValue('MediaID',$Media)] = $Media;
-                 }
-              }
-        */
-
-        $this->RegardingCache = [];
-    }
-
     /**
      * @param DiscussionController $sender
      */

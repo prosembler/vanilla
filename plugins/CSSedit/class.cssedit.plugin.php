@@ -2,6 +2,11 @@
 
 class CSSeditPlugin extends Gdn_Plugin {
 
+    protected $sourcePath;
+    protected $cachePath;
+    protected $sourceDir;
+    protected $cacheDir;
+
     public function __construct() {
         parent::__construct();
         $this->sourcePath = '/CSSedit/source/';

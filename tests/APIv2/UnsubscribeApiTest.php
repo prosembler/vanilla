@@ -33,7 +33,8 @@ class UnsubscribeApiTest extends AbstractAPIv2Test
     protected $userNotificationPreferencesModel;
 
     /** @var ConfigurationInterface */
-    private $config;
+    protected $config;
+    protected $baseUrl;
 
     /**
      * @inheritdoc

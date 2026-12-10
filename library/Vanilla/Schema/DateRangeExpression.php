@@ -86,7 +86,7 @@ class DateRangeExpression extends RangeExpression
                 case "=":
                     // This is an edge case where testing equality to a whole date actually needs to turn into a range.
                     $to = $result->modify("+1 day")->modify("-1 second");
-                    $result = new static(">=", $result, "<=", $to);
+                    $result = new static(">=", $result, "<=", $to); // @phpstan-ignore new.static
                     break;
             }
         }

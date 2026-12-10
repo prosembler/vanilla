@@ -132,7 +132,7 @@ EOT;
                 }
             }
             if ($validation->isValid()) {
-                return new static("=", array_values($expr));
+                return new static("=", array_values($expr)); // @phpstan-ignore new.static
             }
         } elseif (preg_match(self::REGEX_SINGLE_VALUE, $expr, $m)) {
             // This is a single value expression (ex. '>=10', '<1000')
@@ -380,7 +380,7 @@ EOT;
         if ($params[0] === "=" && ($params[1] ?? null) instanceof RangeExpression) {
             $r = $params[1];
         } else {
-            $r = new static(...$params);
+            $r = new static(...$params); // @phpstan-ignore new.static
         }
         if ($expr) {
             $r->originalString = $expr;

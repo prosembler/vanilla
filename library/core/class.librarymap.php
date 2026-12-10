@@ -113,7 +113,8 @@ class Gdn_LibraryMap
         }
 
         if (!array_key_exists($cacheName, self::$Caches)) {
-            return self::prepareCache($cacheName);
+            self::prepareCache($cacheName);
+            return;
         }
 
         $useCache = Gdn::cache()->type() == Gdn_Cache::CACHE_TYPE_MEMORY && Gdn::cache()->activeEnabled();

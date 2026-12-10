@@ -2516,7 +2516,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
      * @param int|null $userID
      * @return void
      */
-    public function delete_reactions(int $id, int $userID = null): void
+    public function delete_reactions(int $id, ?int $userID = null): void
     {
         $this->permission("Garden.SignIn.Allow");
 

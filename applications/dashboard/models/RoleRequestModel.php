@@ -349,7 +349,7 @@ class RoleRequestModel extends PipelineModel implements FragmentFetcherInterface
      * @param int|null $userID A user to filter to. Pass **null** for the current user.
      * @return callable
      */
-    public function fetchFragmentsFunction(string $type, int $userID = null): callable
+    public function fetchFragmentsFunction(string $type, ?int $userID = null): callable
     {
         return function (array $roleIDs) use ($type, $userID): array {
             return $this->fetchFragments($roleIDs, [

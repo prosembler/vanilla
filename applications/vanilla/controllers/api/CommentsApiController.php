@@ -1146,7 +1146,7 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
      * @throws NotFoundException
      * @throws PermissionException
      */
-    public function delete_reactions(int $id, int $userID = null): void
+    public function delete_reactions(int $id, ?int $userID = null): void
     {
         $this->permission("Garden.SignIn.Allow");
 

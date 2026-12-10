@@ -32,8 +32,6 @@ class FeatureService
         $this->addFeatureFlagFeature("Custom Knowledge Base Pages", "customLayout.knowledgeBase");
         $this->addFeatureFlagFeature("Custom Post Pages", "customLayout.post");
         $this->addFeatureFlagFeature("Custom Event Pages", "customLayout.event");
-        $this->addFeature(AutomationRulesFeature::class);
-        $this->addFeature(InterestsAndSuggestedContentFeature::class);
     }
 
     public function addFeature(Feature|string $feature): void

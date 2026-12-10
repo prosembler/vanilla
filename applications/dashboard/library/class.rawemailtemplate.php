@@ -19,6 +19,9 @@ class RawEmailTemplate extends Gdn_Pluggable implements Gdn_IEmailTemplate
      */
     const PLAINTEXT_START = "<!-- //TEXT VERSION FOLLOWS//";
 
+    public $message;
+    public $plaintext;
+
     /**
      * @return bool Whether to render in plaintext.
      */

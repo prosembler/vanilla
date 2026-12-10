@@ -22,7 +22,7 @@ class DiscussionSiteTotalProvider implements
      * @param SiteSectionInterface|null $siteSection
      * @return int
      */
-    public function calculateSiteTotalCount(SiteSectionInterface $siteSection = null): int
+    public function calculateSiteTotalCount(?SiteSectionInterface $siteSection = null): int
     {
         $rootCategoryID = $siteSection === null ? \CategoryModel::ROOT_ID : $siteSection->getCategoryID();
         $category = \CategoryModel::categories($rootCategoryID) ?: [];

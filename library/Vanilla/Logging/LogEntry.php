@@ -1,6 +1,4 @@
 <?php
-/**
- */
 
 namespace Vanilla\Logging;
 
@@ -57,7 +55,7 @@ class LogEntry
     ): self {
         $context[Logger::FIELD_EVENT] = $event;
         $context[Logger::FIELD_CHANNEL] = $channel;
-        return new static($level, $message, $context);
+        return new static($level, $message, $context); // @phpstan-ignore new.static
     }
 
     /**
@@ -78,7 +76,7 @@ class LogEntry
      */
     public function withLevel(string $level): self
     {
-        return new static($level, $this->getMessage(), $this->getContext());
+        return new static($level, $this->getMessage(), $this->getContext()); // @phpstan-ignore new.static
     }
 
     /**
@@ -99,7 +97,7 @@ class LogEntry
      */
     public function withMessage(string $message): self
     {
-        return new static($this->getLevel(), $message, $this->getContext());
+        return new static($this->getLevel(), $message, $this->getContext()); // @phpstan-ignore new.static
     }
 
     /**
@@ -120,7 +118,7 @@ class LogEntry
      */
     public function withContext(array $context): self
     {
-        return new static($this->getLevel(), $this->getMessage(), $context);
+        return new static($this->getLevel(), $this->getMessage(), $context); // @phpstan-ignore new.static
     }
 
     /**

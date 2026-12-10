@@ -13,6 +13,8 @@
  */
 class ImportController extends DashboardController
 {
+    public $Form;
+
     /**
      * Runs before every call to this controller.
      */

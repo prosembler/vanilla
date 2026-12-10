@@ -239,7 +239,7 @@ class UsersApiController extends AbstractApiController
      * @param bool $throw Whether to throw an exception if the user does not have the specified permission(s).
      * @return int
      */
-    public function checkUserPermissionMode(string $permissionToCheck = null, bool $throw = true): int
+    public function checkUserPermissionMode(?string $permissionToCheck = null, bool $throw = true): int
     {
         $session = $this->getSession();
         $showFullSchema = self::BASIC_USER_VIEW_PERMISSIONS;
@@ -1146,7 +1146,7 @@ class UsersApiController extends AbstractApiController
      * @param RequestInterface|null $request
      * @return array
      */
-    public function post_photo($id = null, array $body = [], RequestInterface $request = null)
+    public function post_photo($id = null, array $body = [], ?RequestInterface $request = null)
     {
         $this->permission("Garden.SignIn.Allow");
 

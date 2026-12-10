@@ -11,6 +11,8 @@ use Vanilla\Search\SearchService;
  */
 trait CommunitySearchSchemaTrait
 {
+    public mixed $searchSchema;
+
     /**
      * Get a generic search schema.
      *

@@ -51,6 +51,12 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
 
     private bool $welcomeEmailDebug = false;
 
+    protected \Vanilla\Dashboard\Models\UserNotificationPreferencesModel $userNotificationPreferencesModel;
+    private bool $Leaving;
+    private array $GenderOptions;
+    /** @var int|mixed */
+    private mixed $InvitationCode;
+
     /**
      * Setup error message & override MasterView for popups.
      *
@@ -1683,7 +1689,7 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
             $this->Form->setValue("RememberMe", true);
         }
 
-        return $this->render();
+        $this->render();
     }
 
     /**

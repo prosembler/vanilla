@@ -100,7 +100,7 @@ class CategoryCollection
      * @param Gdn_SQLDriver|null $sql The database layer dependency.
      * @param Gdn_Cache|null $cache The cache layer dependency.
      */
-    public function __construct(Gdn_SQLDriver $sql = null, Gdn_Cache $cache = null)
+    public function __construct(?Gdn_SQLDriver $sql = null, ?Gdn_Cache $cache = null)
     {
         $this->absoluteLimit = c("Vanilla.Categories.QueryLimit", 300);
 

@@ -6,7 +6,6 @@
 namespace Vanilla\Formatting\Html\Processor;
 
 use Symfony\Component\CssSelector\CssSelectorConverter;
-use Vanilla\Formatting\Html\HtmlDocument;
 
 /**
  * Trait containing values for a
@@ -33,6 +32,11 @@ trait HtmlProcessorTrait
         }
         //Return the array of attribute data
         return array_unique($attrData);
+    }
+
+    public function getDom(): ?\DOMDocument
+    {
+        return null;
     }
 
     /**

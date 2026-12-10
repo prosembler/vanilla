@@ -24,6 +24,7 @@ class DiscussionListModule extends BaseDiscussionWidgetModule
 
     /** @var bool */
     private $isMainContent = false;
+    private $discussionsApi;
 
     /**
      * @inheritdoc

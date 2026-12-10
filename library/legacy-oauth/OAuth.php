@@ -12,8 +12,12 @@ if (!class_exists('OAuthException', false)) {
 class OAuthConsumer {
   public $key;
   public $secret;
+    /**
+     * @var mixed|null
+     */
+    private mixed $callback_url;
 
-  function __construct($key, $secret, $callback_url=NULL) {
+    function __construct($key, $secret, $callback_url=NULL) {
     $this->key = $key;
     $this->secret = $secret;
     $this->callback_url = $callback_url;

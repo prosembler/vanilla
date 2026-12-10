@@ -958,43 +958,6 @@ SQL;
     }
 
     /**
-     * A helper function for escaping sql identifiers.
-     *
-     * @param string $sql The sql containing identifiers to escape in a different language.
-     *   All identifiers requiring escaping should be enclosed in back ticks (`).
-     * @return string[] All of the tokens in the sql. The tokens that require escaping will still have back ticks.
-     */
-    protected function _getIdentifierTokens($sql)
-    {
-        $tokens = preg_split("/`/", $sql, -1, PREG_SPLIT_DELIM_CAPTURE);
-        $result = [];
-
-        $inIdent = false;
-        $currentToken = "";
-        for ($i = 0; $i < count($tokens); $i++) {
-            $token = $tokens[$i];
-            $result .= $token;
-            if ($token == "`") {
-                if ($inIdent && $i < count($tokens) - 1 && $tokens[$i + 1] == "`") {
-                    // This is an escaped back tick.
-                    $i++; // skip next token
-                } elseif ($inIdent) {
-                    $result[] = $currentToken;
-                    $currentToken = $currentToken;
-                    $inIdent = false;
-                } else {
-                    $inIdent = true;
-                }
-            } elseif (!$inIdent) {
-                $result[] = $currentToken;
-                $currentToken = "";
-            }
-        }
-
-        return $result;
-    }
-
-    /**
      * Returns the total number of records in the specified table.
      *
      * @param string $table The table from which to count rows of data.
@@ -1014,30 +977,6 @@ SQL;
         $this->select("*", "count", "RowCount"); // count * slow on innodb
         $sql = $this->getSelect();
         $result = $this->query($sql);
-
-        $countData = $result->firstRow();
-        return $countData->RowCount;
-    }
-
-    /**
-     * Returns the total number of records in the specified table.
-     *
-     * @param string $table The table from which to count rows of data.
-     * @param mixed $like Adds to the $this->_Wheres collection using $this->like();
-     */
-    public function getCountLike($table = "", $like = false)
-    {
-        if ($table != "") {
-            $this->mapAliases($table);
-            $this->from($table);
-        }
-
-        if ($like !== false) {
-            $this->like($like);
-        }
-
-        $this->select("*", "count", "RowCount");
-        $result = $this->query($this->getSelect());
 
         $countData = $result->firstRow();
         return $countData->RowCount;
@@ -1224,11 +1163,11 @@ SQL;
             $sql .= "\ngroup by ";
 
             // special consideration for table aliases
-            if (count($this->_AliasMap) > 0 && $this->Database->DatabasePrefix) {
-                $sql .= implode(", ", $this->_filterTableAliases($this->_GroupBys));
-            } else {
+            //if (count($this->_AliasMap) > 0 && $this->Database->DatabasePrefix) {
+            //    $sql .= implode(", ", $this->_filterTableAliases($this->_GroupBys));
+            //} else {
                 $sql .= implode(", ", $this->_GroupBys);
-            }
+            //}
         }
 
         if (count($this->_Havings) > 0) {
@@ -1516,14 +1455,6 @@ SQL;
             $this->set("DateUpdated", CurrentTimeStamp::getMySQL())->set("UpdateUserID", $userID);
         }
         return $this;
-    }
-
-    /**
-     * Returns the last identity to be inserted into the database at $this->_Connection.
-     */
-    public function identity()
-    {
-        return $this->connection()->lastInsertId();
     }
 
     /**
@@ -2123,7 +2054,7 @@ SQL;
                 $part = $functionArray[$i];
                 if (substr($part, 1) == "[") {
                     // Translate the part of the function call.
-                    $part = $this->_fieldExpr(substr($part, 1, strlen($part) - 2), $name);
+                    //$part = $this->_fieldExpr(substr($part, 1, strlen($part) - 2), $name);
                     $functionArray[$i] = $part;
                 }
             }

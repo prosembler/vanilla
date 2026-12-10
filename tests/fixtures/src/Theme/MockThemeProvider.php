@@ -93,7 +93,7 @@ class MockThemeProvider implements ThemeProviderInterface, ThemeProviderWriteInt
     /**
      * @inheritdoc
      */
-    public function setPreviewTheme($themeID, int $revisionID = null): Theme
+    public function setPreviewTheme($themeID, ?int $revisionID = null): Theme
     {
         $theme = $this->getTheme($themeID);
         $this->serviceHelper->setSessionPreviewTheme($theme);

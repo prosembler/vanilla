@@ -40,6 +40,7 @@ class VanillaSettingsController extends Gdn_Controller
 
     /** @var array An array of category records. */
     public $OtherCategories;
+    public array $RoleArray;
 
     public function __construct(private PostTypeModel $postTypeModel)
     {
@@ -911,7 +912,7 @@ class VanillaSettingsController extends Gdn_Controller
         $this->Category = (object) $this->Category;
         $this->Category->CustomPermissions = $this->Category->CategoryID == $this->Category->PermissionCategoryID;
 
-        $displayAsOptions = categoryModel::getDisplayAsOptions();
+        $displayAsOptions = CategoryModel::getDisplayAsOptions();
 
         // Restrict "Display As" types based on parent.
         $parentCategory = $this->CategoryModel->getID($this->Category->ParentCategoryID);

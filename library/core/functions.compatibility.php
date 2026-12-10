@@ -62,19 +62,6 @@ if (!function_exists("getallheaders")) {
     }
 }
 
-/**
- * Allow gzopen64 to be a fallback for gzopen. Workaround for a PHP bug.
- *
- * @see http://php.net/manual/en/function.gzopen.php
- * @return mixed File pointer or false.
- */
-if (!function_exists("gzopen") && function_exists("gzopen64")) {
-    function gzopen($filename, $mode, $use_include_path = 0)
-    {
-        return gzopen64($filename, $mode, $use_include_path);
-    }
-}
-
 if (!function_exists("http_build_url")) {
     /**
      * Takes an associative array in the layout of parse_url, and constructs a URL from it.
@@ -330,7 +317,7 @@ function setvalr($key, &$collection, $value = null)
                 $selection = &$selection[$subSelector];
             } elseif (is_object($selection)) {
                 if (!isset($selection->$subSelector)) {
-                    $selection->$subSelector = new stdClass();
+                    @$selection->$subSelector = new stdClass();
                 }
                 $selection = &$selection->$subSelector;
             } else {

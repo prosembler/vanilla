@@ -50,6 +50,8 @@ class ProxyRequest
 
     protected $Options;
 
+    private bool $Loud;
+
     /**
      * Set up ProxyRequest.
      *

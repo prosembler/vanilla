@@ -13,6 +13,10 @@ class ConditionModule extends Gdn_Module
 
     /** @var string  */
     public $Prefix = "Cond";
+    public $Types;
+    public $Roles;
+    public $Permissions;
+    public $Form;
 
     /**
      *

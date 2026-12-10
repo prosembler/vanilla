@@ -8,8 +8,6 @@ namespace Vanilla\Scheduler;
 use Garden\Web\Data;
 use Vanilla\Scheduler\Job\JobExecutionProgress;
 use Vanilla\Scheduler\Job\JobExecutionStatus;
-use Vanilla\Scheduler\TrackingSlipInterface;
-use Vanilla\Web\JsonView;
 
 /**
  * Class for representing the result of a bulk action.
@@ -170,7 +168,7 @@ final class LongRunnerResult implements \JsonSerializable
      * @param int|string $failedID The ID of the record.
      * @param \Exception|null $exception Optionally an exception about why the record failed.
      */
-    private function addFailedResult($failedID, \Exception $exception = null)
+    private function addFailedResult($failedID, ?\Exception $exception = null)
     {
         $this->failedIDs[] = $failedID;
 

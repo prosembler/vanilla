@@ -13,7 +13,6 @@ use Vanilla\Utility\ArrayUtils;
 use Vanilla\Web\HttpStrictTransportSecurityModel as HstsModel;
 use Vanilla\Theme\FsThemeProvider;
 use Vanilla\Widgets\LegacyWidgetService;
-use Vanilla\Dashboard\Controllers\Api\ChurnExportApiController;
 use Psr\Log\LoggerInterface;
 use Psr\Log\LogLevel;
 use Garden\Web\Exception\ClientException;
@@ -54,6 +53,24 @@ class SettingsController extends DashboardController
 
     /** @var LocaleModel */
     private LocaleModel $localeModel;
+
+    private string $Filter;
+    private array $AvailableApplications;
+    private array $EnabledApplications;
+    private Gdn_DataSet $ActiveUserData;
+    private array $EnabledPlugins;
+    private array $AvailablePlugins;
+    private mixed $RoleData;
+    /** @var array|Gdn_Configuration|mixed */
+    private mixed $ExistingRoleInvitations;
+    /** @var Gdn_Configuration|mixed */
+    private mixed $InviteExpiration;
+    /** @var Gdn_Configuration|mixed */
+    private mixed $InviteTarget;
+    /** @var array|string[] */
+    private array $RegistrationMethods;
+    private array $InvitationOptions;
+    private array $InviteExpirationOptions;
 
     /**
      * SettingsController constructor.
@@ -822,19 +839,6 @@ class SettingsController extends DashboardController
             Gdn::session()
                 ->getPermissions()
                 ->has("Garden.Exports.Manage") && !Gdn::session()->isSpoofedInUser();
-
-        try {
-            $churnExportController = \Gdn::getContainer()->get(ChurnExportApiController::class);
-            $exportAvailable = $churnExportController->get_exportAvailable();
-            if ($exportAvailable["exportAvailable"]) {
-                $exportStatus = $exportAvailable["exportStatus"] ?? "Pending";
-                $configurationModel->Data["exportAvailableForDownload"] = $exportStatus === "completed";
-                $configurationModel->Data["exportExpirationDate"] = $exportAvailable["exportExpiry"] ?? null;
-            }
-        } catch (ClientException $e) {
-            $logger = Gdn::getContainer()->get(LoggerInterface::class);
-            $logger->log(LogLevel::INFO, $e->getMessage());
-        }
 
         // If seeing the form for the first time...
         if ($this->Form->authenticatedPostBack() === false) {
@@ -1813,7 +1817,7 @@ class SettingsController extends DashboardController
                 }
 
                 saveToConfig($configSaveData);
-                $this->fireEvent["AfterSaveThemeOptions"];
+                //$this->fireEvent("AfterSaveThemeOptions");
 
                 $this->informMessage(t("Your changes have been saved."));
             }

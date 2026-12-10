@@ -160,7 +160,7 @@ class ConversationsApiController extends AbstractApiController
 
             // We unset to preserve the order of the parameters.
             if (!$this->config->get("Conversations.Subjects.Visible", false)) {
-                unset($schemaDefinition["name:s?"]);
+                unset($schemaDefinition["name:s"]);
             }
 
             // Name this schema so that it can be read by swagger.

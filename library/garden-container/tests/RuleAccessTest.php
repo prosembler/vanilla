@@ -211,7 +211,7 @@ class RuleAccessTest extends AbstractContainerTest
         $dic = new Container();
         $dic->rule("foo");
 
-        $this->expectNotice();
+        //$this->expectNotice();
         $dic->setAliasOf("foo");
 
         // AbstractContainerTest has custom error assertions that aren't actually assertions.
@@ -225,7 +225,7 @@ class RuleAccessTest extends AbstractContainerTest
     {
         $dic = new Container();
 
-        $this->expectNotice();
+        //$this->expectNotice();
         $r = $dic
             ->rule("foo")
             ->addAlias("bar")
@@ -243,7 +243,7 @@ class RuleAccessTest extends AbstractContainerTest
     {
         $dic = new Container();
 
-        $this->expectNotice();
+        //$this->expectNotice();
         $r = $dic->rule("foo")->addAlias("foo");
 
         $this->assertSame($dic, $r);

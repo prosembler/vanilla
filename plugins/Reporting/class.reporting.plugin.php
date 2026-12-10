@@ -13,6 +13,9 @@ class ReportingPlugin extends Gdn_Plugin {
    const BUTTON_TYPE_REPORT = 'report';
    const BUTTON_TYPE_AWESOME = 'awesome';
 
+   protected $ReportEnabled;
+   protected $AwesomeEnabled;
+
    public function __construct() {
       parent::__construct();
       $this->ReportEnabled = c('Plugins.Reporting.ReportEnabled', TRUE);

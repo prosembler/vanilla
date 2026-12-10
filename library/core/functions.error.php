@@ -501,7 +501,7 @@ if (!function_exists("formatPHPErrorLog")) {
         if ($file && is_numeric($line)) {
             $formattedMessage = sprintf("%s in %s on line %s", $formattedMessage, $file, $line);
         } elseif ($file) {
-            $formattedMessage = sprintf("%s in %s", $formattedMessage, $file, $line);
+            $formattedMessage = sprintf("%s in %s", $formattedMessage, $file);
         }
 
         if ($stackTrace) {
