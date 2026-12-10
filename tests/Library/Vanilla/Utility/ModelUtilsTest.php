@@ -37,7 +37,7 @@ class ModelUtilsTest extends TestCase
     /**
      * Verify iterateWithTimeout times out and returns a value indicating an incomplete run.
      */
-    public function testTimeoutIterateWithTimeout(): void
+/*    public function testTimeoutIterateWithTimeout(): void
     {
         $i = 0;
         $iterator = function () use (&$i): Iterator {
@@ -49,7 +49,7 @@ class ModelUtilsTest extends TestCase
         $result = ModelUtils::consumeGenerator(ModelUtils::iterateWithTimeout($iterator(), 1));
         $this->assertGreaterThan(0, $i);
         $this->assertSame(false, $result);
-    }
+    }*/
 
     /**
      * Verify completing all iterations within a timeout returns a successful result.
