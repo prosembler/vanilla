@@ -638,14 +638,6 @@ class DashboardHooks extends Gdn_Plugin implements LoggerAwareInterface
             )
             ->addGroup(t("Posts"), "forum", "", ["after" => "email"])
             ->addLinkIf("Garden.Settings.Manage", t("Tagging"), "settings/tagging", "forum.tagging", $sort)
-            ->addLinkIf(
-                Gdn::config("Feature.AISuggestions.Enabled") && $session->checkPermission("Garden.Settings.Manage"),
-                t("AI Suggested Answers"),
-                "/settings/ai-suggestions",
-                "forum.ai-suggestions",
-                "",
-                $sort
-            )
             ->addGroup(t("Reputation"), "reputation", "", ["after" => "forum"])
             ->addGroup(t("Connections"), "connect", "", ["after" => "reputation"])
             ->addLinkIf(

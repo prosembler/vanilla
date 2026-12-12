@@ -993,21 +993,6 @@ class SettingsController extends DashboardController
     }
 
     /**
-     * Manage AI Suggested Answers settings
-     */
-    public function aiSuggestions()
-    {
-        $this->permission("Garden.Settings.Manage");
-        $this->setHighlightRoute("settings/ai-suggestions");
-        $this->title(t("AI Suggested Answers"));
-        if (Gdn::config("Feature.AISuggestions.Enabled")) {
-            $this->render("ai-suggestions");
-        } else {
-            $this->renderException(notFoundException());
-        }
-    }
-
-    /**
      * Manage Interests and Suggested Content settings
      */
     public function interests()

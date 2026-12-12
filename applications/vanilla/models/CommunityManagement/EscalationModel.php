@@ -14,7 +14,6 @@ use Garden\Schema\ValidationException;
 use Garden\Web\Exception\NotFoundException;
 use Garden\Web\Exception\ServerException;
 use Gdn;
-use Gdn_SQLDriver;
 use PermissionNotificationGenerator;
 use Ramsey\Uuid\Uuid;
 use UserModel;

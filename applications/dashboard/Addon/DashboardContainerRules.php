@@ -22,7 +22,6 @@ use Vanilla\Analytics\PageViewEventProvider;
 use Vanilla\Analytics\SearchAllEventProvider;
 use Vanilla\Analytics\SearchPlacesEventProvider;
 use Vanilla\Dashboard\Activity\ActivityCommentActivity;
-use Vanilla\Dashboard\Activity\AiSuggestionsActivity;
 use Vanilla\Dashboard\Activity\ApplicantActivity;
 use Vanilla\Dashboard\Activity\BookmarkCommentActivity;
 use Vanilla\Dashboard\Activity\CategoryCommentActivity;
@@ -46,7 +45,6 @@ use Vanilla\Dashboard\Controllers\Pages\DeveloperProfilesPageController;
 use Vanilla\Dashboard\Controllers\Pages\HomePageController;
 use Vanilla\Dashboard\Events\AccessDeniedEvent;
 use Vanilla\Dashboard\Events\AddonToggledEvent;
-use Vanilla\Dashboard\Events\AiSuggestionAccessEvent;
 use Vanilla\Dashboard\Events\ConfigurationChangeEvent;
 use Vanilla\Dashboard\Events\DashboardAccessEvent;
 use Vanilla\Dashboard\Events\DashboardApiAccessEvent;
@@ -138,7 +136,6 @@ class DashboardContainerRules extends AddonContainerRules
             ->addCall("registerActivity", [CategoryCommentActivity::class])
             ->addCall("registerActivity", [ParticipateCommentActivity::class])
             ->addCall("registerActivity", [EmailDigestActivity::class])
-            ->addCall("registerActivity", [AiSuggestionsActivity::class])
             ->addCall("registerActivity", [EscalationActivity::class])
             ->addCall("registerActivity", [MyEscalationActivity::class])
             ->addCall("registerActivity", [ReportActivity::class]);
@@ -222,7 +219,6 @@ class DashboardContainerRules extends AddonContainerRules
                     LayoutApplyEvent::class,
                     OAuth2AuditEvent::class,
                     JsConnectAuditEvent::class,
-                    AiSuggestionAccessEvent::class,
                     SuperSpamAuditLog::class,
                     SsoStringAuditEvent::class,
                     DiscussionPostTypeChangeEvent::class,

@@ -67,7 +67,7 @@ class ProfileController extends Gdn_Controller
 
     private ActivityModel $ActivityModel;
     private $ProfileUserID;
-    private UserModel $UserModel;
+    public UserModel $UserModel;
     private array $GenderOptions;
     private bool $isOwnProfile;
     private int $InvitationsLeft;
@@ -78,6 +78,7 @@ class ProfileController extends Gdn_Controller
     private $_CurrentTab;
     private array $Roles;
     private Gdn_DataSet $RoleData;
+    public $CssClass;
 
     /**
      * Prep properties.

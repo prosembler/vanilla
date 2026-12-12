@@ -28,6 +28,8 @@ class DiscussionsMergeTest extends SiteTestCase
     use SchedulerTestTrait;
     use UsersAndRolesApiTestTrait;
 
+    protected mixed $userPreferenceModel;
+
     /**
      * Get a new model for each test.
      */

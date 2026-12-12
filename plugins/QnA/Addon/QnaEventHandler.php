@@ -15,7 +15,6 @@ use RoleModel;
 use UserModel;
 use Vanilla\Community\Events\DiscussionEvent;
 use Vanilla\Community\Events\TrackableDiscussionAnalyticsEvent;
-use Vanilla\Dashboard\Models\AiSuggestionSourceService;
 
 /**
  * Event handlers for adding zoom meeting info related to events.
@@ -27,12 +26,10 @@ class QnaEventHandler implements PsrEventHandlersInterface
      *
      * @param CommentModel $commentModel
      * @param UserModel $userModel
-     * @param AiSuggestionSourceService $aiSuggestionSourceService
      */
     public function __construct(
         private CommentModel $commentModel,
         private UserModel $userModel,
-        private AiSuggestionSourceService $aiSuggestionSourceService
     ) {
     }
 
@@ -112,17 +109,6 @@ class QnaEventHandler implements PsrEventHandlersInterface
         return $qnaPlugin->commentsApiController_patch_answer($commentsApiController, $commentID, [
             "status" => "accepted",
         ]);
-    }
-
-    /**
-     * Mark Comment as accepted answer
-     *
-     * @param Schema $schema
-     * @return Schema
-     */
-    public function aiSuggestionsApiController_normalizeComment(Schema $schema): Schema
-    {
-        return $schema->merge(Schema::parse(["qnA:s?", "dateAccepted:s?", "acceptedUserID:s?"]));
     }
 
     /**

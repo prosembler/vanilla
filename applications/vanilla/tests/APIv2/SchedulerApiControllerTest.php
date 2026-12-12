@@ -25,6 +25,10 @@ class SchedulerApiControllerTest extends AbstractAPIv2Test
     /** @var UserModel */
     protected $userModel;
 
+    protected $client;
+    protected $token;
+    protected $dispatcher;
+
     /**
      * @inheritdoc
      */

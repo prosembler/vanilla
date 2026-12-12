@@ -448,9 +448,6 @@ class Bootstrap
             ->rule(DiscussionStatusModel::class)
             ->setShared(true)
 
-            ->rule(AiSuggestionSourceService::class)
-            ->addCall("registerSuggestionSource", [new Reference(MockSuggestionModel::class)])
-
             ->rule(RecordStatusModel::class)
             ->setShared(true);
 

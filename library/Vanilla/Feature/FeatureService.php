@@ -24,7 +24,6 @@ class FeatureService
     public function __construct(private Container $container)
     {
         // Apply simple config based/core features
-        $this->addFeatureFlagFeature("AI Suggested Answers", "AISuggestions");
         $this->addConfigFeature("Email Digest", "Garden.Digest.Enabled");
         $this->addFeatureFlagFeature("Custom Home Pages", "customLayout.home");
         $this->addFeatureFlagFeature("Custom Post List Pages", "customLayout.discussionList");

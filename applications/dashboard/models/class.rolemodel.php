@@ -1088,7 +1088,7 @@ class RoleModel extends Gdn_Model implements FragmentFetcherInterface
         // Hide personal info roles
         $unformattedRoles = [];
         if (!checkPermission("Garden.PersonalInfo.View")) {
-            $unformattedRoles = array_filter($unfilteredRoles, "self::FilterPersonalInfo");
+            $unformattedRoles = array_filter($unfilteredRoles, self::FilterPersonalInfo(...));
         } else {
             $unformattedRoles = $unfilteredRoles;
         }

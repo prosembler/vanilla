@@ -240,6 +240,8 @@ class Gdn_Controller extends Gdn_Pluggable implements CacheControlConstantsInter
 
     public $Form;
     protected $BodyIdentifier;
+    public $MessagesLoaded;
+    public $EditMode;
 
     /**
      * Gdn_Controller constructor.

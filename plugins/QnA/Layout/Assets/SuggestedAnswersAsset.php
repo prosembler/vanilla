@@ -6,7 +6,6 @@
 namespace Vanilla\QnA\Layout\Assets;
 
 use Garden\Schema\Schema;
-use Vanilla\Dashboard\Models\AiSuggestionSourceService;
 use Vanilla\Http\InternalClient;
 use Vanilla\Layout\Asset\AbstractLayoutAsset;
 use Vanilla\Layout\HydrateAwareInterface;
@@ -29,15 +28,12 @@ class SuggestedAnswersAsset extends AbstractLayoutAsset implements HydrateAwareI
      *
      * @param InternalClient $internalClient
      */
-    public function __construct(InternalClient $internalClient, private AiSuggestionSourceService $aiSuggestions)
+    public function __construct(InternalClient $internalClient,)
     {
         $this->internalClient = $internalClient;
     }
     public function getProps(): ?array
     {
-        if (!$this->aiSuggestions->suggestionEnabled()) {
-            return null;
-        }
 
         $props = [
             "discussion" => $this->getHydrateParam("discussion"),

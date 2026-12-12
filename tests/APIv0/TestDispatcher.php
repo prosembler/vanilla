@@ -9,7 +9,6 @@ use Garden\Container\Container;
 use Garden\EventManager;
 use Garden\Web\ControllerDispatchedEvent;
 use Garden\Web\Data;
-use Gdn_Format;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\TestCase;
 use Vanilla\Analytics\TrackableLegacyControllerInterface;

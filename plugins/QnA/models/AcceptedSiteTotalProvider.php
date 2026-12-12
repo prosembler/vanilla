@@ -34,7 +34,7 @@ class AcceptedSiteTotalProvider implements \Vanilla\Contracts\Models\SiteSection
     /**
      * {@inheritdoc}
      */
-    public function calculateSiteTotalCount(SiteSectionInterface $siteSection = null): int
+    public function calculateSiteTotalCount(?SiteSectionInterface $siteSection = null): int
     {
         $sql = $this->database
             ->createSql()

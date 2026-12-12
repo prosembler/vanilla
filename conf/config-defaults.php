@@ -6,7 +6,7 @@ $Configuration = [];
 $Configuration["auditLog"]["enabled"] = true;
 
 // Community Management
-$Configuration["communityManagement"]["triage"]["enabled"] = true;
+$Configuration["communityManagement"]["triage"]["enabled"] = false;
 
 // Auto-enable some addons.
 //$Configuration['EnabledPlugins']['stubcontent'] = true;

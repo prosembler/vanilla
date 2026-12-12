@@ -1,5 +1,6 @@
 <?php
 use Vanilla\Dashboard\Models\RecordStatusModel;
+use Vanilla\Forum\Models\CommunityManagement\EscalationModel;
 use Vanilla\Forum\Models\PostTypeModel;
 use Vanilla\Premoderation\ApprovalPremoderator;
 
@@ -735,6 +736,8 @@ $Construct
     ->set();
 
 PostTypeModel::structure($Construct);
+
+EscalationModel::structure($Construct);
 
 // Add stub content
 include PATH_APPLICATIONS . DS . "vanilla" . DS . "settings" . DS . "stub.php";
