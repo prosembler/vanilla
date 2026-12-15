@@ -13,7 +13,7 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 # Common
 RUN apt update && apt -y upgrade
-RUN apt install -y gnupg gosu curl ca-certificates zip unzip git supervisor sqlite3 libcap2-bin libpng-dev node-corepack
+RUN apt install -y gnupg gosu curl ca-certificates zip unzip git supervisor sqlite3 libcap2-bin libpng-dev node-corepack memcached libmemcached-tools
 
 # Set user permissions
 RUN groupmod -o -g $WWWGROUP www-data
