@@ -136,9 +136,9 @@ $Configuration['Garden']['Email']['SupportName'] = 'Support';
 $Configuration['Garden']['Email']['SupportAddress'] = '';
 
 // Contact with the mothership.
-$Configuration['Garden']['UpdateCheckUrl'] = 'https://open.vanillaforums.com/addons/update';
-$Configuration['Garden']['AddonUrl'] = 'https://open.vanillaforums.com/addons';
-$Configuration['Garden']['VanillaUrl'] = 'https://open.vanillaforums.com';
+$Configuration['Garden']['UpdateCheckUrl'] = 'https://prosembler.com/vanilla/update';
+$Configuration['Garden']['AddonUrl'] = 'https://prosembler.com/vanilla/addons';
+$Configuration['Garden']['VanillaUrl'] = 'https://prosembler.com/vanilla';
 
 // File handling.
 $Configuration['Garden']['CanProcessImages'] = false;
