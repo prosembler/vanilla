@@ -141,7 +141,7 @@
         }
     },
     "scripts": {
-      "test": "vendor/bin/phpunit --no-coverage --no-extensions --colors=always",
+      "test": "ulimit -n 1024; vendor/bin/phpunit --no-coverage --no-extensions --colors=always -v",
       "build": "cd build; ../vendor/bin/phing; cd ..",
       "stan": "vendor/bin/phpstan analyse --memory-limit=1G"
     },
