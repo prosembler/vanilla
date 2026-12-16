@@ -1310,6 +1310,22 @@ if (!function_exists("now")) {
     }
 }
 
+if (!function_exists("queryPagerToOffsetLimit")) {
+    /**
+     * Wrapper for offsetLimit() to avoid calls to undefined array keys.
+     *
+     * @param array $query
+     * @return array
+     * @throws Exception
+     */
+    function queryPagerToOffsetLimit(array $query): array
+    {
+        $page = isset($query["page"]) ?: '';
+        $limit = isset($query["limit"]) ?: '';
+        return offsetLimit("p{$page}", $limit);
+    }
+}
+
 if (!function_exists("offsetLimit")) {
     /**
      * Convert various forms of querystring limit/offset, page, limit/range to database limit/offset.
