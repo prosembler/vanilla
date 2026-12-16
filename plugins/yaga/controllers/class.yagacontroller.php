@@ -216,6 +216,7 @@ class YagaController extends DashboardController
      */
     public function import()
     {
+        $this->permission("Garden.Settings.Manage");
         $this->title(Gdn::translate("Yaga.Import"));
         $this->setData("TransportType", "Import");
 
@@ -225,7 +226,7 @@ class YagaController extends DashboardController
             );
         }
 
-        if ($this->Form->isPostBack() == true) {
+        if ($this->Form->authenticatedPostBack(true)) {
             // Handle the file upload
             $upload = new Gdn_Upload();
             $upload->allowFileExtension("zip");
@@ -253,7 +254,7 @@ class YagaController extends DashboardController
             }
         }
 
-        if ($this->Form->errorCount() == 0 && $this->Form->isPostBack()) {
+        if ($this->Form->errorCount() == 0 && $this->Form->authenticatedPostBack(true)) {
             $this->render("transport-success", "", "plugins/yaga");
         } else {
             $this->render("import", "", "plugins/yaga");
@@ -267,6 +268,7 @@ class YagaController extends DashboardController
      */
     public function export()
     {
+        $this->permission("Garden.Settings.Manage");
         $this->title(Gdn::translate("Yaga.Export"));
         $this->setData("TransportType", "Export");
 
@@ -276,7 +278,7 @@ class YagaController extends DashboardController
             );
         }
 
-        if ($this->Form->isPostBack()) {
+        if ($this->Form->authenticatedPostBack(true)) {
             $include = $this->_findIncludes();
             if (count($include)) {
                 $filename = $this->_exportData($include);
@@ -286,7 +288,7 @@ class YagaController extends DashboardController
             }
         }
 
-        if ($this->Form->errorCount() == 0 && $this->Form->isPostBack()) {
+        if ($this->Form->errorCount() == 0 && $this->Form->authenticatedPostBack(true)) {
             $this->render("transport-success", "", "plugins/yaga");
         } else {
             $this->render("import", "", "plugins/yaga");
