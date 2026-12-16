@@ -274,9 +274,9 @@ trait BootstrapTrait
      */
     protected static function resetTable(string $name, bool $flushCache = true): void
     {
-        \Gdn::database()
-            ->sql()
-            ->truncate($name);
+        if (\Gdn::database()->structure()->tableExists($name)) {
+            \Gdn::database()->sql()->truncate($name);
+        }
 
         // Reset our caching if we need to.
         if ($flushCache) {
