@@ -1,0 +1,11 @@
+{
+    "key": "vanilliconlocal",
+    "name": "Vanillicon (local)",
+    "description": "Generates vanillicon v2 default avatars locally as inline SVG data URLs, replacing the discontinued vanillicon.com service.",
+    "version": "1.0.0",
+    "type": "addon",
+    "mobileFriendly": true,
+    "require": {
+        "vanilla": ">=2.5"
+    }
+}
