@@ -258,7 +258,7 @@ class CategoriesWidget extends LegacyReactModule implements CombinedPropsWidgetI
      */
     public function renderSeoHtml(array $props): ?string
     {
-        return $this->renderWidgetContainerSeoContent($props, $this->renderSeoLinkList($props["itemData"]));
+        return $this->renderWidgetContainerSeoContent($props, $this->renderSeoLinkList($props["itemData"] ?? []));
     }
 
     /**

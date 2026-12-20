@@ -17,8 +17,6 @@ use Vanilla\Utility\DebugUtils;
  * The Database object contains connection and engine information for a single database.
  *
  * It also allows a database to execute string sql statements against that database.
- *
- * @property string[] $CapturedSql
  */
 class Gdn_Database implements InjectableInterface
 {
@@ -439,6 +437,7 @@ class Gdn_Database implements InjectableInterface
         $span = $returnType === "DataSet" ? $this->timers->startDbRead() : $this->timers->startDbWrite();
 
         try {
+            $cacheOperation = null;
             if (isset($options["Cache"])) {
                 // Check to see if the query is cached.
                 $cacheKeys = (array) val("Cache", $options, null);
@@ -457,6 +456,8 @@ class Gdn_Database implements InjectableInterface
 
                 switch ($cacheOperation) {
                     case "get":
+                        $data = null;
+                        $cacheKey = null;
                         foreach ($cacheKeys as $cacheKey) {
                             $data = Gdn::cache()->get($cacheKey);
                         }
@@ -530,7 +531,7 @@ class Gdn_Database implements InjectableInterface
                                     "Query",
                                     $this->getPDOErrorMessage($pDO->errorInfo())
                                 ),
-                                E_USER_ERROR
+                                E_ERROR
                             );
                         } elseif ($pDOStatement->execute($inputParameters) === false) {
                             trigger_error(
@@ -540,7 +541,7 @@ class Gdn_Database implements InjectableInterface
                                     "Query",
                                     $sql
                                 ),
-                                E_USER_ERROR
+                                E_ERROR
                             );
                         }
                     } else {

@@ -176,6 +176,7 @@ class ModerationController extends VanillaController
     {
         $session = Gdn::session();
         $hadCheckedDiscussions = $force;
+        $checkedDiscussions = 0;
         if ($session->isValid() && Gdn::request()->isAuthenticatedPostBack()) {
             // Form was posted, so accept changes to checked items.
             $checkIDs = \Gdn::request()->post("CheckIDs");

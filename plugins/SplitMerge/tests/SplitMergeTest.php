@@ -15,7 +15,7 @@ class SplitMergeTest extends AbstractAPIv2Test
 {
     use CommunityApiTestTrait;
 
-    protected static $addons = ["splitmerge", "ideation"];
+    protected static $addons = ["splitmerge"];//, "ideation"];
 
     /**
      * Test that you can move a "redirect" type discussion to an Ideation category.

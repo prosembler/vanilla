@@ -139,9 +139,8 @@ class NotificationsApiController extends AbstractApiController
         );
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p" . $query["page"], $query["limit"]);
-
-        if ($query["shouldBatch"]) {
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
+        if (isset($query["shouldBatch"])) {
             $rows = $this->activityModel->getWhereBatched(
                 [
                     "NotifyUserID" => $this->getSession()->UserID,

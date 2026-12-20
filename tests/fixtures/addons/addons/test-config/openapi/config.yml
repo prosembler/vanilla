@@ -33,3 +33,26 @@ components:
                     default: true
                     x-read: member
                     x-write: community.manage
+                "garden.description":
+                    type: string
+                    default: foo
+                    x-read: public
+                    x-write: community.manage
+                "garden.title":
+                    type: string
+                    default: foo
+                    x-read: public
+                    x-write: community.manage
+                "garden.locale":
+                    type: string
+                    default: en
+                    x-read: public
+                    x-write: community.manage
+                "seo.metaHtml":
+                    type: string
+                    x-read: public
+                    x-write: community.manage
+                "branding.bannerImage":
+                    type: string
+                    x-read: public
+                    x-write: community.manage

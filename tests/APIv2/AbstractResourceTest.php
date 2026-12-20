@@ -334,7 +334,7 @@ abstract class AbstractResourceTest extends AbstractAPIv2Test
 
         $dt = new \DateTimeImmutable();
         foreach ($this->patchFields as $key) {
-            $value = $row[$key];
+            $value = $row[$key] ?? null;
             if (in_array($key, ["name", "body", "description"])) {
                 $value .= " " . $dt->format(\DateTime::RSS);
                 $value = trim($value);

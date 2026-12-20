@@ -53,7 +53,7 @@ class NewDiscussionModule extends Gdn_Module
      * @throws ContainerException
      * @throws NotFoundException
      */
-    public function __construct($sender = "", $applicationFolder = false)
+    public function __construct($sender = "")
     {
         parent::__construct($sender, "Vanilla");
         $this->locale = Gdn::getContainer()->get(\Vanilla\Contracts\LocaleInterface::class);

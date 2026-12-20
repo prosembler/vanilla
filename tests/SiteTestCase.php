@@ -5,14 +5,7 @@
 
 namespace VanillaTests;
 
-use Garden\Container\Container;
-use Garden\Container\ContainerException;
-use Garden\Container\NotFoundException;
-use Garden\Schema\ValidationException;
-use Psr\Log\LoggerInterface;
-use Vanilla\FeatureFlagHelper;
 use Vanilla\Models\AddonModel;
-use VanillaTests\Fixtures\Scheduler\InstantScheduler;
 use VanillaTests\Fixtures\SpyingEventManager;
 
 /**
@@ -31,6 +24,8 @@ use VanillaTests\Fixtures\SpyingEventManager;
 class SiteTestCase extends VanillaTestCase
 {
     use SiteTestTrait, SetupTraitsTrait;
+
+    protected $userPreferenceModel;
 
     /**
      * @inheritdoc

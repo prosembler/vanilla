@@ -34,7 +34,7 @@ class ProfileExtenderAddonTest extends \VanillaTests\SiteTestCase
      */
     public static function getAddons(): array
     {
-        return ["vanilla", "profileextender", "Ranks"];
+        return ["vanilla", "profileextender"];//, "Ranks"];
     }
 
     /**
@@ -332,7 +332,11 @@ class ProfileExtenderAddonTest extends \VanillaTests\SiteTestCase
         $rows = explode("\n", $output);
 
         // Convert each row into an array of columns
-        $rows = array_map("str_getcsv", $rows);
+        $rows = array_map("str_getcsv", $rows,
+            array_fill(0, count($rows), ","),
+            array_fill(0, count($rows), '"'),
+            array_fill(0, count($rows), "\\")
+        );
 
         // Get names of the users
         $names = array_column($rows, 0);

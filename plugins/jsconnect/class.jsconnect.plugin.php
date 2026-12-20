@@ -878,7 +878,7 @@ class JsConnectPlugin extends SSOAddon implements CacheControlConstantsInterface
                 } catch (ValidationException $e) {
                     $validation = JsConnectValidation::createFromValidation($e->getValidation());
                     foreach ($validation->getErrors() as $error) {
-                        $form->addError($error["message"], $error["field"]);
+                        $form->addError($error["message"], $error["field"] ?? "");
                     }
                 }
             }

@@ -8,11 +8,9 @@ namespace Vanilla\Dashboard\Controllers\API;
 use Garden\Schema\Schema;
 use Garden\Web\Data;
 use Vanilla\Contracts\ConfigurationInterface;
-use Vanilla\Dashboard\Models\RecordStatusModel;
 use Vanilla\FileUtils;
 use Vanilla\OpenAPIBuilder;
 use Vanilla\Formatting\Html\HtmlPlainTextConverter;
-use Vanilla\Utility\SchemaUtils;
 use Vanilla\Web\Controller;
 
 /**

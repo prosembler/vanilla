@@ -8,7 +8,7 @@
  *
  *
  * @param array $params The parameters passed into the function.
- * @param string $content
+ * @param ?string $content
  * @param object $smarty The smarty object rendering the template.
  * @param bool $repeat
  * @return string The url.

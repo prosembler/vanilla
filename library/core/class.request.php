@@ -1402,6 +1402,7 @@ class Gdn_Request implements RequestInterface
      */
     protected function _setRequestArguments($paramsType, $paramsData = null)
     {
+        $argumentData = [];
         switch ($paramsType) {
             case self::INPUT_GET:
                 $argumentData = $_GET;

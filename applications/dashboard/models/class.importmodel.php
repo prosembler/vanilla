@@ -97,7 +97,7 @@ class ImportModel extends Gdn_Model
         9 => "VerifyImport",
     ];
 
-    /** @var Gdn_Timer Used for timing various long running methods to break them up into pieces. */
+    /** @var ?Gdn_Timer Used for timing various long running methods to break them up into pieces. */
     public $Timer = null;
 
     /**
@@ -760,7 +760,7 @@ class ImportModel extends Gdn_Model
     /**
      *
      *
-     * @param null $fpin
+     * @param $fpin
      * @return array|mixed|string
      * @throws Gdn_UserException
      */

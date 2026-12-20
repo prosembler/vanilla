@@ -433,7 +433,7 @@ class MediaApiController extends AbstractApiController
         $body = $in->validate($body);
 
         try {
-            $pageInfo = $this->embedService->createEmbedForUrl($body["url"], $body["force"]);
+            $pageInfo = $this->embedService->createEmbedForUrl($body["url"], $body["force"] ?? false);
         } catch (InvalidURLException $e) {
             throw new ClientException($e->getMessage());
         }

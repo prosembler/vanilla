@@ -8,7 +8,6 @@ namespace Vanilla\Dashboard\Controllers\API;
 
 use Exception;
 use Garden\Container\ContainerException;
-use Garden\Hydrate\DataHydrator;
 use Garden\Schema\Schema;
 use Garden\Schema\ValidationException;
 use Garden\Schema\ValidationField;
@@ -18,12 +17,8 @@ use Garden\Web\Exception\HttpException;
 use Garden\Web\Exception\NotFoundException;
 use Garden\Web\Exception\ResponseException;
 use Garden\Web\Redirect;
-use Smarty\Cacheresource\Custom;
-use Vanilla\Contracts\ConfigurationInterface;
 use Vanilla\Dashboard\Events\LayoutApplyEvent;
-use Vanilla\Dashboard\Models\FragmentModel;
 use Vanilla\Exception\PermissionException;
-use Vanilla\Layout\Asset\AbstractLayoutAsset;
 use Vanilla\Layout\Asset\LayoutQuery;
 use Vanilla\Layout\LayoutViewModel;
 use Vanilla\Layout\LayoutHydrator;
@@ -31,15 +26,11 @@ use Vanilla\Exception\Database\NoResultsException;
 use Vanilla\Layout\LayoutModel;
 use Vanilla\Layout\LayoutService;
 use Vanilla\Layout\Providers\MutableLayoutProviderInterface;
-use Vanilla\Layout\Resolvers\ReactResolver;
 use Vanilla\Layout\Section\AbstractLayoutSection;
 use Vanilla\Logging\AuditLogger;
 use Vanilla\Logging\ErrorLogger;
 use Vanilla\Models\CustomPageModel;
-use Vanilla\QnA\Layout\Assets\AnswerThreadAsset;
-use Vanilla\Utility\ArrayUtils;
 use Vanilla\Utility\SchemaUtils;
-use Vanilla\Widgets\React\CustomFragmentWidget;
 use Vanilla\Widgets\React\ReactWidgetInterface;
 
 /**
@@ -209,7 +200,7 @@ class LayoutsApiController extends \AbstractApiController
         foreach ($this->layoutService->getProviders() as $layoutProvider) {
             $layouts = array_merge($layouts, $layoutProvider->getAll());
         }
-        $layouts = $this->layoutModel->normalizeRows($layouts, $query["expand"]);
+        $layouts = $this->layoutModel->normalizeRows($layouts, $query["expand"] ?? []);
 
         SchemaUtils::validateArray($layouts, $out);
 
@@ -250,7 +241,7 @@ class LayoutsApiController extends \AbstractApiController
         } catch (NoResultsException $e) {
             throw new NotFoundException("Layout");
         }
-        $row = $this->layoutModel->normalizeRow($row, $query["expand"]);
+        $row = $this->layoutModel->normalizeRow($row, $query["expand"] ?? []);
 
         $result = $out->validate($row);
         return new Data($result);
@@ -386,7 +377,7 @@ class LayoutsApiController extends \AbstractApiController
 
         return $this->get_hydrate(
             $layoutID,
-            $resolvedQuery->jsonSerialize() + ["includeNoScript" => $query["includeNoScript"]]
+            $resolvedQuery->jsonSerialize() + ["includeNoScript" => $query["includeNoScript"] ?? false]
         );
     }
 
@@ -455,7 +446,7 @@ class LayoutsApiController extends \AbstractApiController
 
         $response = new Data($result);
 
-        if (!$query["includeNoScript"]) {
+        if (!isset($query["includeNoScript"])) {
             $response->hookJsonSerialize([$this->layoutService, "stripSeoHtmlFromHydratedLayout"]);
         }
         return $response;
@@ -680,7 +671,7 @@ class LayoutsApiController extends \AbstractApiController
         $out = $this->schema(LayoutViewModel::getSchema());
         $rows = $this->layoutViewModel->getViewsByLayoutID($layoutID);
 
-        $rows = $this->layoutViewModel->normalizeRows($rows, $query["expand"]);
+        $rows = $this->layoutViewModel->normalizeRows($rows, $query["expand"] ?? []);
         SchemaUtils::validateArray($rows, $out);
 
         return new Data($rows);

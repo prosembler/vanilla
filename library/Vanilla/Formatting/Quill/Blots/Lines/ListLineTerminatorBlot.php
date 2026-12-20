@@ -29,7 +29,7 @@ class ListLineTerminatorBlot extends AbstractLineTerminatorBlot implements Nesti
      */
     public static function matches(array $operation): bool
     {
-        $value = self::normalizeValue($operation ?? []);
+        $value = self::normalizeValue($operation);
         return in_array($value["type"], self::LIST_TYPES, true);
     }
 

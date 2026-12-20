@@ -47,9 +47,9 @@ class ReactionModel extends Gdn_Model
      * Defines the related database table name.
      */
     public function __construct(
-        ActionModel $actionModel,
-        UserModel $userModel,
-        EventManager $eventManager
+        ?ActionModel $actionModel = null,
+        ?UserModel $userModel = null,
+        ?EventManager $eventManager = null
     ) {
         parent::__construct("YagaReaction");
         $this->PrimaryKey = "ReactionID";

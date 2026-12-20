@@ -18,7 +18,7 @@ class Pagination implements \JsonSerializable
 
     public ?int $totalCount = null;
 
-    public ?int $limit = null;
+    public int|string|null $limit = null;
 
     public string $nextUrl = "";
 

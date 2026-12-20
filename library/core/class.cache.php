@@ -419,7 +419,7 @@ abstract class Gdn_Cache
      *
      * @param string $key Cache key used for storage
      * @param mixed $value Value to be cached
-     * @param array $options
+     * @param ?array $options
      * @return boolean true on success or false on failure.
      */
     abstract public function add($key, $value, $options = []);
@@ -464,7 +464,7 @@ abstract class Gdn_Cache
      * Retrieve a key's value from the cache.
      *
      * @param string|string[] $key Cache key(s) used for storage.
-     * @param array $options
+     * @param ?array $options
      * @return mixed key value or false on failure or not found.
      */
     abstract public function get($key, $options = []);
@@ -473,7 +473,7 @@ abstract class Gdn_Cache
      * Remove a key/value pair from the cache.
      *
      * @param string $key Cache key used for storage.
-     * @param array $options
+     * @param ?array $options
      * @return boolean true on success or false on failure.
      */
     abstract public function remove($key, $options = []);
@@ -485,7 +485,7 @@ abstract class Gdn_Cache
      *
      * @param string $key Cache key used for storage.
      * @param mixed $value Value to be cached.
-     * @param array $options
+     * @param ?array $options
      * @return boolean true on success or false on failure.
      */
     abstract public function replace($key, $value, $options = []);
@@ -498,6 +498,7 @@ abstract class Gdn_Cache
      *
      * @param string $key Cache key used for storage.
      * @param int $amount Amount to shift value up.
+     * @param ?array $options
      * @return int new value or false on failure.
      */
     abstract public function increment($key, $amount = 1, $options = []);
@@ -533,7 +534,7 @@ abstract class Gdn_Cache
      *
      * @param string $key Cache key used for storage.
      * @param int $amount Amount to shift value down.
-     * @param array $options
+     * @param ?array $options
      * @return int new value or false on failure.
      */
     abstract public function decrement($key, $amount = 1, $options = []);
@@ -584,6 +585,7 @@ abstract class Gdn_Cache
         }
 
         $fallbackType = array_shift($fallback);
+        $fallbackResult = null;
         switch ($fallbackType) {
             case "query":
                 $queryFallbackField = array_shift($fallback);

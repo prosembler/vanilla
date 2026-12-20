@@ -597,7 +597,7 @@ abstract class Gdn_DatabaseStructure extends Gdn_Pluggable
                 }
 
                 // If the table already exists, go into modify mode.
-                return $this->_modify($explicit, $drop);
+                return $this->_modify($explicit);
             } else {
                 // If it doesn't already exist, go into create mode.
                 return $this->_create();

@@ -7,7 +7,6 @@
 
 use Garden\Schema\Schema;
 use Vanilla\Widgets\LegacyWidgetModule;
-use Vanilla\Theme\BoxThemeShim;
 
 /**
  * Class TagModule
@@ -24,12 +23,9 @@ class TagModule extends LegacyWidgetModule
 
     protected $CategorySearch;
 
-    /**
-     * @param string $sender
-     */
-    public function __construct($sender = "")
+    public function __construct()
     {
-        parent::__construct($sender);
+        parent::__construct();
         $this->_TagData = false;
         $this->ParentID = null;
         $this->ParentType = "Global";

@@ -434,7 +434,7 @@ abstract class Gdn_SQLDriver
             $table = $this->_Froms[0];
         } elseif (is_array($table)) {
             foreach ($table as $t) {
-                $this->delete($t, $where, $limit, false);
+                $this->delete($t, $where, $limit);
             }
             return;
         } else {
@@ -1509,7 +1509,7 @@ SQL;
             $table = $this->_Froms[0];
         }
 
-        $sql = $this->getInsert($this->escapeIdentifier($this->Database->DatabasePrefix . $table), $set, $select);
+        $sql = $this->getInsert($this->escapeIdentifier($this->Database->DatabasePrefix . $table), $set);
         $result = $this->query($sql, "insert");
 
         return $result;

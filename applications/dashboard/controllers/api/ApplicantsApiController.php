@@ -152,7 +152,7 @@ class ApplicantsApiController extends AbstractApiController
 
         $query = $in->validate($query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $rows = $this->userModel->getApplicants($limit, $offset)->resultArray();
 
         $rows = array_map([$this, "normalizeOutput"], $rows);

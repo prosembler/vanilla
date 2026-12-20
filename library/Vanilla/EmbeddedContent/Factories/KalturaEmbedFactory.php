@@ -130,7 +130,7 @@ class KalturaEmbedFactory extends AbstractEmbedFactory
                         "height" => $height,
                         "width" => $width,
                         "photoUrl" => $response["thumbnail_url"] ?? null,
-                        "frameSrc" => $frameSrc ?? null,
+                        "frameSrc" => $frameSrc,
                     ];
                 }
                 break;

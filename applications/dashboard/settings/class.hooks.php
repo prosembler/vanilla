@@ -769,9 +769,9 @@ class DashboardHooks extends Gdn_Plugin implements LoggerAwareInterface
      * List all tags and allow searching
      *
      * @param SettingsController $sender
-     * @param null $search
-     * @param null $type
-     * @param null $page
+     * @param mixed $search
+     * @param mixed $type
+     * @param mixed $page
      * @throws Gdn_UserException
      */
     public function settingsController_tagging_create($sender, $search = null, $type = null, $page = null)

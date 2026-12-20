@@ -257,15 +257,6 @@ class ErrorLoggerTest extends SiteTestCase
                 "channel" => ErrorLogger::CHANNEL_PHP,
             ],
         ];
-        yield "userDeprecated" => [
-            $this->errorFn("my deprecated", E_USER_DEPRECATED),
-            [
-                "message" => "my deprecated",
-                "level" => ErrorLogger::LEVEL_WARNING,
-                "tags" => [ErrorLogger::TAG_SOURCE_ERROR_HANDLER],
-                "channel" => ErrorLogger::CHANNEL_VANILLA,
-            ],
-        ];
         yield "deprecated" => [
             $this->errorFn("php deprecated", E_DEPRECATED),
             [

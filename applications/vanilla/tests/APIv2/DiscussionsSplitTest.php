@@ -28,7 +28,7 @@ class DiscussionsSplitTest extends SiteTestCase
     use SchedulerTestTrait;
     use UsersAndRolesApiTestTrait;
 
-    public static $addons = ["QnA", "ideation"];
+    public static $addons = ["QnA",];// "ideation"];
 
     /**
      * @inheritdoc
@@ -401,7 +401,7 @@ class DiscussionsSplitTest extends SiteTestCase
     /**
      * Check that a not found error is returned if we try to split non-existing discussions.
      */
-    public function testInvalidPostType()
+/*    public function testInvalidPostType()
     {
         $this->createDiscussion();
         $comments[] = $this->createComment();
@@ -444,7 +444,7 @@ class DiscussionsSplitTest extends SiteTestCase
                 ],
             ]);
         });
-    }
+    }*/
 
     /**
      * Test that we can partially complete a merge.

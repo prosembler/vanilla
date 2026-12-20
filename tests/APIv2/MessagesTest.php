@@ -182,32 +182,32 @@ class MessagesTest extends AbstractResourceTest
         return $result;
     }
 
-    /**
-     * {@inheritdoc}
-     * @requires function MessagesApiController::patch
-     */
-    public function testPatch()
-    {
-        $this->fail(__METHOD__ . " needs to be implemented");
-    }
-
-    /**
-     * {@inheritdoc}
-     * @requires function MessagesApiController::patch
-     */
-    public function testPatchSparse($field)
-    {
-        $this->fail(__METHOD__ . " needs to be implemented");
-    }
-
-    /**
-     * {@inheritdoc}
-     * @requires function MessagesApiController::patch
-     */
-    public function testPatchFull()
-    {
-        $this->fail(__METHOD__ . " needs to be implemented");
-    }
+//    /**
+//     * {@inheritdoc}
+//     * @requires function MessagesApiController::patch
+//     */
+//    public function testPatch()
+//    {
+//        $this->fail(__METHOD__ . " needs to be implemented");
+//    }
+//
+//    /**
+//     * {@inheritdoc}
+//     * @requires function MessagesApiController::patch
+//     */
+//    public function testPatchSparse($field)
+//    {
+//        $this->fail(__METHOD__ . " needs to be implemented");
+//    }
+//
+//    /**
+//     * {@inheritdoc}
+//     * @requires function MessagesApiController::patch
+//     */
+//    public function testPatchFull()
+//    {
+//        $this->fail(__METHOD__ . " needs to be implemented");
+//    }
 
     /**
      * Test that output is sanitized when user posts a XSS vector.

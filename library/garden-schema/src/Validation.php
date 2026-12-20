@@ -23,7 +23,7 @@ class Validation implements \JsonSerializable {
     /**
      * @var int
      */
-    private $mainCode = 0;
+    private $mainCode = 422;
 
     /**
      * @var bool Whether or not fields should be translated.
@@ -74,7 +74,7 @@ class Validation implements \JsonSerializable {
         $max = 0;
         foreach ($this->getRawErrors() as $error) {
             if (isset($error['code']) && $error['code'] > $max) {
-                $max = $error['code'];
+                $max = (int) $error['code'];
             }
         }
 

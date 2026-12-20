@@ -16,7 +16,7 @@ use VanillaTests\UsersAndRolesApiTestTrait;
  */
 class ForumAggregateModelTest extends SiteTestCase
 {
-    public static $addons = ["ideation"];
+    public static $addons = [];//"ideation"];
 
     use UsersAndRolesApiTestTrait;
     use CommunityApiTestTrait;

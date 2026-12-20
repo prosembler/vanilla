@@ -26,11 +26,11 @@ class JsConnectValidation extends Validation
         $self = new self();
         $errors = $validation->getRawErrors();
         foreach ($errors as $error) {
-            $path = isset($error["path"]) ? "{$error["path"]}.{$error["field"]}" : $error["field"];
-            if (isset(JsConnectAuthenticatorTypeProvider::INPUT_MAP[$path])) {
+            $path = isset($error["path"]) ? "{$error["path"]}.{$error["field"]}" : $error["field"] ?? "";
+            if (isset(JsConnectAuthenticatorTypeProvider::INPUT_MAP[$path]) && isset($error["field"])) {
                 $self->fieldMapping[$error["field"]] = JsConnectAuthenticatorTypeProvider::INPUT_MAP[$path];
             }
-            $self->addError($error["field"], $error["code"], $error);
+            $self->addError($error["field"] ?? "", $error["code"] ?? 0, $error);
         }
         $self->setTranslateFieldNames(true);
         return $self;

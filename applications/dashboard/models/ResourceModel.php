@@ -8,11 +8,9 @@ use Exception;
 use Garden\Web\Exception\ClientException;
 use Gdn;
 use Gdn_Cache;
-use Gdn_Database;
 use Gdn_Session;
 use Vanilla\Database\Operation\CurrentDateFieldProcessor;
 use Vanilla\Database\Operation\CurrentUserFieldProcessor;
-use Vanilla\Exception\Database\NoResultsException;
 use Vanilla\Models\FullRecordCacheModel;
 
 /**
@@ -64,16 +62,15 @@ class ResourceModel extends FullRecordCacheModel
     /**
      * Structure our database schema.
      *
-     * @param Gdn_Database $database
+     * @param \Gdn_DatabaseStructure $structure
      * @param bool $explicit
      * @param bool $drop
      * @return void
      * @throws Exception
      */
-    public static function structure(Gdn_Database $database, bool $explicit = false, bool $drop = false): void
+    public static function structure(\Gdn_DatabaseStructure $structure, bool $explicit = false, bool $drop = false): void
     {
-        $database
-            ->structure()
+        $structure
             ->table("resource")
             ->primaryKey("resourceID")
             ->column("name", "varchar(64)", false)

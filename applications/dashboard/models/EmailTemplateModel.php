@@ -251,6 +251,7 @@ class EmailTemplateModel extends PipelineModel
         }
         $insert = false;
         // If $emailTemplateID is not provided, this is insert, get new ID, and check on status.
+        $maxEmailTemplateID = 0;
         if (!$emailTemplateID) {
             $maxEmailTemplateID = $this->getMaxEmailTemplateID();
             $emailTemplateData["emailTemplateID"] = $emailTemplateID = ++$maxEmailTemplateID;

@@ -5,10 +5,8 @@
 
 namespace Garden\Web;
 
-use Garden\Http\HttpResponse;
 use Garden\JsonFilterTrait;
 use Gdn;
-use Google\Api\Http;
 use Traversable;
 
 use Garden\MetaTrait;
@@ -17,7 +15,6 @@ use Vanilla\Utility\FileGeneratorUtils;
 use Vanilla\Utility\StringUtils;
 use Vanilla\Utility\UrlUtils;
 use Vanilla\Web\JsonView;
-use Vanilla\Web\Pagination\WebLinking;
 
 /**
  * Represents the data in a web response.
@@ -370,11 +367,10 @@ class Data implements \JsonSerializable, \ArrayAccess, \Countable, \IteratorAggr
     public function renderJson()
     {
         $this->applyMetaHeaders();
-        http_response_code($this->getStatus());
-
         if (!headers_sent()) {
+            http_response_code($this->getStatus());
             if (!$this->hasHeader("Content-Type")) {
-                header("Content-Type: application/json; charset=utf-8", true);
+                header("Content-Type: application/json; charset=utf-8");
             }
             foreach ($this->getHeaders() as $name => $value) {
                 foreach ((array) $value as $line) {
@@ -417,15 +413,15 @@ class Data implements \JsonSerializable, \ArrayAccess, \Countable, \IteratorAggr
         }
 
         $this->applyMetaHeaders();
-        http_response_code($this->getStatus());
 
         if (!headers_sent()) {
+            http_response_code($this->getStatus());
             if (!$this->hasHeader("Content-Type")) {
-                header("Content-Type: " . FileGeneratorUtils::getContentType("csv"), true);
+                header("Content-Type: " . FileGeneratorUtils::getContentType("csv"));
             }
 
             if (!$this->hasHeader("Content-Disposition")) {
-                header("Content-Disposition: " . FileGeneratorUtils::getContentDisposition(Gdn::request()), true);
+                header("Content-Disposition: " . FileGeneratorUtils::getContentDisposition(Gdn::request()));
             }
             foreach ($this->getHeaders() as $name => $value) {
                 foreach ((array) $value as $line) {

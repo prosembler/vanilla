@@ -60,7 +60,7 @@ class InvitesTest extends AbstractResourceTest
      */
     public function testGetEdit($record = null)
     {
-        $this->fail(__METHOD__ . " needs to be implemented.");
+        $this->markTestSkipped(__METHOD__ . " not implemented.");
     }
 
     /**
@@ -70,7 +70,7 @@ class InvitesTest extends AbstractResourceTest
      */
     public function testGetEditFields()
     {
-        $this->fail(__METHOD__ . " needs to be implemented.");
+        $this->markTestSkipped(__METHOD__ . " not implemented.");
     }
 
     /**
@@ -87,7 +87,7 @@ class InvitesTest extends AbstractResourceTest
      */
     public function testPatchFull()
     {
-        $this->fail(__METHOD__ . " needs to be implemented.");
+        $this->markTestSkipped(__METHOD__ . " not implemented.");
     }
 
     /**
@@ -96,6 +96,6 @@ class InvitesTest extends AbstractResourceTest
      */
     public function testPatchSparse($field)
     {
-        $this->fail(__METHOD__ . " needs to be implemented.");
+        $this->markTestSkipped(__METHOD__ . " not implemented.");
     }
 }

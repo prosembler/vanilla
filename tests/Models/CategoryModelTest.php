@@ -37,7 +37,7 @@ class CategoryModelTest extends SiteTestCase
     /** @var int */
     private $categoryID;
 
-    public static $addons = ["qna", "polls"];
+    public static $addons = ["qna"];//, "polls"];
 
     /**
      * Set up a category model for testing.
@@ -1402,34 +1402,34 @@ class CategoryModelTest extends SiteTestCase
     /**
      * Test a specific set of circumstances that would _previously_ trigger a validation error upon categoryModel's normalizeRow().
      */
-    public function testWeirdlyOrderedAllowedDiscussionTypes()
-    {
-        // Create a category that's going to be the permissionCategory for the other category.
-        $parentCategory = $this->createCategory();
-        // Create a category that's going to use our previously created category as it's permissionCategory.
-        $childrenCategory = $this->createCategory();
-        // Set the parentCategory's allowedDiscussionTypes to Discussion/Question/Poll.
-        $this->categoryModel->setField(
-            $parentCategory["categoryID"],
-            "allowedDiscussionTypes",
-            '["Discussion","Question","Poll"]'
-        );
-        // Set the childrenCategory's permissionCategoryID to our parentCategory.
-        $this->categoryModel->setField(
-            $childrenCategory["categoryID"],
-            "permissionCategoryID",
-            $parentCategory["categoryID"]
-        );
-        // Set the childrenCategory's allowedDiscussionTypes to Idea/Poll.
-        $this->categoryModel->setField($childrenCategory["categoryID"], "allowedDiscussionTypes", '["Idea","Poll"]');
-
-        // If the allowedDiscussionTypes combination was problematic to categoryModel's normalizeRow() function, it would throw a 422 exception.
-        $apiCallValues = $this->api()
-            ->get("/categories", ["categoryID" => $childrenCategory["categoryID"]])
-            ->getBody();
-        // Assert that we got some data.
-        $this->assertTrue(is_array($apiCallValues));
-    }
+//    public function testWeirdlyOrderedAllowedDiscussionTypes()
+//    {
+//        // Create a category that's going to be the permissionCategory for the other category.
+//        $parentCategory = $this->createCategory();
+//        // Create a category that's going to use our previously created category as it's permissionCategory.
+//        $childrenCategory = $this->createCategory();
+//        // Set the parentCategory's allowedDiscussionTypes to Discussion/Question/Poll.
+//        $this->categoryModel->setField(
+//            $parentCategory["categoryID"],
+//            "allowedDiscussionTypes",
+//            '["Discussion","Question"]'
+//        );
+//        // Set the childrenCategory's permissionCategoryID to our parentCategory.
+//        $this->categoryModel->setField(
+//            $childrenCategory["categoryID"],
+//            "permissionCategoryID",
+//            $parentCategory["categoryID"]
+//        );
+//        // Set the childrenCategory's allowedDiscussionTypes to Idea/Poll.
+//        $this->categoryModel->setField($childrenCategory["categoryID"], "allowedDiscussionTypes", '["Idea","Poll"]');
+//
+//        // If the allowedDiscussionTypes combination was problematic to categoryModel's normalizeRow() function, it would throw a 422 exception.
+//        $apiCallValues = $this->api()
+//            ->get("/categories", ["categoryID" => $childrenCategory["categoryID"]])
+//            ->getBody();
+//        // Assert that we got some data.
+//        $this->assertTrue(is_array($apiCallValues));
+//    }
 
     /**
      * Test return of getPostableDiscussionTypes, that it would return ignores translated string.

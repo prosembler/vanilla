@@ -168,7 +168,7 @@ class UsersApiController extends AbstractApiController
         $body = $in->validate($body);
 
         $this->userByID($id);
-        $this->userModel->deleteID($id, ["DeleteMethod" => $body["deleteMethod"]]);
+        $this->userModel->deleteID($id, ["DeleteMethod" => $body["deleteMethod"] ?? null]);
     }
 
     /**
@@ -295,7 +295,7 @@ class UsersApiController extends AbstractApiController
         $outSchema = match ($showFullSchema) {
             self::FULL_USER_VIEW_PERMISSIONS => $this->userSchema(),
             self::BASIC_USER_VIEW_PERMISSIONS => $this->viewProfileSchema(),
-            default => match ($row["Attributes"]["Private"]) {
+            default => match ($row["Attributes"]["Private"] ?? 0) {
                 "0" => $this->viewProfileSchema(),
                 default => $this->viewPrivateProfileSchema(),
             },
@@ -445,12 +445,11 @@ class UsersApiController extends AbstractApiController
         );
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
-        if ($query["order"] == "mention") {
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
+        if (isset($query["order"]) && $query["order"] == "mention") {
             [$sortField, $sortDirection] = $this->userModel->getMentionsSort();
         } else {
-            $sortField = $query["order"];
+            $sortField = $query["order"] ?? "";
             switch ($sortField) {
                 case "countComments":
                 case "dateLastActive":
@@ -463,7 +462,7 @@ class UsersApiController extends AbstractApiController
         }
 
         $rows = $this->userModel
-            ->searchByName($query["name"], $sortField, $sortDirection, $limit, $offset)
+            ->searchByName($query["name"] ?? "", $sortField, $sortDirection, $limit, $offset)
             ->resultArray();
 
         foreach ($rows as &$row) {
@@ -780,8 +779,6 @@ class UsersApiController extends AbstractApiController
             }
         }
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
         $joinDirtyRecords = $query[DirtyRecordModel::DIRTY_RECORD_OPT] ?? false;
         if ($joinDirtyRecords) {
             $where[DirtyRecordModel::DIRTY_RECORD_OPT] = $query[DirtyRecordModel::DIRTY_RECORD_OPT];
@@ -790,6 +787,7 @@ class UsersApiController extends AbstractApiController
             $where["profileFields"] = $query["profileFields"];
         }
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $rows = $this->userModel->search($where, $query["sort"] ?? "", "", $limit, $offset)->resultArray();
 
         // Join in the roles more efficiently for the index.
@@ -822,7 +820,7 @@ class UsersApiController extends AbstractApiController
         }
         $totalCount = $this->userModel->searchCount($where);
 
-        if (!ModelUtils::isExpandOption("crawl", $query["expand"])) {
+        if (!ModelUtils::isExpandOption("crawl", $query["expand"] ?? [])) {
             $paging = ApiUtils::numberedPagerInfo($totalCount, "/api/v2/users", $query, $in);
         } else {
             $paging = ApiUtils::morePagerInfo($result, "/api/v2/users", $query, $in);
@@ -931,10 +929,9 @@ class UsersApiController extends AbstractApiController
         }
 
         $query = $in->validate(["recordTypes" => [UserSearchType::TYPE]] + $query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
 
-        // We're not validating limits here.
-        // That should have been handled at an API level.
+        // Not validating limits here. (Should have been handled at API level.)
         $searchQuery = $query;
         unset($searchQuery["limit"]);
 
@@ -1910,7 +1907,7 @@ class UsersApiController extends AbstractApiController
             "TagID" => $reactionType["TagID"],
             "Total >" => 0,
         ];
-        [$offset, $limit] = offsetLimit("p{$validatedQuery["page"]}", $validatedQuery["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($validatedQuery);
         $pascalData = $this->reactionModel->getRecordsWhere($where, "DateInserted", "desc", $limit, $offset);
 
         $expand = $validatedQuery["expand"] ?? [];

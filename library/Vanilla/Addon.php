@@ -378,21 +378,21 @@ class Addon
 
         // See which info array is defined.
         /** @psalm-suppress UndefinedVariable */
-        if (!empty($PluginInfo) && is_array($PluginInfo)) { // @phpstan-ignore variable.undefined
+        if (!empty($PluginInfo) && is_array($PluginInfo)) { // @phpstan-ignore variable.undefined,empty.variable
             $array = $PluginInfo;
             $type = static::TYPE_ADDON;
             $priority = static::PRIORITY_PLUGIN;
             $oldType = "plugin";
-        } elseif (!empty($ApplicationInfo) && is_array($ApplicationInfo)) { // @phpstan-ignore variable.undefined
+        } elseif (!empty($ApplicationInfo) && is_array($ApplicationInfo)) { // @phpstan-ignore variable.undefined,empty.variable
             $array = $ApplicationInfo;
             $type = static::TYPE_ADDON;
             $priority = static::PRIORITY_APPLICATION;
             $oldType = "application";
-        } elseif (!empty($ThemeInfo) && is_array($ThemeInfo)) { // @phpstan-ignore variable.undefined
+        } elseif (!empty($ThemeInfo) && is_array($ThemeInfo)) { // @phpstan-ignore variable.undefined,empty.variable
             $array = $ThemeInfo;
             $type = static::TYPE_THEME;
             $priority = static::PRIORITY_THEME;
-        } elseif (!empty($LocaleInfo) && is_array($LocaleInfo)) { // @phpstan-ignore variable.undefined
+        } elseif (!empty($LocaleInfo) && is_array($LocaleInfo)) { // @phpstan-ignore variable.undefined,empty.variable
             $array = $LocaleInfo;
             $type = static::TYPE_LOCALE;
             $priority = static::PRIORITY_LOCALE;
@@ -1353,7 +1353,7 @@ class Addon
      */
     public function getPluginClass()
     {
-        return isset($this->special["plugin"]) ? $this->special["plugin"] : "";
+        return $this->special["plugin"] ?? "";
     }
 
     /**

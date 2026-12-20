@@ -287,7 +287,7 @@ class DiscussionModel extends Gdn_Model implements
 
     private PostTypeModel $postTypeModel;
 
-    private int $LastDiscussionCount;
+    public int $LastDiscussionCount;
     private null $LastDiscussionID;
     private int $CountDiscussionBookmarks;
 
@@ -1124,7 +1124,7 @@ class DiscussionModel extends Gdn_Model implements
      * @param array $where The where condition of the get.
      * @param string $orderFields The field to order the discussions by.
      * @param string $orderDirection The order, either **asc** or **desc**.
-     * @param int|false $limit The number of discussion to return.
+     * @param int|false|null $limit The number of discussion to return.
      * @param int|false $offset The offset within the total set.
      * @param bool $expand Expand relevant related records (e.g. category, users).
      * @param bool|string $filterType Query Filter.
@@ -1714,14 +1714,11 @@ class DiscussionModel extends Gdn_Model implements
     {
         $dateOne = self::forceDateTime($dateOne);
         $dateTwo = self::forceDateTime($dateTwo);
-        $result = null;
 
         if ($dateOne < $dateTwo) {
             $result = $dateTwo;
         } elseif (empty($dateOne) && empty($dateTwo)) {
-            $result = null;
-
-            return $result;
+            return null;
         } else {
             $result = $dateOne;
         }
@@ -4495,7 +4492,7 @@ SQL;
                 $lastPost["CommentID"] = $row["LastCommentID"] ?? null;
                 $lastPost["CategoryID"] = $row["CategoryID"] ?? null;
                 $lastPost["name"] = sprintft("Re: %s", $row["Name"] ?? "");
-                $lastPost["url"] = isset($lastPost) ? commentUrl($lastPost, true) : null;
+                $lastPost["url"] = commentUrl($lastPost);
             } else {
                 $lastPost["name"] = $row["Name"] ?? null;
                 $lastPost["url"] = $row["Url"] ?? null;

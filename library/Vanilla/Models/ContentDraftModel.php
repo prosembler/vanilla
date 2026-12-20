@@ -434,12 +434,13 @@ class ContentDraftModel extends PipelineModel implements LoggerAwareInterface, S
             "DateTime" => CurrentTimeStamp::getDateTime(),
         ];
 
+        $currentSessionUserID = 0;
+        $failed = false;
         try {
             $activityModel = new \ActivityModel();
             $currentTime = CurrentTimeStamp::getMySQL();
             $currentSessionUserID = Gdn::session()->UserID;
             $userModel = Gdn::userModel();
-            $failed = false;
 
             $this->draftScheduledModel->updateStatus($scheduledID, ScheduledDraftModel::PROCESSING);
             while (true) {

@@ -342,6 +342,7 @@ class Gdn_Configuration extends Gdn_Pluggable implements \Vanilla\Contracts\Conf
         }
 
         $lastKey = false;
+        $prefix = '';
         foreach ($data as $key => $value) {
             if ($headings && $lastKey != $key && is_array($value)) {
                 $lines[] = "";

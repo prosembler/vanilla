@@ -225,7 +225,7 @@ class CategoriesApiController extends AbstractApiController
         }
 
         $options = [];
-        if ($query["batch"]) {
+        if (isset($query["batch"])) {
             $this->runner->setMode(LongRunner::MODE_ASYNC);
         }
 
@@ -412,8 +412,6 @@ class CategoriesApiController extends AbstractApiController
 
         $query = $in->validate($query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
         $where = [];
         if ($query["layoutViewType"] ?? false) {
             if ($query["layoutViewType"] == CategoryModel::LAYOUT_NESTED_CATEGORY_LIST) {
@@ -429,6 +427,7 @@ class CategoriesApiController extends AbstractApiController
 
         $parentCategory = $this->getIndexParentCategoryID($query);
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $results = $this->categoryModel->searchByName(
             $query["query"],
             $parentCategory["CategoryID"] ?? null,
@@ -604,7 +603,7 @@ class CategoriesApiController extends AbstractApiController
         $query = $in->validate($query);
         $this->checkMixedQuery($query);
 
-        $expand = $query["expand"];
+        $expand = $query["expand"] ?? [];
         $out = $this->schema(
             [
                 ":a" => CrawlableRecordSchema::applyExpandedSchema($this->schemaWithChildren(), "category", $expand),
@@ -648,7 +647,7 @@ class CategoriesApiController extends AbstractApiController
             }
         }
 
-        [$offset, $limit] = offsetLimit("p{$page}", $limit);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         if ($format === self::OUTPUT_FORMAT_TREE) {
             $limit = "";
             $page = 1;
@@ -697,7 +696,7 @@ class CategoriesApiController extends AbstractApiController
         // Parent category filtering.
         if (!empty($parentCategory)) {
             $descendantIDs = $this->categoryModel->getCategoriesDescendantIDs([$parentCategory["CategoryID"]]);
-            if (!$query["includeParentCategory"]) {
+            if (!isset($query["includeParentCategory"]) || !$query["includeParentCategory"]) {
                 $descendantIDs = array_filter($descendantIDs, function (int $id) use ($parentCategory) {
                     return $id !== $parentCategory["CategoryID"];
                 });
@@ -732,7 +731,7 @@ class CategoriesApiController extends AbstractApiController
         );
 
         // Filter tree by the category "archived" fields.
-        if (!isset($followed) && $query["archived"] !== null) {
+        if (!isset($followed) && ($query["archived"] ?? null) !== null) {
             $categories = $this->archiveFilter($categories, $query["archived"] ? 0 : 1);
         }
         $this->joinCategoryExpandFields($categories, (array) $expand, $followedUserID ?? null);
@@ -773,7 +772,7 @@ class CategoriesApiController extends AbstractApiController
     private function joinCategoryExpandFields(array &$rows, $expand, ?int $userID = null): void
     {
         if (ModelUtils::isExpandOption("lastPost", $expand)) {
-            CategoryModel::joinRecentPosts($rows, null);
+            CategoryModel::joinRecentPosts($rows);
             // Expand associated rows.
             $userModel = Gdn::getContainer()->get(UserModel::class);
             $userModel->expandUsers($rows, ["LastUserID"]);
@@ -1075,8 +1074,6 @@ class CategoriesApiController extends AbstractApiController
 
         $where = [];
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
         /** @var RangeExpression $categoryIDs */
         $categoryIDs = $query["categoryID"] ?? new RangeExpression(">", 0);
 
@@ -1099,6 +1096,7 @@ class CategoriesApiController extends AbstractApiController
 
         $where["CategoryID"] = $categoryIDs;
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         [$categories, $totalCountCallBack] = $this->getCategoriesWhere($where, $limit, $offset);
 
         foreach ($categories as $key => $category) {

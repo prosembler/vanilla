@@ -197,7 +197,7 @@ class DiscussionMergeModel implements SystemCallableInterface
             throw new ClientException($errorMessage, 400, $errorContext);
         }
 
-        if (!empty($typeBlockList) && in_array($discussionType, array_map("strtolower", $typeBlockList))) {
+        if (in_array($discussionType, array_map("strtolower", $typeBlockList))) {
             throw new ClientException($errorMessage, 400, $errorContext);
         }
     }

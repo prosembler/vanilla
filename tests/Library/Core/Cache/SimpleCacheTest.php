@@ -39,7 +39,13 @@ abstract class SimpleCacheTest extends \Cache\IntegrationTests\SimpleCacheTest {
 
     public function setUp(): void {
         parent::setUp();
+        parent::setupService(); // Shim for SimpleCacheTest requiring PHPUnit 11+
         $this->legacyCache = $this->createLegacyCache();
+    }
+
+    public function tearDown(): void {
+        parent::tearDown();
+        parent::tearDownService();  // Shim for SimpleCacheTest requiring PHPUnit 11+
     }
 
     /**

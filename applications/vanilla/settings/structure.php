@@ -1,6 +1,13 @@
 <?php
 use Vanilla\Dashboard\Models\RecordStatusModel;
+use Vanilla\Forum\Digest\DigestContentModel;
+use Vanilla\Forum\Digest\DigestModel;
+use Vanilla\Forum\Digest\UserDigestModel;
 use Vanilla\Forum\Models\CommunityManagement\EscalationModel;
+use Vanilla\Forum\Models\CommunityManagement\ReportModel;
+use Vanilla\Forum\Models\CommunityManagement\ReportReasonModel;
+use Vanilla\Forum\Models\PostFieldModel;
+use Vanilla\Forum\Models\PostMetaModel;
 use Vanilla\Forum\Models\PostTypeModel;
 use Vanilla\Premoderation\ApprovalPremoderator;
 
@@ -735,9 +742,17 @@ $Construct
     ->column("dateInserted", "datetime", false, ["index.recordType"])
     ->set();
 
+PostFieldModel::structure($Construct);
 PostTypeModel::structure($Construct);
+PostMetaModel::structure($Construct);
 
 EscalationModel::structure($Construct);
+ReportModel::structure($Construct);
+ReportReasonModel::structure($Construct);
+
+DigestModel::structure($Construct);
+DigestContentModel::structure($Construct);
+UserDigestModel::structure($Construct);
 
 // Add stub content
 include PATH_APPLICATIONS . DS . "vanilla" . DS . "settings" . DS . "stub.php";

@@ -115,7 +115,7 @@ class LoggerTest extends BootstrapTestCase
      */
     public function testUnknownLevelPriority(): void
     {
-        //$this->expectNotice();
+        $this->expectExceptionMessage("Unknown log level: foo.");
         \Logger::levelPriority("foo");
     }
 

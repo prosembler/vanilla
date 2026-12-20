@@ -23,7 +23,7 @@ class SchemaFiltersTest extends TestCase
     public function testEncodeEmptyString()
     {
         $testValidation = new Validation();
-        $testSchema = new Schema("foo");
+        $testSchema = new Schema(["foo"]);
         $testField = new ValidationField($testValidation, $testSchema, $testSchema);
         $testValue = "";
         $encoded = SchemaFilters::encodeValue($testValue, $testField);
@@ -39,8 +39,8 @@ class SchemaFiltersTest extends TestCase
     public function testEncodeString()
     {
         $testValidation = new Validation();
-        $testSchema = new Schema("foo");
-        $testField = new ValidationField($testValidation, $testSchema, $testSchema);
+        $testSchema = new Schema(["foo"]);
+        $testField = new ValidationField($testValidation, $testSchema, $testSchema, "");
         $testValue = ["foo" => "bar"];
         $encoded = SchemaFilters::encodeValue($testValue, $testField);
         $this->assertSame('{"foo":"bar"}', $encoded);
@@ -55,8 +55,8 @@ class SchemaFiltersTest extends TestCase
     public function testDecodeWithNullString()
     {
         $testValidation = new Validation();
-        $testSchema = new Schema("foo");
-        $testField = new ValidationField($testValidation, $testSchema, $testSchema);
+        $testSchema = new Schema(["foo"]);
+        $testField = new ValidationField($testValidation, $testSchema, $testSchema, "");
         $testValue = "null";
         $decoded = SchemaFilters::decodeValue($testValue, $testField);
         $this->assertNull($decoded);
@@ -68,8 +68,8 @@ class SchemaFiltersTest extends TestCase
     public function testDecodeWithUnUnserializableString()
     {
         $testValidation = new Validation();
-        $testSchema = new Schema("foo");
-        $testField = new ValidationField($testValidation, $testSchema, $testSchema);
+        $testSchema = new Schema(["foo"]);
+        $testField = new ValidationField($testValidation, $testSchema, $testSchema, "");
         $testValue = "apos'trophe";
         $decoded = SchemaFilters::decodeValue($testValue, $testField);
         $this->assertNull($decoded);

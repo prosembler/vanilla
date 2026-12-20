@@ -352,7 +352,13 @@ class EventManagerTest extends SharedBootstrapTestCase
      */
     public function testMaxPriority()
     {
-        //$this->expectNotice();
+        set_error_handler(
+            static function ( $errno, $errstr ) {
+                restore_error_handler();
+                throw new \Exception( $errstr, $errno );
+            }
+        );
+        $this->expectExceptionMessage("Events cannot have a priority greater than " . EventManager::PRIORITY_MAX . ".");
         $em = new EventManager();
 
         $arr = [];

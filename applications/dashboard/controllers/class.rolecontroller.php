@@ -27,7 +27,7 @@ class RoleController extends DashboardController
     private int $AffectedUsers;
     private int $OrphanedUsers;
     private Gdn_DataSet $ReplacementRoles;
-    private stdClass|array|bool $Role;
+    protected stdClass|array|bool $Role;
 
     /**
      * RoleController constructor.

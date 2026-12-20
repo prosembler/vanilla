@@ -48,7 +48,7 @@ if (!function_exists("getPostMeta")):
         if (\Vanilla\FeatureFlagHelper::featureEnabled(\Vanilla\Forum\Models\PostTypeModel::FEATURE_POST_TYPES_AND_POST_FIELDS)) {
             $internalClient = \Gdn::getContainer()->get(\Vanilla\Http\InternalClient::class);
             $discussion = $internalClient->get("/discussions/$discussionID?expand=postMeta")->getBody();
-            $discussionPostMeta = $discussion["postMeta"];
+            $discussionPostMeta = $discussion["postMeta"] ?? null;
             $postFieldConfigs = $internalClient->get("/post-fields", ["isActive" => true])->getBody();
 
             $postFields = [];

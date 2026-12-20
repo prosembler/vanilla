@@ -66,7 +66,7 @@ class UserMentionsApiController extends AbstractApiController
         ]);
         $query = $in->validate($query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $result = $this->userMentionModel->getByUser($userID, $limit, $offset);
 
         $out = $this->schema([":a" => $this->getUserMentionSchema()], "out");

@@ -6,7 +6,6 @@
  * @since 2.0.17.9
  */
 
-use Garden\Schema\Schema;
 use Vanilla\Formatting\FormatService;
 use Vanilla\Web\TwigStaticRenderer;
 
@@ -706,6 +705,7 @@ class PromotedContentModule extends Gdn_Module
                 "CategoryUrl",
             ];
 
+            $url = '';
             switch (strtolower($contentType)) {
                 case "comment":
                     $itemFields = array_merge($itemFields, ["CommentID"]);
@@ -742,15 +742,9 @@ class PromotedContentModule extends Gdn_Module
             foreach ($roles as $role) {
                 $roleNames[] = val("Name", $role);
             }
-            // check
-            $rankName = null;
-            if (class_exists("RankModel") && \Gdn::addonManager()->isEnabled("Ranks", "addon")) {
-                $rankName = val("Name", RankModel::ranks(val("RankID", $user)), null);
-            }
             $userProperties = [
                 "Url" => url(userUrl($user), true),
                 "PhotoUrl" => userPhotoUrl($user),
-                "RankName" => $rankName,
                 "RoleNames" => $roleNames,
                 "CssClass" => val("_CssClass", $user),
             ];

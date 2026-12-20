@@ -127,7 +127,7 @@ abstract class SearchQuery
 
         $types = $this->getQueryParameter("types");
         if (!empty($types)) {
-            $this->setFilter("type.keyword", $types, false, SearchQuery::FILTER_OP_OR, false);
+            $this->setFilter("type.keyword", $types, false, SearchQuery::FILTER_OP_OR);
         }
 
         // Give each of the search types a chance to validate the query object.

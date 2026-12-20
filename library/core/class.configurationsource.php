@@ -127,6 +127,8 @@ class Gdn_ConfigurationSource extends Gdn_Pluggable
     {
         $LoadedFromCache = false;
         $UseCache = false;
+        $CachedConfigData = null;
+        $FileKey = null;
         if ($Parent && $Parent->caching()) {
             $FileKey = sprintf(Gdn_Configuration::CONFIG_FILE_CACHE_KEY, $File);
             if (Gdn::cache()->type() == Gdn_Cache::CACHE_TYPE_MEMORY && Gdn::cache()->activeEnabled()) {

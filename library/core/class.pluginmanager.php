@@ -860,7 +860,7 @@ class Gdn_PluginManager extends Gdn_Pluggable implements ContainerInterface
      */
     public function callMethodOverride($sender, $className, $methodName)
     {
-        $callback = $this->getCallback($className, $methodName, "Override");
+        $callback = $this->getCallback($className, $methodName);
         if (is_callable($callback)) {
             return call_user_func($callback, $sender, val("RequestArgs", $sender, []));
         }
@@ -891,7 +891,7 @@ class Gdn_PluginManager extends Gdn_Pluggable implements ContainerInterface
      */
     public function callNewMethod($sender, $className, $methodName)
     {
-        $callback = $this->getCallback($className, $methodName, "Create");
+        $callback = $this->getCallback($className, $methodName);
         if (is_callable($callback)) {
             return call_user_func($callback, $sender, val("RequestArgs", $sender, []));
         }
@@ -1239,8 +1239,7 @@ class Gdn_PluginManager extends Gdn_Pluggable implements ContainerInterface
         }
 
         $pluginClass = $addon->getPluginClass();
-
-        if ($callback && !empty($pluginClass) && class_exists($pluginClass)) {
+        if ($callback && class_exists($pluginClass)) {
             $plugin = $this->eventManager->getContainer()->get($pluginClass);
             if (method_exists($plugin, "setAddon")) {
                 $plugin->setAddon($addon);

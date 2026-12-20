@@ -55,7 +55,7 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
     private bool $Leaving;
     private array $GenderOptions;
     /** @var int|mixed */
-    private mixed $InvitationCode;
+    protected mixed $InvitationCode;
 
     /**
      * Setup error message & override MasterView for popups.
@@ -824,6 +824,7 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
             $currentUserID = Gdn::session()->UserID;
 
             // Evaluate the existing users for matches.
+            $userRow = [];
             foreach ($existingUsers as $index => $userRow) {
                 if ($emailUnique && $canMatchEmail && $userRow["Email"] == $submittedEmail) {
                     // An email match overrules any other options.
@@ -1355,7 +1356,7 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
         } catch (\Garden\Schema\ValidationException $ex) {
             foreach ($ex->getValidation()->getErrors() as $error) {
                 if ($this->getShowConnectSynchronizeErrors()) {
-                    $userModel->Validation->addValidationResult($error["field"], $error["message"]);
+                    $userModel->Validation->addValidationResult($error["field"] ?? "", $error["message"]);
                 } else {
                     unset($profileFields[$error["field"]]);
                 }
@@ -1836,6 +1837,7 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
                 $this->applyValidationOnCustomProfileFields();
             }
 
+            $values = [];
             try {
                 $values = $this->Form->formValues();
                 $values = $this->UserModel->filterForm($values, true);
@@ -2155,6 +2157,7 @@ class EntryController extends Gdn_Controller implements LoggerAwareInterface
             $this->Form->validateRule("Email", "ValidateRequired");
 
             if ($this->Form->errorCount() == 0) {
+                $email = "";
                 try {
                     $email = $this->Form->getFormValue("Email");
                     if (!$this->UserModel->passwordRequest($email)) {

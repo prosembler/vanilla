@@ -299,8 +299,8 @@ class UploadedFile
         [$width, $height] = $size;
         $options = [
             "crop" => false,
-            "height" => $height ?? 0,
-            "width" => $width ?? 0,
+            "height" => $height,
+            "width" => $width,
         ];
 
         if ($this->getSizeLimitsEnabled()) {

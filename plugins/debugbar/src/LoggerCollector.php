@@ -23,7 +23,8 @@ class LoggerCollector extends MessagesCollector {
     /**
      * {@inheritdoc}
      */
-    public function log($level, $message, array $context = []) {
+    public function log($level, $message, array $context = []): void
+    {
         $message = formatString($message, $context);
 
         if (is_array($message)) {
@@ -55,7 +56,8 @@ class LoggerCollector extends MessagesCollector {
         $this->messages[] = $row;
     }
 
-    public function getWidgets() {
+    public function getWidgets(): array
+    {
         $name = $this->getName();
         return [
             "$name" => [

@@ -6,7 +6,6 @@ namespace VanillaTests\APIv2;
 
 use Exception;
 use Garden\Web\Exception\ForbiddenException;
-use Garden\Web\Exception\NotFoundException;
 use VanillaReactionModel;
 use VanillaTests\ExpectExceptionTrait;
 use VanillaTests\Forum\Utils\CommunityApiTestTrait;

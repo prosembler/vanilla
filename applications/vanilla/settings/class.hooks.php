@@ -322,17 +322,15 @@ class VanillaHooks extends Gdn_Plugin
      */
     public function discussionController_afterDiscussionBody_handler($sender)
     {
-        /*  */
         // Allow disabling of inline tags.
         if (!c("Vanilla.Tagging.DisableInline", false)) {
             if (!property_exists($sender->EventArguments["Object"], "CommentID")) {
                 $discussionID = property_exists($sender, "DiscussionID") ? $sender->DiscussionID : 0;
-
                 if (!$discussionID) {
                     return;
                 }
 
-                $tagModule = new TagModule($sender);
+                $tagModule = new TagModule();
                 echo $tagModule->inlineDisplay();
             }
         }
@@ -1498,6 +1496,7 @@ class VanillaHooks extends Gdn_Plugin
     public function rootController_bestOfOld_create($sender, $reaction = "everything")
     {
         // Load all of the reaction types.
+        $reactionTypes = [];
         try {
             $reactionTypes = VanillaReactionModel::getReactionTypes(["Class" => "Positive", "Active" => 1]);
             $sender->setData("ReactionTypes", $reactionTypes);
@@ -1602,6 +1601,7 @@ class VanillaHooks extends Gdn_Plugin
     {
         Gdn_Theme::section("BestOf");
         // Load all of the reaction types.
+        $reactionTypes = [];
         try {
             $reactionTypes = VanillaReactionModel::getReactionTypes(["Class" => "Positive", "Active" => 1]);
 

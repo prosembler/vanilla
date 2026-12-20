@@ -60,6 +60,7 @@ class Gdn_Statistics extends Gdn_Pluggable
             $timestamp = self::time();
         }
 
+        $result = "";
         if ($slotType == "d") {
             $result = gmdate("Ymd", $timestamp);
         } elseif ($slotType == "w") {

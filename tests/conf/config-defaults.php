@@ -8,3 +8,6 @@ $Configuration["auditLog"]["enabled"] = false;
 
 $Configuration["Garden"]["User"]["ValidationLength"] = "{3,60}";
 $Configuration["Garden"]["User"]["ValidationRegex"] = "\p{N}\p{L}\p{M}\p{P}\p{Zs}";
+
+$Configuration['Garden']['Theme'] = 'theme-foundation';
+$Configuration['Garden']['MobileTheme'] = 'theme-foundation';

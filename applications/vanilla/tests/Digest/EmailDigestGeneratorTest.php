@@ -285,7 +285,7 @@ class EmailDigestGeneratorTest extends SiteTestCase
         $c = 1;
         $categoryColumns = ["name", "url", "iconUrl", "unsubscribeLink", "discussions"];
         foreach ($trendingDiscussion["Category"] as $categoryID => $categoryData) {
-            if ($c = 1) {
+            if ($c == 1) {
                 foreach ($categoryData as $column => $value) {
                     $this->assertContains($column, $categoryColumns);
                 }

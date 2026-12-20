@@ -2188,7 +2188,7 @@ REGEX;
         $state = $this->lexer->SaveState();
 
         $end_tag = $this->lexer->tagmarker."/".$tag_name.$this->lexer->end_tagmarker;
-
+        $end_tag_params = '';
         if ($this->debug) {
             Debugger::debug("<b>Internal_ProcessVerbatimTag:</b> tag <tt>[".htmlspecialchars($tag_name)
                 ."]</tt> uses verbatim content: searching for $end_tag...<br>\n");

@@ -28,7 +28,7 @@ class TagModelTest extends \VanillaTests\SiteTestCase
     /** @var TagModel */
     private $tagModel;
 
-    protected static $addons = ["roletracker"];
+    protected static $addons = [];//"roletracker"];
 
     /**
      * @inheritdoc

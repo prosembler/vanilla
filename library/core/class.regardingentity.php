@@ -434,7 +434,6 @@ class Gdn_RegardingEntity extends Gdn_Pluggable
                             "InsertUserID" => $this->UserID,
                         ]);
                     }
-
                     break;
 
                 case "conversation":
@@ -446,16 +445,12 @@ class Gdn_RegardingEntity extends Gdn_Pluggable
                     if (!sizeof($userList)) {
                         throw new Exception(
                             sprintf(
-                                t(
-                                    "The userlist provided for collaboration on '%s:%s' is invalid.",
-                                    $this->Type,
-                                    $this->ForeignType
-                                )
+                                t("The userlist provided for collaboration on '%s:%s' is invalid.", $this->Type)
                             )
                         );
                     }
 
-                    $conversationID = $conversationModel->save(
+                    $conversationModel->save(
                         [
                             "To" => "Admins",
                             "Body" => $this->CollaborativeTitle,
@@ -464,7 +459,6 @@ class Gdn_RegardingEntity extends Gdn_Pluggable
                         ],
                         $conversationMessageModel
                     );
-
                     break;
             }
         }

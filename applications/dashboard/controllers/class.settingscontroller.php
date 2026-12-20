@@ -66,11 +66,11 @@ class SettingsController extends DashboardController
     /** @var Gdn_Configuration|mixed */
     private mixed $InviteExpiration;
     /** @var Gdn_Configuration|mixed */
-    private mixed $InviteTarget;
+    public mixed $InviteTarget;
     /** @var array|string[] */
-    private array $RegistrationMethods;
+    protected array $RegistrationMethods;
     private array $InvitationOptions;
-    private array $InviteExpirationOptions;
+    public array $InviteExpirationOptions;
 
     /**
      * SettingsController constructor.
@@ -522,6 +522,8 @@ class SettingsController extends DashboardController
          * 2) if the current avatar is not a svg file but the uploaded file is a svg file
          * 3) if the current avatar is not a svg file but the uploaded file is a svg file
          */
+        $crop = null;
+        $source = null;
         if (
             (($isImageUploaded && !$isSvg && $ext !== "svg") || (!$isImageUploaded && $ext !== "svg")) &&
             $avatar &&
@@ -1256,10 +1258,10 @@ class SettingsController extends DashboardController
         if ($Op) {
             switch (strtolower($Op)) {
                 case "enable":
-                    $this->enableLocale($LocaleKey, val($LocaleKey, $AvailableLocales), $EnabledLocales);
+                    $this->enableLocale($LocaleKey, val($LocaleKey, $AvailableLocales));
                     break;
                 case "disable":
-                    $this->disableLocale($LocaleKey, val($LocaleKey, $AvailableLocales), $EnabledLocales);
+                    $this->disableLocale($LocaleKey, val($LocaleKey, $AvailableLocales));
             }
         }
 

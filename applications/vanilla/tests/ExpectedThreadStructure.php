@@ -33,7 +33,7 @@ class ExpectedThreadStructure implements \JsonSerializable
         }
     }
 
-    public function comment(array $comment, ExpectedThreadStructure $children = null): static
+    public function comment(array $comment, ?ExpectedThreadStructure $children = null): static
     {
         $this->expected[] = [
             "type" => "comment",

@@ -581,7 +581,7 @@ class CommentModel extends Gdn_Model implements
             Model::OPT_OFFSET => $offset,
         ];
         $presetOrderBy = $this->orderBy();
-        if (isset($presetOrderBy)) {
+        if (isset($presetOrderBy[0])) {
             $options[Model::OPT_ORDER] = $presetOrderBy[0][0];
             $options[Model::OPT_DIRECTION] = $presetOrderBy[0][1];
         }
@@ -1988,11 +1988,9 @@ TWIG;
         $this->getEventManager()->dispatch($event);
         $parentRecordType = $comment["parentRecordType"] ?? "discussion";
         $handler = $this->getParentHandler($parentRecordType);
-        if (isset($parentRecordType, $this->parentHandlers)) {
-            $handler->handleCommentDelete($comment);
-            $log = val("Log", $options, "Delete");
-            LogModel::insert($log, "Comment", $comment, val("LogOptions", $options, []));
-        }
+        $handler->handleCommentDelete($comment);
+        $log = val("Log", $options, "Delete");
+        LogModel::insert($log, "Comment", $comment, val("LogOptions", $options, []));
 
         if ($options["parentCommentDelete"] ?? true) {
             $this->threadModel->handleParentCommentDeleteSideEffects($comment);
@@ -2081,7 +2079,7 @@ TWIG;
      * Determines whether or not the current user can edit a comment.
      *
      * @param object|array $comment The comment to examine.
-     * @param int &$timeLeft Sets the time left to edit or 0 if not applicable.
+     * @param ?int &$timeLeft Sets the time left to edit or 0 if not applicable.
      *
      * @return bool Returns true if the user can edit or false otherwise.
      */

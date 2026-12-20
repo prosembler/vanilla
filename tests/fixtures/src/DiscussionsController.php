@@ -85,7 +85,7 @@ class DiscussionsController
     {
     }
 
-    public function post_noMap($query, $body, $data)
+    public function post_nomap($query, $body, $data)
     {
     }
 

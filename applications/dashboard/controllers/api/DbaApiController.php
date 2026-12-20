@@ -115,7 +115,7 @@ class DbaApiController extends AbstractApiController
                         $specialActions[] = new LongRunnerAction(CategoryModel::class, "recalculateAllCountAlls", []);
                     } elseif ($aggregate === "LastPost") {
                         $option = clone $option;
-                        $option->setAggregates(["LastPost"]);
+                        $option->setAggregates(["category.LastPost"]);
                         $actions[] = new LongRunnerAction(AggregateCountModel::class, "processAggregateOption", [
                             $option,
                             $body["batchSize"] ?? null,
@@ -123,7 +123,7 @@ class DbaApiController extends AbstractApiController
                     } elseif ($aggregate === "countChildComments" || $aggregate === "scoreChildComments") {
                         // We need to calculate the depth of all comments first.
                         $option = clone $option;
-                        $option->setAggregates(["depth"]);
+                        $option->setAggregates(["comment.depth"]);
                         $actions[] = new LongRunnerAction(AggregateCountModel::class, "processAggregateOption", [
                             $option,
                             $body["batchSize"] ?? null,

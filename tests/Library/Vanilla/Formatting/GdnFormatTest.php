@@ -126,7 +126,7 @@ class GdnFormatTest extends MinimalContainerTestCase
      */
     public function provideHtml(): array
     {
-        return $this->createFixtureDataProvider("/formats/html");
+        return $this->createFixtureDataProvider("formats/html");
     }
 
     /**
@@ -134,7 +134,7 @@ class GdnFormatTest extends MinimalContainerTestCase
      */
     public function provideBBCode(): array
     {
-        return $this->createFixtureDataProvider("/formats/bbcode");
+        return $this->createFixtureDataProvider("formats/bbcode");
     }
 
     /**
@@ -142,7 +142,7 @@ class GdnFormatTest extends MinimalContainerTestCase
      */
     public function provideMarkdown(): array
     {
-        return $this->createFixtureDataProvider("/formats/markdown");
+        return $this->createFixtureDataProvider("formats/markdown");
     }
 
     /**
@@ -150,7 +150,7 @@ class GdnFormatTest extends MinimalContainerTestCase
      */
     public function provideText(): array
     {
-        return $this->createFixtureDataProvider("/formats/text");
+        return $this->createFixtureDataProvider("formats/text");
     }
 
     /**
@@ -158,7 +158,7 @@ class GdnFormatTest extends MinimalContainerTestCase
      */
     public function provideTextEx(): array
     {
-        return $this->createFixtureDataProvider("/formats/textex");
+        return $this->createFixtureDataProvider("formats/textex");
     }
 
     /**
@@ -166,7 +166,7 @@ class GdnFormatTest extends MinimalContainerTestCase
      */
     public function provideWysiwyg(): array
     {
-        return $this->createFixtureDataProvider("/formats/wysiwyg");
+        return $this->createFixtureDataProvider("formats/wysiwyg");
     }
 
     /**

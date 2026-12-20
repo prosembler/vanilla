@@ -122,10 +122,9 @@ class AuthenticatorsApiController extends AbstractApiController
         $out = $this->schema([":a" => new UserAuthenticationProviderFragmentSchema()], "out");
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
 
         $where = ApiUtils::queryToFilters($in, $query);
-
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $rows = $this->authenticatorModel->getWhere($where, "", "asc", $limit, $offset)->resultArray();
         $result = array_map([$this->authenticatorModel, "normalizeRow"], $rows);
 

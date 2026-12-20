@@ -26,6 +26,7 @@ class SettingsModule extends Gdn_Module
      */
     public static function isRemovable($type, $name)
     {
+        $isRemovable = false;
         switch ($type) {
             case self::TYPE_APPLICATION:
                 $applicationManager = Gdn::factory("ApplicationManager");

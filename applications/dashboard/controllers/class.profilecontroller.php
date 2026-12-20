@@ -65,20 +65,22 @@ class ProfileController extends Gdn_Controller
     /** @var LongRunner */
     private $longRunner;
 
-    private ActivityModel $ActivityModel;
+    public ActivityModel $ActivityModel;
     private $ProfileUserID;
     public UserModel $UserModel;
     private array $GenderOptions;
     private bool $isOwnProfile;
-    private int $InvitationsLeft;
+    protected int $InvitationsLeft;
     private int $InvitationCount;
-    private Gdn_DataSet $InvitationData;
-    private bool|PagerModule $Pager;
+    public Gdn_DataSet $InvitationData;
+    public bool|PagerModule $Pager;
     private $_ProfileTabs;
     private $_CurrentTab;
     private array $Roles;
     private Gdn_DataSet $RoleData;
     public $CssClass;
+    public $DiscussionData;
+    public $ShowOptions;
 
     /**
      * Prep properties.

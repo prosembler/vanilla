@@ -45,7 +45,6 @@ class TagEvent implements TrackingEventInterface
         int $recordID,
         string $recordType,
         array $record,
-        $sender = null
     ) {
         $this->action = "add";
         $this->type = self::COLLECTION_NAME;

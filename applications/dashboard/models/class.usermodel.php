@@ -35,7 +35,6 @@ use Vanilla\Dashboard\Models\UserVisitUpdater;
 use Vanilla\Dashboard\UserPointsModel;
 use Vanilla\Events\LegacyDirtyRecordTrait;
 use Vanilla\Exception\Database\NoResultsException;
-use Vanilla\FeatureFlagHelper;
 use Vanilla\Formatting\DateTimeFormatter;
 use Vanilla\Formatting\Formats\HtmlFormat;
 use Vanilla\Logger;
@@ -1378,7 +1377,7 @@ class UserModel extends Gdn_Model implements
      *
      * @param string $uniqueID The user's unique key in the other authentication system.
      * @param string $providerKey The key of the system providing the authentication.
-     * @param array $userData Data to go in the user table.
+     * @param ?array $userData Data to go in the user table.
      * @param array $options Additional connect options.
      * @param bool $added Set to true when a user is registered.
      * @return int|false The new/existing user ID or **false** if there was an error connecting.
@@ -1394,7 +1393,7 @@ class UserModel extends Gdn_Model implements
             self::OPT_NO_ACTIVITY => true,
             self::OPT_SYNC_EXISTING => true,
             self::OPT_ROLE_SYNC => $this->getConnectRoleSync(),
-            self::OPT_LOG_ROLE_CHANGES => Gdn::config("ExtraLogging.Enabled", false),
+            self::OPT_LOG_ROLE_CHANGES => Gdn::config("ExtraLogging.Enabled"),
         ];
 
         if (empty($uniqueID)) {
@@ -1406,13 +1405,12 @@ class UserModel extends Gdn_Model implements
 
         $isTrustedProvider = $provider["Trusted"] ?? false;
         $updateByUsername = $provider["UpdateByUsername"] ?? false;
-
-        $saveRoles = $saveRolesRegister = false;
+        $saveRolesRegister = false;
 
         // Trusted providers can sync roles.
         if ($isTrustedProvider && !empty($userData["Roles"])) {
             saveToConfig("Garden.SSO.SyncRoles", true, false);
-            $saveRoles = $saveRolesRegister = true;
+            $saveRolesRegister = true;
         }
 
         $userID = false;

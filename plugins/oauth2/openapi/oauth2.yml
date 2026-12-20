@@ -141,5 +141,5 @@ components:
             $ref: "#/components/schemas/OAuth2AuthenticatorPost"
         OAuth2Authenticator:
             allOf:
-                - $ref: "#/components/schemas/AuthenticatorFragment"
+                - $ref: "#/components/schemas/AuthenticatorTypeFragment"
                 - $ref: "#/components/schemas/OAuth2AuthenticatorPost"

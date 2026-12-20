@@ -112,8 +112,7 @@ class EscalationsApiController extends \AbstractApiController
 
         $filters = ApiUtils::queryToFilters($in, $query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $escalations = $this->escalationsModel->queryEscalations($filters, [
             Model::OPT_ORDER => $query["sort"],
             Model::OPT_LIMIT => $limit,

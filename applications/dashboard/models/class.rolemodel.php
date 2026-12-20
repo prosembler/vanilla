@@ -11,12 +11,10 @@ use Garden\Schema\Schema;
 use Garden\Schema\ValidationField;
 use Garden\Web\Exception\NotFoundException;
 use Vanilla\ApiUtils;
-use Vanilla\Community\Events\CategoryEvent;
 use Vanilla\Contracts\Models\FragmentFetcherInterface;
 use Vanilla\Dashboard\Events\RoleEvent;
 use Vanilla\Models\ModelCache;
 use Vanilla\Models\PermissionFragmentSchema;
-use Vanilla\Models\UserFragmentSchema;
 
 /**
  * Handles role data.
@@ -310,7 +308,7 @@ class RoleModel extends Gdn_Model implements FragmentFetcherInterface
             case self::TYPE_GUEST:
                 $backRoleIDs = $roleModel->modelCache->getCachedOrHydrate(
                     ["userRoleTable", "defaultRoles" => $type],
-                    function () use ($type, $roleModel) {
+                    function () use ($roleModel) {
                         $roleIDs = $roleModel
                             ->createSql()
                             ->from("UserRole")
@@ -508,14 +506,14 @@ class RoleModel extends Gdn_Model implements FragmentFetcherInterface
     {
         $permissionModel = Gdn::permissionModel();
         $roleIDs = (array) $roleID;
+        $limitToSuffix = "";
 
         foreach ($roleIDs as $iD) {
             $role = self::roles($iD);
             $limitToSuffix = val("CanSession", $role, true) ? "" : "View";
         }
 
-        $result = $permissionModel->getPermissions($roleIDs, $limitToSuffix);
-        return $result;
+        return $permissionModel->getPermissions($roleIDs, $limitToSuffix);
     }
 
     /**

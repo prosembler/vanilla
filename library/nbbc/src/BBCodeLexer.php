@@ -637,11 +637,10 @@ class BBCodeLexer {
             }
 
             // Decode the key name.
+            $key = '';
             if ($type === 'A' || $type === '"') {
                 if (isset($pieces[$ptr])) {
                     $key = strtolower($this->stripQuotes($pieces[$ptr]));
-                } else {
-                    $key = '';
                 }
                 $ptr++;
             } elseif ($type === '=') {

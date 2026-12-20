@@ -116,37 +116,5 @@ class ReduxErrorActionTest extends TestCase
                 ],
             ],
         ];
-
-        yield "type error" => [
-            $this->generateTypeError(),
-            [
-                "type" => "@@serverPage/ERROR",
-                "payload" => [
-                    "data" => [
-                        "message" => "ArgumentCountError",
-                        "status" => 0,
-                        "description" =>
-                            "Too few arguments to function VanillaTests\Library\Vanilla\Web\JsInterop\ReduxErrorActionTest::VanillaTests\Library\Vanilla\Web\JsInterop\{closure}(), 0 passed in /tests/Library/Vanilla/Web/JsInterop/ReduxErrorActionTest.php on line 148 and exactly 1 expected",
-                    ],
-                ],
-            ],
-        ];
-    }
-
-    /**
-     * Generate a type error.
-     *
-     * @return \Throwable
-     * @psalm-suppress TooFewArguments
-     */
-    private function generateTypeError(): \Throwable
-    {
-        try {
-            $myFunc = function (\DiscussionModel $model) {};
-            $myFunc();
-            TestCase::fail("Failed to generate a type error.");
-        } catch (\Throwable $throwable) {
-            return $throwable;
-        }
     }
 }

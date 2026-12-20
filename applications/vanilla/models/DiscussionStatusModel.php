@@ -91,7 +91,7 @@ class DiscussionStatusModel
         $this->discussionModel->saveToSerializedColumn("Attributes", $discussionID, "StatusNotes", $statusNotes);
 
         if ($reason && $existingStatusNotes) {
-            $noReasonChange = strcmp($reason, $existingStatusNotes ?? "") === 0;
+            $noReasonChange = strcmp($reason, $existingStatusNotes) === 0;
         } else {
             $noReasonChange = true;
         }
@@ -201,6 +201,7 @@ class DiscussionStatusModel
      */
     public function tryGetStatusFragment(int $statusID): ?array
     {
+        $status = [];
         try {
             $status = $this->recordStatusModel->selectSingle(["statusID" => $statusID]);
             return RecordStatusModel::getSchemaFragment()->validate($status);

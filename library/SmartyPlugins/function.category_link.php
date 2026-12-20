@@ -13,8 +13,8 @@
  */
 function smarty_function_category_link($params, &$smarty)
 {
-    $path = val("path", $params, "", true);
-    $text = val("text", $params, "", true);
+    $path = val("path", $params, "");
+    $text = val("text", $params, "");
     $wrap = val("wrap", $params, "li");
     return Gdn_Theme::link(
         "category",

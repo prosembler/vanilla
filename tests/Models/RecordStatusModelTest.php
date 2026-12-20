@@ -17,7 +17,7 @@ use VanillaTests\SiteTestCase;
  */
 class RecordStatusModelTest extends SiteTestCase
 {
-    public static $addons = ["ideation", "qna"];
+    public static $addons = ["qna"]; //"ideation",
 
     /** @var RecordStatusModel */
     private $recordStatusModel;

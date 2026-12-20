@@ -25,7 +25,7 @@ public function DiscussionController_AfterDiscussionFilters_Handler($sender) {
 
 echo panelHeading(t('Topics of Interest'));
 
-$TagModule = new TagModule($Sender);
+$TagModule = new TagModule($sender);
             echo '<span id="TOI">'.$TagModule.'</span>';
 
 

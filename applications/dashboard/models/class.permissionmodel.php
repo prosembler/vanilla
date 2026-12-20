@@ -866,7 +866,7 @@ class PermissionModel extends Gdn_Model implements LoggerAwareInterface
                     }
 
                     $juncData = $sQL->get()->resultArray();
-                } elseif (!empty($junctionID)) {
+                } else {
                     // Here we are getting permissions for all roles.
                     $juncData = $sQL
                         ->select("r.RoleID, r.Name, r.CanSession")

@@ -15,7 +15,6 @@ use Vanilla\Analytics\SearchDiscussionEventProvider;
 use Vanilla\Dashboard\Controllers\Api\GpcApiController;
 use Vanilla\Dashboard\Models\AttachmentService;
 use Vanilla\Forum\Controllers\Pages\AdminContentPageController;
-use Vanilla\Dashboard\Models\AutomationRuleModel;
 use Vanilla\Forum\Controllers\Pages\CategoryListPageController;
 use Vanilla\Forum\Controllers\Pages\DiscussionListPageController;
 use Vanilla\Forum\Controllers\Pages\DiscussionPageController;

@@ -90,7 +90,7 @@ class CollectionsApiController extends \AbstractApiController
         ]);
         $query = $in->validate($query);
         $options = [];
-        [$options["offset"], $options["limit"]] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$options["offset"], $options["limit"]] = queryPagerToOffsetLimit($query);
 
         $where = ApiUtils::queryToFilters($in, $query);
         if (isset($query["collectionID"])) {
@@ -250,8 +250,6 @@ class CollectionsApiController extends \AbstractApiController
         }
         $query = $in->validate($query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
         $expand = $query["expand"] ?? [];
 
         $where = ApiUtils::queryToFilters($in, $query);
@@ -260,6 +258,7 @@ class CollectionsApiController extends \AbstractApiController
             $where["collectionID"] = $query["collectionID"];
         }
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $totalRecordCount = $this->collectionRecordModel->getCount($where);
         $results = [];
         if ($totalRecordCount > 0) {

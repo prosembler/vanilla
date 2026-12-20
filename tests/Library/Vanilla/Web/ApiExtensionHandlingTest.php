@@ -12,7 +12,7 @@ use VanillaTests\SiteTestCase;
  */
 class ApiExtensionHandlingTest extends SiteTestCase
 {
-    protected static $addons = ["CustomTheme"];
+    protected static $addons = [];//"CustomTheme"];
 
     /**
      * Test that the

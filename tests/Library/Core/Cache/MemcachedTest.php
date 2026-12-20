@@ -5,9 +5,7 @@
 
 namespace VanillaTests\Library\Core\Cache;
 
-use PHPUnit\Framework\SkippedTestSuiteError;
 use Vanilla\Cache\ValidatingCacheCacheAdapter;
-use Vanilla\Contracts\ConfigurationInterface;
 use VanillaTests\BootstrapTrait;
 use VanillaTests\MemcachedTestTrait;
 

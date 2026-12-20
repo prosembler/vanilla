@@ -235,10 +235,9 @@ class AddonManagerTest extends VanillaTestCase
         $pluginClassParsed = $classes[$classKey];
         $fileContents = file_get_contents($pluginClassParsed->getFilePath());
         if (preg_match("`function userPhoto`i", $fileContents)) {
-            $this->markTestIncomplete(
-                "We can't test classes that redeclare userPhoto(). {$pluginClassParsed->getFilePath()}"
+            $this->markTestSkipped(
+                "Skipping classes that redeclare userPhoto(). {$pluginClassParsed->getFilePath()}"
             );
-            return;
         }
 
         require_once $pluginClassParsed->getFilePath();
@@ -827,8 +826,7 @@ class AddonManagerTest extends VanillaTestCase
     {
         $this->expectException(\InvalidArgumentException::class);
         $am = $this->createTestManager();
-
-        $addons = $am->lookupAllByType("../../../fixtures/error");
+        $am->lookupAllByType("../../../fixtures/error");
     }
 
     /**

@@ -6,6 +6,7 @@
 namespace VanillaTests\Controllers;
 
 use Garden\Events\ResourceEvent;
+use Garden\Web\Exception\NotFoundException;
 use Gdn;
 use Gdn_UserException;
 use Vanilla\Exception\Database\NoResultsException;
@@ -473,7 +474,7 @@ class LogControllerTest extends SiteTestCase
      */
     public function testAutomationRulesPageThrowsExceptionWhenNoDispatchISProvided(): void
     {
-        $this->expectException(Gdn_UserException::class);
+        $this->expectException(NotFoundException::class);
         $this->expectExceptionMessage("Page Not Found");
         $this->bessy()->get("/log/automationrules/");
     }

@@ -6,7 +6,6 @@
 namespace Vanilla\Utility;
 
 use Garden\Schema\Schema;
-use Garden\Schema\ValidationField;
 
 /**
  * Schema extension that adds profiling to the validation.

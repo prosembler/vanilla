@@ -142,6 +142,8 @@ class ImageResizer
             return $resize;
         }
 
+        $srcImage = null;
+        $destImage = null;
         try {
             $srcImage = $this->createImage($source, $srcType);
             $srcImage = $this->reorientImage($srcImage, $orientation);

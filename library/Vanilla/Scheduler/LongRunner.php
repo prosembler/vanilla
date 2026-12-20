@@ -333,6 +333,7 @@ class LongRunner implements SystemCallableInterface, LoggerAwareInterface
         $resumeIndex = $resumeIndex ?? 0;
         /** @var \Generator[] $generators */
         $generators = [];
+        $action = null;
         for ($i = 0; $i < count($actions); $i++) {
             $action = $actions[$i] ?? null;
             if ($action === null) {

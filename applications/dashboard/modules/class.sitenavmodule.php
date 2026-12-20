@@ -379,7 +379,7 @@ class SiteNavModule extends NavModule
         if (empty($text)) {
             throw new InvalidArgumentException("Text field shouldn't be empty");
         }
-        if (empty($text)) {
+        if (empty($url)) {
             throw new InvalidArgumentException("Url field shouldn't be empty");
         }
         if (!$this->isAllowed($isAllowed)) {

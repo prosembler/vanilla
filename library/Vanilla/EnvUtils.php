@@ -116,7 +116,7 @@ class EnvUtils
         // These are appended to the end of the file.
         if (!empty($keysToUpdate)) {
             // Add a blank line before appending new variables if the last line wasn't empty
-            if (!empty($outputLines) && end($outputLines) !== "") {
+            if (end($outputLines) !== "") {
                 $outputLines[] = "";
             }
             foreach ($keysToUpdate as $key => $value) {

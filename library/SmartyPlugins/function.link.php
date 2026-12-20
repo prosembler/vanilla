@@ -20,10 +20,10 @@
  */
 function smarty_function_link($params, &$smarty)
 {
-    $path = val("path", $params, "", true);
-    $text = val("text", $params, "", true);
-    $noTag = val("notag", $params, false, true);
-    $customFormat = val("format", $params, false, true);
+    $path = val("path", $params, "");
+    $text = val("text", $params, "");
+    $noTag = val("notag", $params, false);
+    $customFormat = val("format", $params, false);
 
     if (!$text && $path != "signinout" && $path != "signin") {
         $noTag = true;

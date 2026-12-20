@@ -221,7 +221,7 @@ class DateTimeFormatter
             return $testTime;
         } else {
             $fallback = $fallback !== false ? $fallback : time();
-            trigger_error(__FUNCTION__ . "called with bad input " . $dateTime, E_USER_NOTICE);
+            trigger_error(__FUNCTION__ . "called with bad input " . $dateTime);
             return $fallback;
         }
     }

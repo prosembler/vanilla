@@ -224,19 +224,11 @@ class UserMetaModel extends Gdn_Model
         $countMetas = count($userMeta);
         if (count($userMeta) > self::SOFT_LIMIT) {
             trigger_error(
-                "User meta for user $userID is at over over the limit with $countMetas meta rows",
-                E_USER_NOTICE
+                "User meta for user $userID is at over over the limit with $countMetas meta rows"
             );
         }
 
-        $userMetaCondensed = $this->condenseUserMeta($userMeta);
-
-        if (is_string($key) && !strstr($key, "%")) {
-            // Someone is requesting a single value.
-            return $userMetaCondensed ?? null;
-        }
-
-        return $userMetaCondensed;
+        return $this->condenseUserMeta($userMeta);
     }
 
     /**

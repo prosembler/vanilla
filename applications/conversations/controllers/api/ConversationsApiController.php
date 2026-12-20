@@ -251,16 +251,15 @@ class ConversationsApiController extends AbstractApiController
             $this->checkModerationPermission();
         }
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
         $active = null;
-        $status = $query["status"];
+        $status = $query["status"] ?? "";
         if ($status == "deleted") {
             $active = false;
         } elseif ($status == "participating") {
             $active = true;
         }
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $conversationMembers = $this->conversationModel->getConversationMembers($id, false, $limit, $offset, $active);
         $data = array_values($conversationMembers);
 
@@ -314,7 +313,8 @@ class ConversationsApiController extends AbstractApiController
         $query = $this->filterValues($query);
         $query = $in->validate($query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
+
         $userID = $this->getSession()->UserID;
         if (!empty($query["insertUserID"])) {
             if ($query["insertUserID"] !== $userID) {

@@ -94,8 +94,8 @@ class ConversationsTest extends AbstractAPIv2Test
         // The current model assign dateUpdated as dateLastViewed which makes the test fail.
         unset($postedConversation["dateLastViewed"], $conversation["dateLastViewed"]);
 
-        $name1 = $postedConversation["name"];
-        $name2 = $conversation["name"];
+        $name1 = $postedConversation["name"] ?? '';
+        $name2 = $conversation["name"] ?? '';
         unset($postedConversation["name"], $conversation["name"]);
         $this->assertStringEndsWith($name1, $name2);
 
@@ -334,7 +334,7 @@ class ConversationsTest extends AbstractAPIv2Test
         // Current user was automatically added.
         $this->assertEquals("circleci", $result["participants"][2]["user"]["name"]);
 
-        $this->assertEquals("Recipient1, Recipient2", $result["name"]);
+        $this->assertEquals("Recipient1, Recipient2", $result["name"] ?? '');
         $this->assertEquals(1, $result["countMessages"]);
     }
 

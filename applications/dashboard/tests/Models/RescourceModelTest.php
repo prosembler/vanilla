@@ -15,6 +15,8 @@ use VanillaTests\SiteTestCase;
  */
 class RescourceModelTest extends SiteTestCase
 {
+    protected $resourceModel;
+
     /**
      * @inheritdoc
      */

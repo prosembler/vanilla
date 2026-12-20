@@ -55,8 +55,6 @@ class DeveloperProfilesApiController extends \AbstractApiController
 
         $query = $schema->validate($query);
 
-        [$offset, $limit] = offsetLimit("p" . $query["page"], $query["limit"]);
-
         $where = [];
         if ($query["name"] ?? false) {
             $where["name LIKE"] = "{$query["name"]}%s";
@@ -66,6 +64,7 @@ class DeveloperProfilesApiController extends \AbstractApiController
             $where["isTracked"] = $query["isTracked"];
         }
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $records = $this->profilesModel->select($where, [
             Model::OPT_ORDER => $query["sort"],
             Model::OPT_OFFSET => $offset,

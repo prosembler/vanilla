@@ -22,6 +22,7 @@ class CategoryFragmentSchema extends Schema
                 "name:s" => "The name of the category.",
                 "description:s?" => "The description of the category.",
                 "url:s" => "Full URL to the category.",
+                "archived:i?" => "Whether the category is archived.",
                 "allowedDiscussionTypes:a?" => "An array of discussion types allowed on the category.",
             ])
         );

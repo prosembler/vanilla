@@ -54,9 +54,8 @@ class SearchApiController extends AbstractApiController
         $in = $this->searchService->buildQuerySchema();
         $query = $in->validate($query);
         $driver = $this->searchService->getActiveDriver($query["driver"] ?? null);
-        // Paging
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $searchResults = $driver->search(
             $query,
             new SearchOptions(
@@ -118,9 +117,7 @@ class SearchApiController extends AbstractApiController
         $query = $in->validate($query);
         $driver = $this->searchService->getActiveDriver($query["driver"] ?? null);
 
-        // Paging
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $searchResults = $driver->search(
             $query,
             new SearchOptions(
@@ -175,9 +172,8 @@ class SearchApiController extends AbstractApiController
         $in = $this->searchService->buildQuerySchema();
         $query = $in->validate($query);
         $driver = $this->searchService->getActiveDriver($query["driver"] ?? null);
-        // Paging
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $searchResults = $driver->search(
             $query,
             new SearchOptions(

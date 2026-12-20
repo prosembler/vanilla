@@ -41,31 +41,26 @@ trait FilterableWidgetTrait
         array $extraOptions = []
     ): Schema {
         $fullSchema = [];
-        $filterTypes = [];
-
         $eventManager = Gdn::getContainer()->get(EventManager::class);
-        $filterTypes = $eventManager->fireFilter("filterableWidgetTrait_beforeGetFilterTypes", $filterTypes);
+        $filterTypes = $eventManager->fireFilter("filterableWidgetTrait_beforeGetFilterTypes", []);
 
         // Every available filter types
-        $filterTypes = $filterTypes + [
+        $filterTypes[] = [
             "category" => t("Category"),
             "group" => t("Group"),
             "featured" => t("Featured"),
             "none" => t("None"),
         ];
-
         $filterTypes = ArrayUtils::pluck($filterTypes, $usedFilterTypes);
 
         // Filter Type
-        $fullSchema += [
-            "filter" => [
-                "type" => "string",
-                "default" => in_array("none", $usedFilterTypes) ? "none" : array_key_first($filterTypes),
-                "x-control" => SchemaForm::dropDown(
-                    new FormOptions(t("Filter By"), t("How the content is going to be filtered.")),
-                    new StaticFormChoices($filterTypes)
-                ),
-            ],
+        $fullSchema["filter"] = [
+            "type" => "string",
+            "default" => in_array("none", $usedFilterTypes) ? "none" : array_key_first($filterTypes),
+            "x-control" => SchemaForm::dropDown(
+                new FormOptions(t("Filter By"), t("How the content is going to be filtered.")),
+                new StaticFormChoices($filterTypes)
+            ),
         ];
 
         // Sub Filter Type for Subcommunity

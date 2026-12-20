@@ -27,7 +27,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testOnlyOneOfErrors(array $properties, int $count = 1)
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::onlyOneOf($properties, $count);
 
         $value = $fn(new \ArrayObject(["a" => 1, "b" => 1, "c" => 1]), $field);
@@ -59,7 +59,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testOnlyOneOfHappy(array $properties, int $count = 1)
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::onlyOneOf($properties, $count);
 
         $value = $fn(["a" => 1, "b" => 1], $field);
@@ -86,7 +86,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testOnlyOneOfNotArray(): void
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::onlyOneOf(["a", "b"]);
 
         $value = $fn("foo", $field);
@@ -98,7 +98,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testOnlyTogetherHappy(): void
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::onlyTogether(["a", "b", "c"]);
 
         $fn(["a" => 1, "b" => 2, "c" => 3], $field);
@@ -110,7 +110,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testOnlyTogetherInvalid(): void
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::onlyTogether(["a", "b", "c"]);
 
         $fn(["a" => 1, "b" => 2], $field);
@@ -122,7 +122,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testFieldRequirementValid(): void
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::fieldRequirement("a", "b");
 
         $fn(["a" => 1, "b" => 2], $field);
@@ -134,7 +134,7 @@ class SchemaUtilsTest extends TestCase
      */
     public function testFieldRequirementInvalid(): void
     {
-        $field = new ValidationField(new Validation(), [], "");
+        $field = new ValidationField(new Validation(), [], "", "");
         $fn = SchemaUtils::fieldRequirement("a", "b");
 
         $fn(["a" => 1], $field);

@@ -645,7 +645,7 @@ class ProxyRequest
      */
     public function __destruct()
     {
-        if (file_exists($this->CookieJar)) {
+        if (!empty($this->CookieJar) && file_exists($this->CookieJar)) {
             @unlink($this->CookieJar);
         }
     }

@@ -8,9 +8,7 @@ use Garden\Schema\Schema;
 use Garden\Schema\ValidationField;
 use Garden\Web\Exception\ClientException;
 use Garden\Web\Exception\NotFoundException;
-use Vanilla\ApiUtils;
 use Vanilla\Community\Events\DiscussionTagEvent;
-use Vanilla\FeatureFlagHelper;
 use Vanilla\Forum\Models\PostTypeModel;
 use Vanilla\Models\ModelCache;
 use Vanilla\Utility\ArrayUtils;
@@ -38,10 +36,7 @@ class TagModel extends Gdn_Model
     /** @var ModelCache */
     private $modelCache;
 
-    /**
-     * @param string $name
-     */
-    public function __construct($name = "")
+    public function __construct()
     {
         parent::__construct("Tag");
         $this->StringTags = c("Vanilla.Tagging.StringTags");
@@ -943,6 +938,7 @@ class TagModel extends Gdn_Model
      */
     public function getDiscussions($tag, $limit, $offset, $sortField = "d.DateLastComment", $sortDirection = "desc")
     {
+        $tags = [];
         if (!is_array($tag)) {
             $tags = array_map("trim", explode(",", $tag));
         }
@@ -1020,6 +1016,7 @@ class TagModel extends Gdn_Model
     public function setTagSql($sql, $tag, &$limit, &$offset = 0, $op = "or")
     {
         deprecated("TagModel->setTagSql()", "TagModel->getDiscussions()", "2018-06-19");
+        $tags = [];
         $sortField = "d.DateLastComment";
         $sortDirection = "desc";
         $tagSql = clone Gdn::sql();

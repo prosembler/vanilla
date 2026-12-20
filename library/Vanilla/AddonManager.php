@@ -1071,11 +1071,6 @@ class AddonManager implements LoggerAwareInterface
      */
     public function stopAddon(Addon $addon, bool $removeClasses = true)
     {
-        if (empty($addon)) {
-            trigger_error("Null addon supplied to AddonManager->stopAddon().", E_USER_NOTICE);
-            return;
-        }
-
         unset($this->enabled[$addon->getType() . "/" . $addon->getKey()]);
 
         // Remove all the addon's classes from the autoloader.
@@ -1400,7 +1395,7 @@ class AddonManager implements LoggerAwareInterface
      */
     private function logAddonWarning(string $message)
     {
-        //trigger_error($message, E_USER_WARNING);
+        trigger_error($message, E_USER_WARNING);
         if (!empty($this->logger)) {
             $this->logger->critical($message);
         }
@@ -1426,7 +1421,7 @@ class AddonManager implements LoggerAwareInterface
     private static function validateKey(string $key)
     {
         if (!preg_match('`^[a-z0-9_-]*$`i', $key)) {
-            trigger_error("Invalid addon key: $key.", E_USER_NOTICE);
+            trigger_error("Invalid addon key: $key.");
             return false;
         }
         return true;

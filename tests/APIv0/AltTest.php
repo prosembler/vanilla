@@ -144,7 +144,7 @@ class AltTest extends AbstractAPIv2Test
             "EnabledPlugins" => [
                 "vanillicon" => true,
                 "Facebook" => true,
-                "Twitter" => true,
+                //"Twitter" => true,
                 "Akismet" => true,
                 "StopForumSpam" => true,
             ],

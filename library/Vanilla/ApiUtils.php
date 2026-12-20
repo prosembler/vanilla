@@ -152,9 +152,9 @@ class ApiUtils
         $count = is_array($rows) ? count($rows) : $rows;
 
         return [
-            "limit" => $query["limit"],
-            "page" => $query["page"] ?: 1,
-            "more" => $count === true || $count >= $query["limit"],
+            "limit" => $query["limit"] ?? 50,
+            "page" => $query["page"] ?? 1,
+            "more" => $count === true || $count >= ($query["limit"] ?? 50),
             "urlFormat" => static::pagerUrlFormat($url, $query, $schema),
         ];
     }
@@ -176,13 +176,13 @@ class ApiUtils
         Schema $schema,
         ?string $cursor = null
     ): array {
-        $page = static::pageCount($totalCount, $query["limit"]);
+        $page = static::pageCount($totalCount, $query["limit"] ?? 1);
         $pager = [
-            "page" => $query["page"] ?: 1,
+            "page" => $query["page"] ?? 1,
             "pageCount" => $page > 0 ? $page : 1,
             "urlFormat" => static::pagerUrlFormat($url, $query, $schema),
             "totalCount" => $totalCount, // For regenerating with different URL.
-            "limit" => $query["limit"],
+            "limit" => $query["limit"] ?? "",
         ];
         if (isset($cursor)) {
             $pager["cursor"] = $cursor;

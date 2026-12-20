@@ -5,7 +5,6 @@
 
 namespace Vanilla\Web;
 
-use Twig\Loader\LoaderInterface;
 use Vanilla\Contracts\ConfigurationInterface;
 use Vanilla\Utility\DebugUtils;
 
@@ -20,7 +19,7 @@ class TwigRenderer extends \Twig\Environment
      * @param TwigEnhancer $enhancer
      * @param ConfigurationInterface $configuration
      */
-    public function __construct(TwigEnhancer $enhancer, ConfigurationInterface $configuration)
+    public function __construct(TwigEnhancer $enhancer)
     {
         $loader = new \Twig\Loader\FilesystemLoader(PATH_ROOT);
 

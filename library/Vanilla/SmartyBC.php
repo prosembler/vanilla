@@ -77,7 +77,7 @@ class SmartyBC extends Smarty\Smarty
      */
     public function register_function($function, $function_impl, $cacheable = true, $cache_attrs = null)
     {
-        $this->registerPlugin("function", $function, $function_impl, $cacheable, $cache_attrs);
+        $this->registerPlugin("function", $function, $function_impl, $cacheable);
     }
 
     /**
@@ -115,7 +115,7 @@ class SmartyBC extends Smarty\Smarty
      */
     public function register_block($block, $block_impl, $cacheable = true, $cache_attrs = null)
     {
-        $this->registerPlugin("block", $block, $block_impl, $cacheable, $cache_attrs);
+        $this->registerPlugin("block", $block, $block_impl, $cacheable);
     }
 
     /**
@@ -402,7 +402,7 @@ class SmartyBC extends Smarty\Smarty
      */
     public function config_load($file, $section = null, $scope = "global")
     {
-        $this->ConfigLoad($file, $section, $scope);
+        $this->ConfigLoad($file, $section);
     }
 
     /**

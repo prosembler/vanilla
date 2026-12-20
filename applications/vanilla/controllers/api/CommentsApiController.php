@@ -257,7 +257,7 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         $commentSchema = CrawlableRecordSchema::applyExpandedSchema(
             $this->commentSchema(),
             "comment",
-            $query["expand"]
+            $query["expand"] ?? []
         );
         $out = $this->schema($commentSchema, "out");
         $out = $this->getEventManager()->fireFilter("commentsApiController_getOutSchema", $out);
@@ -280,9 +280,9 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
             $attachmentModel = AttachmentModel::instance();
             $attachmentModel->joinAttachments($comment);
         }
-        $comment = $this->normalizeOutput($comment, $query["expand"]);
+        $comment = $this->normalizeOutput($comment, $query["expand"] ?? []);
 
-        if (ModelUtils::isExpandOption("category", $query["expand"])) {
+        if (ModelUtils::isExpandOption("category", $query["expand"] ?? [])) {
             $this->categoryModel->expandCategories($comment);
         }
 
@@ -293,12 +293,12 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
             $comment["body"] = $quote . $comment["body"];
         }
 
-        if (ModelUtils::isExpandOption("reactions", $query["expand"])) {
+        if (ModelUtils::isExpandOption("reactions", $query["expand"] ?? [])) {
             $this->reactionModel->expandCommentReactions($comment);
         }
         $permissions = $this->getSession()->getPermissions();
         $hasReportViewPermission = $permissions->hasAny(["posts.moderate", "community.moderate"]);
-        if (ModelUtils::isExpandOption("reportMeta", $query["expand"]) && $hasReportViewPermission) {
+        if (ModelUtils::isExpandOption("reportMeta", $query["expand"] ?? "") && $hasReportViewPermission) {
             $this->reportModel->expandReportMeta($comment, "comment");
         }
         $result = $out->validate($comment);
@@ -559,8 +559,8 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         $preloadComments = $this->index([
             "commentID" => $preloadIDs,
             "expand" => $query["expand"] ?? null,
-            "limit" => $preloadIDs ? count($preloadIDs) : $query["limit"],
-            "sort" => $query["sort"],
+            "limit" => $preloadIDs ? count($preloadIDs) : ($query["limit"] ?? ""),
+            "sort" => $query["sort"] ?? "",
             "parentRecordType" => $query["parentRecordType"],
             "parentRecordID" => $query["parentRecordID"],
             "quoteParent" => false,
@@ -692,7 +692,7 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         $commentSchema = CrawlableRecordSchema::applyExpandedSchema(
             $this->commentSchema(),
             "comment",
-            $query["expand"]
+            $query["expand"] ?? []
         );
         $commentSchema = $this->getEventManager()->fireFilter("commentsApiController_getOutSchema", $commentSchema);
 
@@ -719,9 +719,7 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
             $where[DirtyRecordModel::DIRTY_RECORD_OPT] = $joinDirtyRecords;
         }
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
-        [$orderField, $orderDirection] = \Vanilla\Models\LegacyModelUtils::orderFieldDirection($query["sort"]);
+        [$orderField, $orderDirection] = \Vanilla\Models\LegacyModelUtils::orderFieldDirection($query["sort"] ?? "");
 
         $extraSelects = [];
         if ($orderField === ModelUtils::SORT_TRENDING) {
@@ -739,6 +737,7 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
             );
         }
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $rows = $this->commentModel
             ->selectComments($where, [
                 Model::OPT_LIMIT => $limit,
@@ -760,7 +759,7 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         $quoteParent = $query["quoteParent"] ?? true;
 
         foreach ($rows as &$currentRow) {
-            $currentRow = $this->normalizeOutput($currentRow, $query["expand"]);
+            $currentRow = $this->normalizeOutput($currentRow, $query["expand"] ?? []);
 
             if (!ModelUtils::isExpandOption("crawl", $query["expand"] ?? [])) {
                 // Render the parent as a quote.
@@ -772,13 +771,13 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
             }
         }
 
-        if (ModelUtils::isExpandOption("reactions", $query["expand"])) {
+        if (ModelUtils::isExpandOption("reactions", $query["expand"] ?? [])) {
             $this->reactionModel->expandCommentReactions($rows);
         }
 
         $permissions = $this->getSession()->getPermissions();
         $hasReportViewPermission = $permissions->hasAny(["posts.moderate", "community.moderate"]);
-        if (ModelUtils::isExpandOption("reportMeta", $query["expand"]) && $hasReportViewPermission) {
+        if (ModelUtils::isExpandOption("reportMeta", $query["expand"] ?? []) && $hasReportViewPermission) {
             $this->reportModel->expandReportMeta($rows, "comment");
         }
 
@@ -1027,8 +1026,8 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         if (array_key_exists("categoryID", $query)) {
             $searchQuery["categoryID"] = $query["categoryID"];
         }
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $results = $this->getSearchService()->search($searchQuery, new SearchOptions($offset, $limit));
         $commentIDs = [];
         /** @var SearchResultItem $result */
@@ -1089,9 +1088,9 @@ class CommentsApiController extends AbstractApiController implements LoggerAware
         }
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $comment += ["recordType" => "Comment", "recordID" => $comment["CommentID"]];
-        $rows = $this->reactionModel->getRecordReactions($comment, true, $query["type"], $offset, $limit);
+        $rows = $this->reactionModel->getRecordReactions($comment, true, $query["type"] ?? null, $offset, $limit);
 
         $result = $out->validate($rows);
         return $result;

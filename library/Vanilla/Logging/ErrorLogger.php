@@ -137,7 +137,6 @@ final class ErrorLogger
     private static function logInternal(string $level, $message, array $tags, array $context = [])
     {
         // If we had a throwable pull out its message.
-        /** @var \Throwable $throwable */
         $throwable = $context["exception"] ?? ($context["throwable"] ?? null);
         if ($message instanceof \Throwable) {
             $throwable = $message;
@@ -162,7 +161,7 @@ final class ErrorLogger
             "message" => $message,
             "level" => $level,
             "stacktrace" => DebugUtils::stackTraceString(
-                isset($throwable) ? $throwable->getTrace() : debug_backtrace()
+                !empty($throwable) ? $throwable->getTrace() : debug_backtrace()
             ),
         ]);
 
@@ -187,7 +186,7 @@ final class ErrorLogger
         self::writeErrorLog($serialized);
 
         // In debug mode these may get collected in memory for display later.
-        trace($throwable ?? $message, $level);
+        trace(!empty($throwable) ? $throwable : $message, $level);
     }
 
     /**

@@ -62,7 +62,6 @@ class ProductMessageModel extends PipelineModel
         private CircuitBreakerMiddleware $circuitBreaker,
         private OwnSite $ownSite,
         private FormatService $formatService,
-        Gdn_Cache $cache
     ) {
         parent::__construct("productMessage");
         $this->addPipelineProcessor(new JsonFieldProcessor(["foreignInsertUser"]));

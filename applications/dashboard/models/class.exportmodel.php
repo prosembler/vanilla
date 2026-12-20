@@ -1,4 +1,4 @@
-<?php
+ <?php
 /**
  * For exporting other database structures into a format that can be imported.
  *
@@ -235,6 +235,7 @@ class ExportModel
         fwrite($fp, "Table: " . $tableName . self::NEWLINE);
 
         // Get the data for the query.
+        $data = [];
         if (is_string($query)) {
             $query = str_replace(":_", $this->Prefix, $query); // replace prefix.
             $data = $this->pDO()->query($query, PDO::FETCH_ASSOC);

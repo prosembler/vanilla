@@ -10,7 +10,6 @@ use Garden\Web\Exception\ServerException;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerAwareTrait;
 use Vanilla\Addon;
-use Vanilla\AddonManager;
 use Vanilla\AddonStructure;
 use Vanilla\Dashboard\Models\ActivityService;
 use Vanilla\Utility\DebugUtils;
@@ -752,7 +751,7 @@ class UpdateModel extends Gdn_Model implements LoggerAwareInterface
             ]);
         }
 
-        return $capturedSql;
+        return $capturedSql ?? [];
     }
 
     /**

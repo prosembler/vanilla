@@ -73,7 +73,6 @@ class TagEventHandlers implements PsrEventHandlersInterface
                 $payload["discussion"]["discussionID"],
                 $payload["discussion"]["type"],
                 $payload["discussion"],
-                $event->getSender()
             );
             $this->eventManager->dispatch($tagEvent);
         }

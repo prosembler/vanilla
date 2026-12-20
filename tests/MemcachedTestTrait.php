@@ -5,6 +5,7 @@
 
 namespace VanillaTests;
 
+use Memcached;
 use PHPUnit\Framework\SkippedTestSuiteError;
 use Vanilla\Contracts\ConfigurationInterface;
 
@@ -24,22 +25,22 @@ trait MemcachedTestTrait
      */
     public static function setUpBeforeClassMemcachedTestTrait(): void
     {
-        $host = getenv("TEST_MEMCACHED_HOST");
+        $host = "memcached:11211";
         if (!empty($host)) {
             self::container()->call(function (ConfigurationInterface $config) use ($host) {
                 $config->saveToConfig("Cache.Memcached.Store", [$host], false);
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_COMPRESSION, true, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_COMPRESSION, true, false);
                 $config->saveToConfig(
-                    "Cache.Memcached.Option." . \Memcached::OPT_DISTRIBUTION,
-                    \Memcached::DISTRIBUTION_CONSISTENT,
+                    "Cache.Memcached.Option." . Memcached::OPT_DISTRIBUTION,
+                    Memcached::DISTRIBUTION_CONSISTENT,
                     false
                 );
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_LIBKETAMA_COMPATIBLE, true, false);
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_NO_BLOCK, true, false);
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_TCP_NODELAY, true, false);
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_CONNECT_TIMEOUT, 1000, false);
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_SERVER_FAILURE_LIMIT, 2, false);
-                $config->saveToConfig("Cache.Memcached.Option." . \Memcached::OPT_SERVER_FAILURE_LIMIT, 2, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_LIBKETAMA_COMPATIBLE, true, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_NO_BLOCK, true, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_TCP_NODELAY, true, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_CONNECT_TIMEOUT, 1000, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_SERVER_FAILURE_LIMIT, 2, false);
+                $config->saveToConfig("Cache.Memcached.Option." . Memcached::OPT_SERVER_FAILURE_LIMIT, 2, false);
                 $config->saveToConfig("Cache.LockStore", "memcached", false);
             });
             self::$memcached = self::createMemcached();

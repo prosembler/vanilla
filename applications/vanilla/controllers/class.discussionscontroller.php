@@ -33,7 +33,7 @@ class DiscussionsController extends VanillaController
     /** @var boolean Value indicating whether to show the category following filter */
     public $enableFollowingFilter = false;
     public mixed $CountCommentsPerPage;
-    public Gdn_DataSet|false $AnnounceData = false;
+    public mixed $AnnounceData = false;
     public bool|PagerModule $Pager;
     public Gdn_DataSet $DiscussionData;
     public mixed $CanEditDiscussions;
@@ -150,6 +150,7 @@ class DiscussionsController extends VanillaController
 
         $categoryModel = new CategoryModel();
         $followingEnabled = $categoryModel->followingEnabled();
+        $followed = false;
         if ($followingEnabled) {
             // some other controller has already set this value, so just take what's there
             if (array_key_exists("EnableFollowingFilter", $this->Data)) {
@@ -169,8 +170,6 @@ class DiscussionsController extends VanillaController
                     $this->enableFollowingFilter = true;
                 }
             }
-        } else {
-            $followed = false;
         }
         $this->setData("EnableFollowingFilter", $this->enableFollowingFilter);
         if ($this->enableFollowingFilter) {

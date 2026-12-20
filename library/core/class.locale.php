@@ -131,7 +131,7 @@ class Gdn_Locale extends Gdn_Pluggable implements LocaleInterface
      *     echo Gdn_Locale::canonicalize('en-us');
      *     // prints en_US
      *
-     * @param string $locale The locale code to canonicalize.
+     * @param ?string $locale The locale code to canonicalize.
      * @return string Returns the canonicalized version of the locale code.
      */
     public static function canonicalize($locale)
@@ -255,31 +255,6 @@ class Gdn_Locale extends Gdn_Pluggable implements LocaleInterface
         }
 
         $this->loadExtraLocaleDefinitions();
-    }
-
-    /**
-     * Crawl the various addons and locales for all of the applicable translation files.
-     *
-     * @return array Returns an array keyed by locale names where each value is an array of translation paths for that locale.
-     * @deprecated This methods was added to help debug locale canonicalization so should be able to be removed.
-     */
-    public function crawlAllLocaleSources()
-    {
-        deprecated("Gdn_Locale->crawlAllLocaleSources()");
-
-        $addons = array_reverse($this->getEnabled(), true);
-
-        $result = [];
-        /* @var \Vanilla\Addon $addon */
-        foreach ($addons as $addon) {
-            foreach ($addon->getTranslationPaths() as $locale => $paths) {
-                foreach ($paths as $path) {
-                    $result[$locale][] = $addon->path($path);
-                }
-                $result[] = $addon->path($path);
-            }
-        }
-        return $result;
     }
 
     /**

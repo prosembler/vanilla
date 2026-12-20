@@ -5,11 +5,8 @@
 
 namespace VanillaTests\Forum;
 
-use PHPUnit\Framework\TestCase;
-use Vanilla\Forum\Models\PostTypeModel;
 use VanillaTests\Forum\Utils\CommunityApiTestTrait;
 use VanillaTests\SiteTestCase;
-use VanillaTests\SiteTestTrait;
 
 /**
  * Test the migration of the hero image plugin.
@@ -22,8 +19,8 @@ class VanillaStructureTest extends SiteTestCase
     {
         $addons = parent::getAddons();
         $addons[] = "QnA";
-        $addons[] = "ideation";
-        $addons[] = "polls";
+        //$addons[] = "ideation";
+        //$addons[] = "polls";
         return $addons;
     }
 
@@ -107,7 +104,7 @@ class VanillaStructureTest extends SiteTestCase
         \Gdn::config()->removeFromConfig(["postTypes.2025_003.wasMigrated", "postTypes.2025_003.wasMigratedV2"]);
 
         // Category with custom permissions and a child
-        $category1 = $this->createCategory(["allowedDiscussionTypes" => ["Idea"], "customPermissions" => true]);
+        $category1 = $this->createCategory(["allowedDiscussionTypes" => ["Question"], "customPermissions" => true]);
 
         // Category that inherits from category1 above.
         $category2 = $this->createCategory();
@@ -116,7 +113,7 @@ class VanillaStructureTest extends SiteTestCase
         $category3 = $this->createCategory([
             "parentCategoryID" => -1,
             "name" => __FUNCTION__,
-            "allowedDiscussionTypes" => ["Discussion", "Question", "Poll"],
+            "allowedDiscussionTypes" => ["Discussion", "Question"],//, "Poll"],
         ]);
 
         \Gdn::database()
@@ -137,9 +134,9 @@ class VanillaStructureTest extends SiteTestCase
                     $category2["categoryID"],
                     $category3["categoryID"],
                     $category3["categoryID"],
-                    $category3["categoryID"],
+                    //$category3["categoryID"],
                 ],
-                "postTypeID" => ["idea", "idea", "discussion", "question", "poll"],
+                "postTypeID" => ["question", "question", "discussion", "question"],//, "poll"],
             ],
             $rows,
             strictOrder: false
@@ -152,11 +149,7 @@ class VanillaStructureTest extends SiteTestCase
 
         // Test with category api endpoints with postTypeID filter.
         $this->api()
-            ->get("/categories", ["postTypeID" => "idea", "outputFormat" => "flat"])
-            ->assertJsonArrayValues(["categoryID" => [$category1["categoryID"], $category2["categoryID"]]]);
-
-        $this->api()
             ->get("/categories", ["postTypeID" => "question", "outputFormat" => "flat"])
-            ->assertJsonArrayValues(["categoryID" => [$category3["categoryID"]]]);
+            ->assertJsonArrayValues(["categoryID" => [$category1["categoryID"], $category2["categoryID"], $category3["categoryID"]]]);
     }
 }

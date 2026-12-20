@@ -69,7 +69,7 @@ class ThemesApiController extends AbstractApiController
         }
 
         $theme = $this->themeService->getTheme($themeKey, $query);
-        $this->handleAssetExpansions($theme, $params["expand"]);
+        $this->handleAssetExpansions($theme, $params["expand"] ?? []);
         return new Data($theme, ["theme" => $theme], ["X-App-Cache-Hit" => $theme->isCacheHit() ? "1" : "0"]);
     }
 
@@ -98,8 +98,7 @@ class ThemesApiController extends AbstractApiController
             "in"
         );
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $themeRevisions = $this->themeService->getThemeRevisions($themeID, $limit, $offset);
         foreach ($themeRevisions as $theme) {
             $this->handleAssetExpansions($theme, false);
@@ -139,7 +138,7 @@ class ThemesApiController extends AbstractApiController
 
         $themes = $this->themeService->getThemes();
         foreach ($themes as $theme) {
-            $this->handleAssetExpansions($theme, $params["expand"]);
+            $this->handleAssetExpansions($theme, $params["expand"] ?? []);
         }
         return $themes;
     }

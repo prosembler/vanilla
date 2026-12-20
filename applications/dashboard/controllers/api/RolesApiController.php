@@ -192,7 +192,7 @@ class RolesApiController extends AbstractApiController
         $query = $in->validate($query);
 
         $row = $this->roleByID($id);
-        $row = $this->normalizeOutput($row, $query["expand"]);
+        $row = $this->normalizeOutput($row, $query["expand"] ?? []);
 
         $result = $out->validate($row);
         return $result;
@@ -303,7 +303,7 @@ class RolesApiController extends AbstractApiController
         $rows = $this->roleModel->getWithRankPermissions()->resultArray();
         $rows = $canViewPersonalInfo ? $rows : array_filter($rows, "RoleModel::filterPersonalInfo");
         foreach ($rows as &$row) {
-            $row = $this->normalizeOutput($row, $query["expand"]);
+            $row = $this->normalizeOutput($row, $query["expand"] ?? []);
         }
 
         $rows = array_values($rows);

@@ -190,7 +190,7 @@ class UploadedFileSchema extends Schema
      */
     public function validate($data, $sparse = false)
     {
-        $field = new ValidationField($this->createValidation(), $this->getSchemaArray(), "", $sparse);
+        $field = new ValidationField($this->createValidation(), $this->getSchemaArray(), "", "");
 
         $clean = $this->validateUploadedFile($data, $field);
 

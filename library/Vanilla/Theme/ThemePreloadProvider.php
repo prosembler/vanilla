@@ -6,12 +6,8 @@
 namespace Vanilla\Theme;
 
 use Garden\Web\Data;
-use Garden\Web\RequestInterface;
 use Gdn;
-use PHPUnit\Framework\Error\Notice;
-use PHPUnit\Framework\Error\Warning;
 use Vanilla\Addon;
-use Vanilla\Models\SiteMeta;
 use Vanilla\Theme\Asset\HtmlThemeAsset;
 use Vanilla\Theme\Asset\JavascriptThemeAsset;
 use Vanilla\Theme\Asset\JsonThemeAsset;
@@ -19,7 +15,6 @@ use Vanilla\Theme\Asset\ThemeAsset;
 use Vanilla\Theme\Asset\TwigThemeAsset;
 use Vanilla\Web\Asset\AssetPreloader;
 use Vanilla\Web\Asset\AssetPreloadModel;
-use Vanilla\Web\Asset\DeploymentCacheBuster;
 use Vanilla\Web\Asset\WebAsset;
 use Vanilla\Web\Asset\ThemeScriptAsset;
 use Vanilla\Web\JsInterpop\ReduxAction;
@@ -198,10 +193,6 @@ class ThemePreloadProvider implements ReduxActionProviderInterface
             $response = $this->themesApi->get($themeKey, $args);
             $this->theme = $response->getMeta("theme");
         } catch (\Throwable $e) {
-            if ($e instanceof Warning || $e instanceof Notice) {
-                // Throw PHPUnit warnings and notices back up.
-                throw $e;
-            }
             // Prevent infinite loops.
             // Our error handling page uses the theme when possible.
             // As a result we absolutely CANNOT ever allow the this function to bubble up an error.

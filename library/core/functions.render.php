@@ -6,7 +6,6 @@
  * @since 2.0
  */
 
-use Vanilla\Formatting\Formats;
 use Vanilla\Web\TwigStaticRenderer;
 use Vanilla\Utility\HtmlUtils;
 
@@ -781,12 +780,7 @@ if (!function_exists("discussionFilters")) {
         if (Gdn::request()->get("followed")) {
             $defaultParams["followed"] = 0;
         }
-
-        if (!empty($defaultParams)) {
-            $defaultUrl = url($baseUrl . "?" . http_build_query($defaultParams));
-        } else {
-            $defaultUrl = url($baseUrl);
-        }
+        $defaultUrl = url($baseUrl . "?" . http_build_query($defaultParams));
 
         return filtersDropDown($baseUrl, $filters, $extraClasses, t("All"), $defaultUrl, "View");
     }
@@ -1448,8 +1442,8 @@ if (!function_exists("userAnchor")) {
      * Take a user object, and writes out an anchor of the user's name to the user's profile.
      *
      * @param array|object $user
-     * @param null $cssClass
-     * @param null $options
+     * @param ?string $cssClass
+     * @param mixed $options
      * @return string
      */
     function userAnchor($user, $cssClass = null, $options = null)

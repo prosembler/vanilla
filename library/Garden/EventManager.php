@@ -5,7 +5,6 @@
 
 namespace Garden;
 
-use Garden\SafeCurl\Exception;
 use Psr\Container\ContainerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Psr\EventDispatcher\ListenerProviderInterface;
@@ -79,7 +78,7 @@ class EventManager implements EventDispatcherInterface, ListenerProviderInterfac
     private function bindInternal($event, $callback, $priority = EventManager::PRIORITY_NORMAL)
     {
         if ($priority > self::PRIORITY_MAX) {
-            trigger_error("Events cannot have a priority greater than " . self::PRIORITY_MAX . ".", E_USER_NOTICE);
+            trigger_error("Events cannot have a priority greater than " . self::PRIORITY_MAX . ".");
             $priority = self::PRIORITY_MAX;
         }
 

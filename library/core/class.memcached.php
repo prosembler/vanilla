@@ -383,7 +383,7 @@ class Gdn_Memcached extends Gdn_Cache
      *
      * @param string $key
      * @param mixed $value
-     * @param array $options
+     * @param ?array $options
      * @return bool
      */
     public function add($key, $value, $options = [])
@@ -455,7 +455,7 @@ class Gdn_Memcached extends Gdn_Cache
      *
      * @param string $key
      * @param mixed $value
-     * @param array $options
+     * @param ?array $options
      * @return bool
      */
     public function store($key, $value, $options = [])
@@ -469,7 +469,7 @@ class Gdn_Memcached extends Gdn_Cache
         $expiry = (int) val(Gdn_Cache::FEATURE_EXPIRY, $finalOptions, 0);
         $useLocal = (bool) $finalOptions[Gdn_Cache::FEATURE_LOCAL];
 
-        $realKey = $this->makeKey($key, $finalOptions ?? []);
+        $realKey = $this->makeKey($key, $finalOptions);
 
         // Should auto sharding be enabled?
         $keySize = strlen(serialize($value));
@@ -541,7 +541,7 @@ class Gdn_Memcached extends Gdn_Cache
      * Get values from the cache.
      *
      * @param string|array $key
-     * @param array $options
+     * @param ?array $options
      * @return array|bool|mixed
      */
     public function get($key, $options = [])

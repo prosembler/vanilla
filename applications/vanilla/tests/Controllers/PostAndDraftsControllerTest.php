@@ -6,8 +6,6 @@
 namespace Vanilla\Forum\Tests\Controllers;
 
 use Garden\Schema\ValidationException;
-use Garden\Web\Exception\ForbiddenException;
-use Garden\Web\Exception\NotFoundException;
 use PHPUnit\Framework\TestCase;
 use Vanilla\CurrentTimeStamp;
 use Vanilla\EmbeddedContent\Embeds\FileEmbed;

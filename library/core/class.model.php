@@ -745,8 +745,7 @@ class Gdn_Model extends Gdn_Pluggable
                 $orderFields,
                 $orderDirection,
                 $batchSize,
-                $offset,
-                $expand
+                $offset
             )->resultArray();
             foreach ($results as $result) {
                 $primaryKey = $result[$this->PrimaryKey];

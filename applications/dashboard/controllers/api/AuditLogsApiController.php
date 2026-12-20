@@ -89,8 +89,8 @@ class AuditLogsApiController extends \AbstractApiController
                 );
             });
         }
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $rows = $this->auditLogModel->select($where, [
             Model::OPT_ORDER => "-dateInserted",
             Model::OPT_LIMIT => $limit,

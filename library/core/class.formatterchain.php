@@ -72,8 +72,6 @@ class Gdn_FormatterChain
         } elseif (is_a($formatter, "Gdn_FormatterChain")) {
             $chain = $formatter;
         } else {
-            Gdn::factoryUninstall($type . "Formatter");
-
             // Look for a priority on the existing object.
             if (property_exists($formatter, "Priority")) {
                 $priority = $formatter->Priority;

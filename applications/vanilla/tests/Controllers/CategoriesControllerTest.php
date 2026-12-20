@@ -22,6 +22,8 @@ class CategoriesControllerTest extends TestCase
 {
     use SiteTestTrait, SetupTraitsTrait, CommunityApiTestTrait, TestCategoryModelTrait;
 
+    protected $category;
+
     /**
      * {@inheritdoc}
      */

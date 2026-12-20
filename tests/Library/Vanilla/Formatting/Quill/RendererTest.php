@@ -67,7 +67,6 @@ class RendererTest extends SharedBootstrapTestCase
      */
     public function provideHtml()
     {
-        $res = $this->createFixtureDataProvider("/formats/rich/html");
-        return $res;
+        return $this->createFixtureDataProvider("formats/rich");
     }
 }

@@ -15,7 +15,7 @@ class SendGridEmailTest extends EmailTest
     public static function getAddons(): array
     {
         $addons = parent::getAddons();
-        $addons[] = "vanilla-queue";
+        //$addons[] = "vanilla-queue";
         return $addons;
     }
 

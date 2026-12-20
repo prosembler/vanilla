@@ -191,7 +191,6 @@ class OpenAPIBuilder
             "paths" => [],
             "components" => [],
         ];
-        $results = [];
 
         foreach ($addons as $addon) {
             /* @var Addon $addon */
@@ -216,7 +215,6 @@ class OpenAPIBuilder
 
                 $this->cleanData($data);
                 $this->annotateData($data, $addon);
-                $results[] = $data;
                 $result = self::mergeSchemas($result, $data);
             }
         }
@@ -246,7 +244,7 @@ class OpenAPIBuilder
         $addonKey = $addon->getGlobalKey();
 
         if (!empty($data["paths"])) {
-            foreach ($data["paths"] as $path => &$methods) {
+            foreach ($data["paths"] as &$methods) {
                 foreach ($methods as $method => &$operation) {
                     if ($method === "parameters") {
                         $this->annotateDataset($operation, $addonKey);

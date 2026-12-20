@@ -54,6 +54,7 @@ class ScheduledDraftJob extends LocalApiJob implements LoggerAwareInterface
             return JobExecutionStatus::abandoned();
         }
 
+        $scheduledID = 0;
         try {
             $scheduledID = $this->draftScheduledModel->saveScheduled($totalScheduledDrafts, "scheduled_drafts");
 

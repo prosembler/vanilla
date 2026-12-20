@@ -1192,7 +1192,7 @@ EOT;
     {
         // If the Signature is not visible for guest users, then hide it.
         if (
-            !$sender->isExpandField("signature", $query["expand"]) ||
+            !$sender->isExpandField("signature", $query["expand"] ?? []) ||
             (self::getHideGuest() && !Gdn::session()->isValid())
         ) {
             return $result;

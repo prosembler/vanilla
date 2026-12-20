@@ -1032,7 +1032,7 @@ class Gdn_Controller extends Gdn_Pluggable implements CacheControlConstantsInter
      * @param string $view The name of the view to fetch. If not specified, it will use the value
      * of $this->View. If $this->View is not specified, it will use the value
      * of $this->RequestMethod (which is defined by the dispatcher class).
-     * @param bool|string $controllerName The name of the controller that owns the view if it is not $this.
+     * @param bool|string|null $controllerName The name of the controller that owns the view if it is not $this.
      *  - If the controller name is FALSE then the name of the current controller will be used.
      *  - If the controller name is an empty string then the view will be looked for in the base views folder.
      * @param bool|string $applicationFolder The name of the application folder that contains the requested controller
@@ -1715,9 +1715,9 @@ class Gdn_Controller extends Gdn_Pluggable implements CacheControlConstantsInter
             // Format the view as JSON with some extra information about the
             // success status of the form so that jQuery knows what to do
             // with the result.
-            if ($this->_FormSaved === "") {
+            if ($this->_FormSaved === "" && $this->Form) {
                 // Allow for override
-                $this->_FormSaved = property_exists($this, "Form") && $this->Form->errorCount() == 0 ? true : false;
+                $this->_FormSaved = property_exists($this, "Form") && $this->Form->errorCount() == 0;
             }
 
             $this->setJson("FormSaved", $this->_FormSaved);

@@ -120,6 +120,7 @@ class BanModel extends Gdn_Model
         if (!$newBan && !$oldBan) {
             return;
         }
+        $processAction = [];
         if ($oldBan != null) {
             unset($oldBan["InsertIPAddress"]);
             unset($oldBan["UpdateIPAddress"]);

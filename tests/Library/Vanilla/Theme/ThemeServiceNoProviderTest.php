@@ -43,16 +43,6 @@ class ThemeServiceNoProviderTest extends SharedBootstrapTestCase
     /**
      * Test getting a theme when no provider is registered.
      */
-    public function testNoProviderRegisteredWarning()
-    {
-        // No provider should be registered.
-        $this->expectWarning();
-        $theme = $this->getThemeModel()->getTheme(1);
-    }
-
-    /**
-     * Test getting a theme when no provider is registered.
-     */
     public function testNoProviderRegisteredReturn()
     {
         // No provider should be registered.

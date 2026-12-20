@@ -148,7 +148,7 @@ final class HtmlUtils
     {
         $r = preg_replace_callback(
             "`<(/)?([\d]+)(\s*/?)>`",
-            function ($m) use ($args, $format) {
+            function ($m) use ($args) {
                 $index = $m[2];
 
                 if (!isset($args[$index])) {

@@ -5,14 +5,8 @@
 
 namespace VanillaTests\QnA;
 
-use CommentModel;
-use Vanilla\QnA\Models\AnswerModel;
 use VanillaTests\APIv2\QnaApiTestTrait;
-use VanillaTests\SetupTraitsTrait;
 use VanillaTests\SiteTestCase;
-use VanillaTests\SiteTestTrait;
-use VanillaTests\EventSpyTestTrait;
-use VanillaTests\VanillaTestCase;
 
 /**
  * Test QnA page structured data.

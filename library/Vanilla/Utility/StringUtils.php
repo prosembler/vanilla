@@ -213,7 +213,9 @@ final class StringUtils
             rewind($fp);
             $csv_contents = stream_get_contents($fp);
         } finally {
-            fclose($fp);
+            if (!empty($fp)) {
+                fclose($fp);
+            }
         }
 
         return $csv_contents;

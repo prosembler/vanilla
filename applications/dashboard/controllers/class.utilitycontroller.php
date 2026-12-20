@@ -721,7 +721,7 @@ class UtilityController extends DashboardController
         // Run the structure.
         $updateModel = \Gdn::getContainer()->get(UpdateModel::class);
         try {
-            if (isset($isTokenUpdate)) {
+            if ($isTokenUpdate) {
                 $updateModel->setRunAsSystem(true);
             }
 

@@ -22,6 +22,7 @@ class ActivityController extends Gdn_Controller
 
     public $HideActivity;
     public $ProfileUserID;
+    public $ActivityData;
 
     /**
      * Create some virtual properties.
@@ -283,10 +284,8 @@ class ActivityController extends Gdn_Controller
     public function comment()
     {
         $this->permission("Garden.Profiles.Edit");
-
-        $session = Gdn::session();
         $this->Form->setModel($this->ActivityModel);
-        $newActivityID = 0;
+        $iD = 0;
 
         // Form submitted
         if ($this->Form->authenticatedPostBack()) {
@@ -309,7 +308,6 @@ class ActivityController extends Gdn_Controller
                     "Body" => $body,
                     "Format" => $this->Form->getValue("Format", ""),
                 ];
-
                 $iD = $this->ActivityModel->comment($activityComment);
 
                 if ($iD == SPAM || $iD == UNAPPROVED) {
@@ -321,8 +319,6 @@ class ActivityController extends Gdn_Controller
                 $this->Form->setValidationResults($this->ActivityModel->validationResults());
                 if ($this->Form->errorCount() > 0) {
                     throw new Exception($this->ActivityModel->Validation->resultsText());
-
-                    $this->errorMessage($this->Form->errors());
                 }
             }
         }

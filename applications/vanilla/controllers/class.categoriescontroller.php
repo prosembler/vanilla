@@ -48,6 +48,12 @@ class CategoriesController extends VanillaController
     public mixed $AnnounceData;
     public bool|PagerModule $Pager;
 
+    public ?Gdn_DataSet $CategoryData;
+    public $CategoryAnnounceData;
+    public $CategoryDiscussionData;
+    public $DiscussionsPerCategory;
+    public $CanEditDiscussions; // applications/vanilla/views/discussions/helper_functions.php on line 192
+
     /**
      *
      *

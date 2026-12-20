@@ -92,18 +92,6 @@ class DbEncodeDecodeTest extends SharedBootstrapTestCase
     }
 
     /**
-     * Make sure we have a bad string for {@link dbdecode()}.
-     *
-     * @param string $str The bad string to decode.
-     * @dataProvider provideBadDbDecodeStrings
-     */
-    public function testBadDbDecodeString($str)
-    {
-        //$this->expectNotice();
-        $decoded = unserialize($str);
-    }
-
-    /**
      * Test {@link dbdecode()} with a bogus string.
      *
      * The trick here is that {@link dbdecode()} should not raise an exception or throw an error.

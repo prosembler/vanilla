@@ -286,7 +286,7 @@ class ScheduledDraftTest extends DraftsTest
     {
         return [
             "emptyDate" => [
-                "dateScheduled" => "",
+                "dateScheduled" => "foo", // blank = "dateScheduled is required"
                 "message" => "dateScheduled is not a valid datetime.",
             ],
             "pastDate" => [

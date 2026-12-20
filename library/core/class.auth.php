@@ -480,19 +480,12 @@ class Gdn_Auth extends Gdn_Pluggable
      */
     public function getSessionArray(): array
     {
-        $result = $this->_Identity->getSessionArray();
-        return $result ?? [];
+        return $this->_Identity->getSessionArray() ?? [];
     }
 
-    /**
-     *
-     *
-     * @return mixed
-     */
     public function getRealIdentity()
     {
-        $result = $this->_Identity->getIdentity();
-        return $result;
+        return $this->_Identity->getIdentity();
     }
 
     /**

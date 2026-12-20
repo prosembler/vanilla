@@ -14,6 +14,7 @@ class DashboardNavModuleTest extends AbstractAPIv2Test
 {
     /** @var \DashboardNavModule */
     private $nav;
+    protected $session;
 
     /**
      * @inheritdoc

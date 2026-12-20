@@ -21,7 +21,7 @@ class NewPostWidgetTest extends SiteTestCase
     use CommunityApiTestTrait;
     use UsersAndRolesApiTestTrait;
 
-    public static $addons = ["qna", "polls", "groups"];
+    public static $addons = ["qna"];//, "polls", "groups"];
 
     /**
      * Test that we can hydrate New Post Widget.

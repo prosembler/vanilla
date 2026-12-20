@@ -10,17 +10,13 @@
 use Garden\Container\Container;
 use Garden\EventManager;
 use Garden\Web\ControllerDispatchedEvent;
-use Garden\Web\Data;
 use Garden\Web\Dispatcher;
 use Garden\Web\DispatcherExceptionEvent;
 use Garden\Web\Exception\ResponseException;
 use Garden\Web\Redirect;
-use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface;
 use Vanilla\Addon;
 use Vanilla\AddonManager;
-use Vanilla\Analytics\Models\OpenAIPrompt;
-use Vanilla\Analytics\Models\OpenAIPrompter;
 use Vanilla\Contracts\ConfigurationInterface;
 use Vanilla\Dashboard\Events\AccessDeniedEvent;
 use Vanilla\Exception\ExitException;
@@ -1116,7 +1112,7 @@ class Gdn_Dispatcher extends Gdn_Pluggable
     private function makeCanonicalUrlOld($sender): string
     {
         $controller = strtolower(stringEndsWith($sender->ControllerName, "Controller", true, true));
-
+        $parts = [];
         if ($controller == "settings") {
             $parts[] = strtolower($sender->ApplicationFolder);
         }

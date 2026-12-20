@@ -46,7 +46,7 @@ trait WidgetSchemaTrait
                 ],
                 "border?" => self::borderSchema("Configure border style."),
                 "background?" => new WidgetBackgroundSchema("Background options for the widget item.", false),
-                "spacing?" => self::spacingSchema("Configure box internal spacing."),
+                "spacing?" => self::spacingSchema(), // "Configure box internal spacing."
             ]),
             "contentType:s?" => [
                 "enum" => self::contentTypeOptions(),

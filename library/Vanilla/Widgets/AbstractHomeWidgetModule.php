@@ -204,7 +204,7 @@ abstract class AbstractHomeWidgetModule extends LegacyReactModule
      */
     public function renderSeoHtml(array $props): ?string
     {
-        $result = $this->renderWidgetContainerSeoContent($props, $this->renderSeoLinkList($props["itemData"]));
+        $result = $this->renderWidgetContainerSeoContent($props, $this->renderSeoLinkList($props["itemData"] ?? []));
         return $result;
     }
 

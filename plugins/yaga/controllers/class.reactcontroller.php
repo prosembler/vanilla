@@ -17,6 +17,8 @@ class ReactController extends Gdn_Controller
      * $this->ObjectName
      */
     public $Uses = ["ActionModel", "ReactionModel"];
+    public $ActionModel;
+    public $ReactionModel;
 
     /**
      * All requests to this controller must be made via JS.

@@ -1349,14 +1349,13 @@ class Gdn_Form extends Gdn_Pluggable
         }
 
         $i = 1;
+        $lastGroup = "";
+        $group = [];
+        $rows = [];
+        $cols = [];
         if (is_object($dataSet)) {
             $valueField = arrayValueI("ValueField", $attributes, "value");
             $textField = arrayValueI("TextField", $attributes, "text");
-            $lastGroup = "";
-            $group = [];
-            $rows = [];
-            $cols = [];
-            $checkBox = "";
             foreach ($dataSet->result() as $data) {
                 // Define the checkbox
                 $instance = $attributes;
@@ -1745,6 +1744,7 @@ class Gdn_Form extends Gdn_Pluggable
             $return .= "<option value=\"\">$includeNull</option>\n";
         }
         $fieldsExist = false;
+        $attribs = [];
         if (is_object($dataSet)) {
             $valueField = arrayValueI("ValueField", $attributes, "value");
             $textField = arrayValueI("TextField", $attributes, "text");
@@ -1975,6 +1975,7 @@ class Gdn_Form extends Gdn_Pluggable
         $cells = "";
         $rowCount = count($rows);
         $colCount = count($cols);
+        $rowName = "";
         for ($j = 0; $j < $rowCount; ++$j) {
             $alt = true;
             for ($i = 0; $i < $colCount; ++$i) {
@@ -2172,8 +2173,8 @@ class Gdn_Form extends Gdn_Pluggable
         }
 
         $return = "";
-        $wrap = val("Wrap", $attributes, false, true);
-        $strength = val("Strength", $attributes, false, true);
+        $wrap = val("Wrap", $attributes);
+        $strength = val("Strength", $attributes);
         if ($wrap) {
             $return .= '<div class="' . $this->getStyle("input-wrap") . '">';
         }
@@ -2614,7 +2615,7 @@ PASSWORDMETER;
         }
 
         $return = "";
-        $wrap = val("Wrap", $attributes, false, true);
+        $wrap = val("Wrap", $attributes);
         if ($wrap) {
             $return .= '<div class="' . $this->getStyle("input-wrap") . '">';
         }
@@ -2672,6 +2673,7 @@ PASSWORDMETER;
      */
     public function addError($error, $fieldName = "")
     {
+        $errorCode = 0;
         if (is_string($error)) {
             $errorCode = htmlspecialchars($error, ENT_NOQUOTES);
         } elseif (is_a($error, "Exception")) {
@@ -2965,6 +2967,7 @@ PASSWORDMETER;
                 if (is_array($dateFields) === true) {
                     $count = count($dateFields);
                     for ($i = 0; $i < $count; ++$i) {
+                        $year = 0;
                         if (array_key_exists($dateFields[$i], $this->_FormValues) === false) {
                             // Saving dates in the format: YYYY-MM-DD
                             $year = val($dateFields[$i] . "_Year", $this->_FormValues, 0);

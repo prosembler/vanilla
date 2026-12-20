@@ -14,9 +14,9 @@ class RoutesController extends DashboardController
     /** @var array Models to automatically instantiate. */
     public $Uses = ["Form"];
 
-    private array|bool $Route;
+    public array|bool $Route;
     public $Form;
-    private mixed $MyRoutes;
+    public mixed $MyRoutes;
 
     /**
      * Set menu path. Automatically run on every use.

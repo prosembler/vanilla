@@ -232,7 +232,7 @@ class MessagesApiController extends AbstractApiController
             $this->checkModerationPermission();
         }
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
 
         $messages = $this->conversationMessageModel
             ->getWhere($where, "DateInserted", "desc", $limit, $offset)

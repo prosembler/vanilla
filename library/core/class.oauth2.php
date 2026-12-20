@@ -585,10 +585,7 @@ class Gdn_OAuth2 extends SSOAddon implements \Vanilla\InjectableInterface, Cache
                         ["Name" => $this->providerKey, "AuthenticationSchemeAlias" => $this->providerKey],
                         $form->formValues()
                     );
-                    $formData = array_merge(
-                        $model->normalizeRow($formData, ["secret" => "AssociationSecret"]),
-                        $this->formatAttributes($formData)
-                    );
+                    $formData = $model->normalizeRow($formData, ["secret" => "AssociationSecret"]);
                     $formData["urls"] = (array) $formData["urls"];
                     try {
                         $result = $authenticatorssController->post($formData);

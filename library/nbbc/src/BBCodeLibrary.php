@@ -820,12 +820,12 @@ class BBCodeLibrary {
         }
 
         // Choose a list element (<ul> or <ol>) and a style.
+        $type = '';
+        $elem = 'ul';
         if (!is_string($default) || strlen($default) == 0) {
             $elem = 'ul';
-            $type = '';
         } elseif ($default == '1') {
             $elem = 'ol';
-            $type = '';
         } elseif (isset($listStyles[$default])) {
             $elem = 'ol';
             $type = $listStyles[$default];

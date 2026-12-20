@@ -115,7 +115,7 @@ class MessageModel extends Gdn_Model
      *
      * @param string $location
      * @param array $exceptions
-     * @param null $categoryID
+     * @param mixed $categoryID
      * @return array|null
      */
     public function getMessagesForLocation(string $location, array $exceptions = ["[Base]"], $categoryID = null)
@@ -364,7 +364,7 @@ class MessageModel extends Gdn_Model
                 $data["isEnabled"] === false &&
                 !Gdn::session()->checkPermission("community.moderate")
             ) {
-                $this->addError("You need the 'community.moderate' permission to view disabled messages.");
+                $field->addError("You need the 'community.moderate' permission to view disabled messages.");
             }
         });
 

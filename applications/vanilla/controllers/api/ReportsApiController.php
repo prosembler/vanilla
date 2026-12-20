@@ -326,8 +326,7 @@ class ReportsApiController extends \AbstractApiController
         $query = $in->validate($query);
         $where = ApiUtils::queryToFilters($in, $query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $results = $this->reportModel->selectVisibleReports($where, [
             Model::OPT_ORDER => $query["sort"],
             Model::OPT_OFFSET => $offset,
@@ -426,7 +425,7 @@ class ReportsApiController extends \AbstractApiController
 
         $query = $in->validate($query);
         $where = ApiUtils::queryToFilters($in, $query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         // Get list of reportIDs that match the query. From group and having clauses.
         $where = $this->reportModel->createCountedReportsWhere($where);
         $results = $this->reportModel->selectVisibleReports($where, [

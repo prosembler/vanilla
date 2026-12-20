@@ -208,8 +208,8 @@ class InterestsApiController extends \AbstractApiController
                 "sort" => "-" . \DiscussionModel::SORT_EXPIRIMENTAL_TRENDING,
                 "slotType" => "w",
                 "suggested" => true,
-                "excerptLength" => $query["suggestedContentExcerptLength"],
-                "excludedCategoryIDs" => $query["excludedCategoryIDs"],
+                "excerptLength" => $query["suggestedContentExcerptLength"] ?? null,
+                "excludedCategoryIDs" => $query["excludedCategoryIDs"] ?? null,
             ])
             ->getData();
 
@@ -220,11 +220,11 @@ class InterestsApiController extends \AbstractApiController
             $this->permission("Garden.SignIn.Allow");
 
             $suggestedQuery = [
-                "excludedCategoryIDs" => $query["excludedCategoryIDs"],
+                "excludedCategoryIDs" => $query["excludedCategoryIDs"] ?? null,
             ];
 
             if (isset($query["suggestedFollowsLimit"])) {
-                $suggestedQuery["limit"] = $query["suggestedFollowsLimit"];
+                $suggestedQuery["limit"] = $query["suggestedFollowsLimit"] ?? null;
             }
 
             $categorySuggestions = $this->categoriesApi->get_suggested($suggestedQuery)->getData();

@@ -21,6 +21,8 @@ class ReactionModuleStoryBookTest extends StorybookGenerationTestCase
     use CommunityApiTestTrait;
     use UsersAndRolesApiTestTrait;
 
+    protected $reactionModel;
+
     /**
      * @inheritdoc
      */

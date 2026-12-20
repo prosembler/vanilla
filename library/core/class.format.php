@@ -654,7 +654,7 @@ class Gdn_Format
      * Format a string as plain text.
      *
      * @param string $body The text to format.
-     * @param string $format The current format of the text.
+     * @param ?string $format The current format of the text.
      *
      * @return string Sanitized HTML.
      * @since 2.1
@@ -682,7 +682,7 @@ class Gdn_Format
      * - Replaces quotes and their text with (Quote).
      *
      * @param string $body The text to format.
-     * @param string $format The current format of the text.
+     * @param ?string $format The current format of the text.
      * @param bool $collapse Treat a group of closing block tags as one when replacing with newlines.
      *
      * @return string Sanitized HTML.

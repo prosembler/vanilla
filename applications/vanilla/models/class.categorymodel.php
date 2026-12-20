@@ -22,7 +22,6 @@ use Vanilla\Dashboard\Models\AggregateCountableInterface;
 use Vanilla\Dashboard\Models\PermissionJunctionModelInterface;
 use Vanilla\Database\SetLiterals\RawExpression;
 use Vanilla\Events\LegacyDirtyRecordTrait;
-use Vanilla\FeatureFlagHelper;
 use Vanilla\Forum\Models\PostTypeModel;
 use Vanilla\Forum\Digest\DigestModel;
 use Vanilla\ImageSrcSet\ImageSrcSet;
@@ -43,11 +42,9 @@ use Vanilla\SchemaFactory;
 use Vanilla\Site\SiteSectionModel;
 use Vanilla\Utility\ArrayUtils;
 use Vanilla\Utility\DebugUtils;
-use Vanilla\Utility\Deprecation;
 use Vanilla\Utility\InstanceValidatorSchema;
 use Vanilla\Utility\ModelUtils;
 use Vanilla\Web\SystemCallableInterface;
-use Webmozart\Assert\Assert;
 use Garden\Events\EventFromRowInterface;
 use Vanilla\Contracts\Models\CrawlableInterface;
 use Garden\Events\ResourceEvent;
@@ -75,7 +72,6 @@ class CategoryModel extends Gdn_Model implements
     use LoggerAwareTrait;
 
     public const CONF_CATEGORY_FOLLOWING = "Vanilla.EnableCategoryFollowing";
-    public const PERM_DISCUSSION_VIEW = "Vanilla.Discussions.View";
     public const PERM_JUNCTION_TABLE = "Category";
     public const RECORD_TYPE = "category";
     private const ADJUST_COUNT_DECREMENT = "decrement";
@@ -1437,7 +1433,7 @@ class CategoryModel extends Gdn_Model implements
     protected static function buildCache($categoryID = null)
     {
         self::calculateData(self::$Categories);
-        self::joinRecentPosts(self::$Categories, $categoryID);
+        self::joinRecentPosts(self::$Categories);
 
         $expiry = self::CACHE_TTL + self::CACHE_GRACE;
         Gdn::cache()->store(
@@ -3021,14 +3017,12 @@ class CategoryModel extends Gdn_Model implements
     public static function getAncestors($categoryID, $checkPermissions = true, $includeHeadings = false)
     {
         $result = [];
-
         if ($categoryID === false || $categoryID === null) {
             return [];
         }
 
         $category = self::categories($categoryID);
-
-        if (!isset($category)) {
+        if (!empty($category)) {
             return $result;
         }
 

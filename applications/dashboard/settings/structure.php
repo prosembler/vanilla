@@ -19,6 +19,7 @@ use Vanilla\Dashboard\Models\RecordStatusLogModel;
 use Vanilla\Dashboard\Models\UserMentionsModel;
 use Vanilla\Dashboard\Models\ProfileFieldModel;
 use Vanilla\Dashboard\Models\FragmentModel;
+use Vanilla\Forum\Models\ResourceModel;
 use Vanilla\Layout\LayoutModel;
 use Vanilla\Layout\LayoutViewModel;
 use Vanilla\Logging\AuditLogModel;
@@ -1275,6 +1276,7 @@ $Construct
     ->set($Explicit, $Drop);
 
 ContentDraftModel::structure($Construct);
+ResourceModel::structure($Construct);
 
 $Construct
     ->table("reaction")
@@ -1423,7 +1425,7 @@ if (!Gdn::config()->get("Garden.Installed")) {
         //"Feature.customLayout.subcommunityHome.Enabled" => true,
         //"Feature.customLayout.knowledgeBase.Enabled" => true,
         //"Feature.CommunityManagementBeta.Enabled" => true,
-        //"Feature.customLayout.createPost.Enabled" => true,
+        "Feature.customLayout.createPost.Enabled" => true,
         //"Feature.customLayout.event.Enabled" => true,
         //"Feature.newCommunityDrafts.Enabled" => true,
         "RichEditor.Quote.Enable" => false,

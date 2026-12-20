@@ -99,7 +99,7 @@ class OpenApiApiController extends Controller
             $this->permission("Garden.Settings.Manage");
         }
 
-        $result = $this->openApiBuilder->getEnabledOpenAPI($query["disabled"], $query["hidden"]);
+        $result = $this->openApiBuilder->getEnabledOpenAPI($query["disabled"] ?? false, $query["hidden"] ?? false);
         $response = new Data($result);
 
         // If we've gotten this far, allow any domain to access our schema.

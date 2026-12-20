@@ -124,13 +124,10 @@ class ResourceRoute extends Route
             }
 
             // No specific controller was found, so try the root controller.
-            if (!isset($controllerClass) && !empty($this->rootController)) {
+            if (empty($controllerClass) && !empty($this->rootController)) {
                 $controllerClass = $this->rootController;
                 array_unshift($pathArgs, $resource);
             }
-        }
-        if (!isset($controllerClass)) {
-            return null;
         }
 
         // Now look for a method.

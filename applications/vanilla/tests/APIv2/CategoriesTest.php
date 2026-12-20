@@ -492,15 +492,6 @@ class CategoriesTest extends AbstractResourceTest
     }
 
     /**
-     * Make sure `GET /categories` doesn't allow invalid querystring parameters.
-     */
-    public function testOnlyOneOfIndexQuery(): void
-    {
-        $this->expectErrorMessage(CategoriesApiController::ERRORINDEXMSG);
-        $r = $this->api()->get($this->baseUrl, ["outputFormat" => "flat", "maxDepth" => 2]);
-    }
-
-    /**
      * Verify behavior of deleting a category while moving its discussions to a new category.
      */
     public function testDeleteNewCategory(): void

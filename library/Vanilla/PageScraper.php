@@ -234,7 +234,7 @@ class PageScraper implements LoggerAwareInterface
         }
 
         if ($result === null) {
-            $paragraphs = $paragraphs ?? $document->getElementsByTagName("p");
+            $paragraphs = $paragraphs ?: $document->getElementsByTagName("p");
             foreach ($paragraphs as $tag) {
                 if (trim($tag->textContent) !== "") {
                     $result = $tag->textContent;
@@ -296,6 +296,7 @@ class PageScraper implements LoggerAwareInterface
     {
         // Add charset information for HTML 5 pages.
         // https://stackoverflow.com/questions/39148170/utf-8-with-php-domdocument-loadhtml#39148511
+        $encoding = null;
         if (!preg_match("`^\s*<?xml`", $html) && ($encoding = mb_detect_encoding($html))) {
             $html = "<?xml version=\"1.0\" encoding=\"$encoding\"?>$html";
         }

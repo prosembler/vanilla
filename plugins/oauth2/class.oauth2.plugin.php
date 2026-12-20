@@ -225,7 +225,7 @@ class OAuth2Plugin extends Gdn_OAuth2
             throw new NotFoundException("Authenticator");
         }
 
-        $fields = array_merge($row, $this->normalizeInput($body));
+        $fields = array_merge($row, $this->normalizeInput($body)); // @todo This ain't right.
         $fields[$model->PrimaryKey] = $id;
         $model->save($fields);
 

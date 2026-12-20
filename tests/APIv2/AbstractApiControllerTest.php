@@ -55,7 +55,7 @@ class AbstractApiControllerTest extends TestCase
      *
      * @return array Returns a data provider.
      */
-    public function provideIsExpandedFieldTests()
+    public static function provideIsExpandedFieldTests()
     {
         $r = [
             "bool true" => [true, true],
@@ -91,7 +91,7 @@ class AbstractApiControllerTest extends TestCase
      *
      * @return array Returns a data provider array.
      */
-    public function provideResolveExpandFieldsData()
+    public static function provideResolveExpandFieldsData()
     {
         $r = [
             "true" => [true, ["fooID", "barID"]],

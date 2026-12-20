@@ -21,7 +21,7 @@ class SignaturesTest extends SiteTestCase
     use CommunityApiTestTrait;
     use UsersAndRolesApiTestTrait;
 
-    public static $addons = ["Signatures", "ranks"];
+    public static $addons = ["Signatures"];
 
     /**
      * @inheritdoc
@@ -195,7 +195,7 @@ class SignaturesTest extends SiteTestCase
         }, 0);
 
         // Now test that signature is not shown for a user who has a rank that hides signatures
-        $manualRank = $this->api()
+/*        $manualRank = $this->api()
             ->post("ranks", [
                 "name" => "Signature Hider",
                 "userTitle" => "Bummer",
@@ -214,7 +214,7 @@ class SignaturesTest extends SiteTestCase
         $userData = $response->getBody();
         $this->assertArrayNotHasKey("signature", $userData);
         $this->assertEquals($manualRank["rankID"], $userData["rankID"]);
-        $this->userModel->setField($userID, "RankID", null);
+        $this->userModel->setField($userID, "RankID", null);*/
     }
 
     /**

@@ -26,7 +26,7 @@ class UserController extends DashboardController
 
     /** @var UserModel */
     public $userModel;
-    private Gdn_DataSet $UserData;
+    public Gdn_DataSet $UserData;
     private $Pager;
     private array $RoleData;
     private array|false|object $User;
@@ -732,7 +732,7 @@ class UserController extends DashboardController
 
         // Make sure the form knows which item we are editing.
         $this->Form->addHidden("UserID", $userID);
-
+        $userRoleData = [];
         try {
             $allowEditing = true;
             $this->EventArguments["AllowEditing"] = &$allowEditing;

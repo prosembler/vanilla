@@ -172,10 +172,8 @@ class InvitesApiController extends AbstractApiController
         );
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
-
         $userID = $this->getSession()->UserID;
-
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $rows = $this->invitationModel->getByUserID($userID, "", $limit, $offset, false)->resultArray();
 
         // Expand associated rows.

@@ -5,7 +5,6 @@
 
 namespace Vanilla\Dashboard\EmailTemplate\Schema;
 
-use Vanilla\Dashboard\Models\AutomationRuleModel;
 use Garden\Schema\Schema;
 use Vanilla\ApiUtils;
 use Vanilla\Dashboard\Models\EmailTemplateModel;

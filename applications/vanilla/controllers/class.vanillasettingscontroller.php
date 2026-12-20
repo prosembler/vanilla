@@ -8,7 +8,6 @@
 
 use Garden\Schema\Schema;
 use Garden\Schema\ValidationException;
-use Vanilla\Forms\ApiFormChoices;
 use Vanilla\Forms\FieldMatchConditional;
 use Vanilla\Forms\FormOptions;
 use Vanilla\Forms\SchemaForm;
@@ -17,7 +16,6 @@ use Vanilla\Forum\Models\PostTypeModel;
 use Vanilla\Http\InternalClient;
 use Vanilla\Utility\ArrayUtils;
 use Vanilla\Utility\ModelUtils;
-use Vanilla\Utility\SchemaUtils;
 
 /**
  * Handles displaying the dashboard "settings" pages for Vanilla via /settings endpoint.
@@ -670,11 +668,11 @@ class VanillaSettingsController extends Gdn_Controller
             $this->setData("DiscussionsCount", $discussionModel->getCountForCategory($categoryIDs));
 
             if ($this->Form->authenticatedPostBack()) {
+                $newCategoryID = 0;
                 // Error if the category being deleted is the last remaining category that allows discussions.
                 if ($this->Category->AllowDiscussions == "1" && $this->OtherCategories->numRows() == 0) {
                     $this->Form->addError("You cannot remove the only remaining category that allows discussions");
                 } else {
-                    $newCategoryID = 0;
                     $contentAction = $this->Form->getFormValue("ContentAction", false);
 
                     switch ($contentAction) {

@@ -223,7 +223,7 @@ class Gdn_CookieIdentity
      * from the session cookie if the cookie authenticates, or part of authentication or blank if not
      * found or authentication fails.
      *
-     * @return array
+     * @return ?array
      */
     public function getSessionArray()
     {

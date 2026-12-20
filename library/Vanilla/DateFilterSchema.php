@@ -267,9 +267,10 @@ class DateFilterSchema extends Schema
             $data = $this->stringToSchema($data, $field);
         }
 
+        $clean = [];
         if (Invalid::isValid($data)) {
             if (is_array($data)) {
-                $clean = $this->validateField($data, $field, $sparse);
+                $clean = $this->validateField($data, $field);
 
                 if (Invalid::isInvalid($clean) && $field->isValid()) {
                     // This really shouldn't happen, but we want to protect against seeing the invalid object.

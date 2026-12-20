@@ -88,7 +88,7 @@ class ModelCache
         $this->cacheContract->setCallbackWrapper(null);
 
         $this->cacheNameSpace = $cacheNameSpace;
-        $this->defaultCacheOptions = array_merge(self::GLOBAL_DEFAULT_OPTIONS, $defaultCacheOptions ?? []);
+        $this->defaultCacheOptions = array_merge(self::GLOBAL_DEFAULT_OPTIONS, $defaultCacheOptions);
         $this->isFeatureDisabled = FeatureFlagHelper::featureEnabled(self::DISABLE_FEATURE_FLAG);
     }
 

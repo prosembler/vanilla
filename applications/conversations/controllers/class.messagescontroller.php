@@ -26,8 +26,8 @@ class MessagesController extends ConversationsController
     /** @var int The current offset of the paged data set. Defined and used by $this->Index and $this->All. */
     public $Offset;
 
-    private $ConversationMessageModel;
-    private array|false|object $Conversation;
+    public $ConversationMessageModel;
+    public $Conversation;
     private $MessageData;
     private string $Participants;
     private bool|PagerModule $Pager;
@@ -93,16 +93,13 @@ class MessagesController extends ConversationsController
         // Sending a new conversation.
         if ($this->Form->authenticatedPostBack()) {
             $recipientUserIDs = explode(",", $this->Form->getFormValue("To", ""));
-            $recipients = [];
-            if (!empty($recipientUserIDs)) {
-                $recipients = Gdn::userModel()->getIDs($recipientUserIDs);
-                foreach ($recipients as $recipient) {
-                    if (isset($recipient["Attributes"]["State"]) && $recipient["Attributes"]["State"] === "Deleted") {
-                        unset($recipients[$recipient["UserID"]]);
-                    }
+            $recipients = Gdn::userModel()->getIDs($recipientUserIDs);
+            foreach ($recipients as $recipient) {
+                if (isset($recipient["Attributes"]["State"]) && $recipient["Attributes"]["State"] === "Deleted") {
+                    unset($recipients[$recipient["UserID"]]);
                 }
-                $recipientUserIDs = array_keys($recipients);
             }
+            $recipientUserIDs = array_keys($recipients);
 
             // Enforce MaxRecipients
             if (!$this->ConversationModel->addUserAllowed(0, count($recipientUserIDs))) {

@@ -7,7 +7,6 @@ namespace Vanilla\Dashboard\Controllers\API;
 
 use Garden\Schema\Schema;
 use Garden\Web\Data;
-use Garden\Web\Exception\HttpException;
 use Vanilla\ApiUtils;
 use Vanilla\Contracts\Models\CrawlableInterface;
 use Vanilla\Contracts\Models\VectorizeInterface;
@@ -15,7 +14,6 @@ use Vanilla\DateFilterSchema;
 use Vanilla\Models\DirtyRecordModel;
 use Vanilla\Models\ModelFactory;
 use Vanilla\Utility\ModelUtils;
-use Vanilla\Utility\UrlUtils;
 use Vanilla\Web\Controller;
 
 /**
@@ -137,16 +135,16 @@ class ResourcesApiController extends Controller
             "recordType" => $recordType,
         ];
 
-        if (ModelUtils::isExpandOption("crawl", $query["expand"]) && $model instanceof CrawlableInterface) {
+        if (ModelUtils::isExpandOption("crawl", $query["expand"] ?? []) && $model instanceof CrawlableInterface) {
             $data["crawl"] = $model->getCrawlInfo();
             $data["crawl"]["url"] = \Gdn::request()->getSimpleUrl($data["crawl"]["url"]);
-            if (ModelUtils::isExpandOption("crawl", $query["expand"]) && $model instanceof VectorizeInterface) {
+            if (ModelUtils::isExpandOption("crawl", $query["expand"] ?? []) && $model instanceof VectorizeInterface) {
                 $data["crawl"]["url"] .= ",vectorize";
             }
             if (isset($query["dirtyRecords"])) {
                 $data["crawl"]["url"] .= "&dirtyRecords=true";
             }
-            if (isset($date)) {
+            if ($date) {
                 $data["crawl"]["url"] .= "&dateInserted={$date}";
             }
             if (!isset($data["crawl"]["maxLimit"])) {

@@ -24,7 +24,7 @@ class SiteTotalsWidgetTest extends SiteTestCase
      */
     protected static function getAddons(): array
     {
-        return ["Online", "QnA"];
+        return ["QnA"];//"Online",
     }
 
     /**

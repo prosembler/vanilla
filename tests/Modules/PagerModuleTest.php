@@ -7,7 +7,6 @@ namespace VanillaTests\Modules;
 
 use PagerModule;
 use PHPUnit\Framework\TestCase;
-use VanillaTests\BootstrapTrait;
 use VanillaTests\SiteTestTrait;
 use VanillaTests\Library\Vanilla\Formatting\HtmlNormalizeTrait;
 
@@ -18,6 +17,8 @@ class PagerModuleTest extends TestCase
 {
     use SiteTestTrait;
     use HtmlNormalizeTrait;
+
+    protected $controller;
 
     /**
      * @inheritdoc

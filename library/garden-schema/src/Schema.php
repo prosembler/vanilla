@@ -78,7 +78,7 @@ class Schema implements \JsonSerializable, \ArrayAccess {
     protected $validationFactory = [Validation::class, 'createValidation'];
 
     /**
-     * @var callable
+     * @var callable|string|null
      */
     protected $refLookup;
 
@@ -90,7 +90,7 @@ class Schema implements \JsonSerializable, \ArrayAccess {
      * @param array $schema The array schema to validate against.
      * @param callable $refLookup The function used to lookup references.
      */
-    public function __construct(array $schema = [], ?callable $refLookup = null) {
+    public function __construct(array $schema = [], callable|string|null $refLookup = null) {
         $this->schema = $schema;
 
         $this->refLookup = $refLookup ?? function (/** @scrutinizer ignore-unused */
@@ -956,9 +956,9 @@ class Schema implements \JsonSerializable, \ArrayAccess {
     /**
      * Get the function used to resolve `$ref` lookups.
      *
-     * @return callable Returns the current `$ref` lookup.
+     * @return callable|string Returns the current `$ref` lookup.
      */
-    public function getRefLookup(): callable {
+    public function getRefLookup(): callable|string {
         return $this->refLookup;
     }
 

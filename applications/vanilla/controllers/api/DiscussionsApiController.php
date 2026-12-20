@@ -144,7 +144,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         $out = $this->schema([":a" => $this->discussionSchema()], "out");
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $where = [
             "ud.Bookmarked" => 1,
             "ud.UserID" => $this->getSession()->UserID,
@@ -160,11 +160,11 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
             ])
         );
         foreach ($rows as &$currentRow) {
-            $currentRow = $this->normalizeOutput($currentRow, $query["expand"]);
+            $currentRow = $this->normalizeOutput($currentRow, $query["expand"] ?? []);
         }
         // Expand associated rows.
         $this->discussionExpandSchema->commonExpand($rows, $query["expand"] ?? []);
-        $this->expandLastCommentBody($rows, $query["expand"]);
+        $this->expandLastCommentBody($rows, $query["expand"] ?? []);
 
         $result = $out->validate($rows);
 
@@ -213,7 +213,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         )->setDescription("Get a list status changes for the discussion");
         $out = $this->schema([":a" => $this->recordStatusLogModel->getSchema()], "out");
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
 
         $where = [
             "recordID" => $id,
@@ -845,7 +845,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         $discussionSchema = CrawlableRecordSchema::applyExpandedSchema(
             $this->discussionSchema(),
             "discussion",
-            $query["expand"]
+            $query["expand"] ?? []
         );
 
         $out = $this->schema($discussionSchema, "out");
@@ -869,11 +869,11 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
             $row,
             $this->resolveExpandFields($query, ["insertUser" => "InsertUserID", "lastUser" => "LastUserID"])
         );
-        $row = $this->normalizeOutput($row, $query["expand"]);
+        $row = $this->normalizeOutput($row, $query["expand"] ?? []);
         $this->discussionExpandSchema->commonExpand($row, $query["expand"] ?? []);
 
         $rows = [&$row];
-        $this->expandLastCommentBody($rows, $query["expand"]);
+        $this->expandLastCommentBody($rows, $query["expand"] ?? []);
         $result = $out->validate($row);
 
         // Allow addons to modify the result.
@@ -1103,7 +1103,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         $discussionSchema = CrawlableRecordSchema::applyExpandedSchema(
             $this->discussionSchema(),
             "discussion",
-            $query["expand"]
+            $query["expand"] ?? []
         );
 
         // Add `resolved` & `resolvedUserID` to the discussion's schema if the user has the appropriate permissions.
@@ -1155,7 +1155,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
             );
         }
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
 
         $followed = $query["followed"] ?? false;
         $siteSectionID = $query["siteSectionID"] ?? "";
@@ -1292,7 +1292,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
 
         $count = null;
         // When using expand crawl (and crawling) we don't use numbered pagers.
-        $shouldCount = !ModelUtils::isExpandOption("crawl", $query["expand"]);
+        $shouldCount = !ModelUtils::isExpandOption("crawl", $query["expand"] ?? []);
         [$orderField, $orderDirection] = \Vanilla\Models\LegacyModelUtils::orderFieldDirection(
             $query["sort"] ?? "-DateLastComment"
         );
@@ -1424,12 +1424,12 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         foreach ($rows as &$currentRow) {
             $currentRow = $this->normalizeOutput(
                 $currentRow,
-                $query["expand"],
+                $query["expand"] ?? [],
                 ArrayUtils::pluck($query, ["excerptLength"])
             );
         }
         $this->discussionExpandSchema->commonExpand($rows, $query["expand"] ?? []);
-        $this->expandLastCommentBody($rows, $query["expand"]);
+        $this->expandLastCommentBody($rows, $query["expand"] ?? []);
 
         //        $this->tagModel->expandTags($rows);
 
@@ -2048,7 +2048,6 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
             ->setDescription("Search discussions.");
         $query = $in->validate($query);
 
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
         $searchQuery = [
             "recordTypes" => ["discussion"],
             "query" => $query["query"],
@@ -2060,6 +2059,7 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
             $searchQuery["followedCategories"] = true;
         }
 
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $results = $this->getSearchService()->search($searchQuery, new SearchOptions($offset, $limit));
         $discussionIDs = [];
         /** @var SearchResultItem $result */
@@ -2467,9 +2467,9 @@ class DiscussionsApiController extends AbstractApiController implements LoggerAw
         $this->discussionModel->categoryPermission("Vanilla.Discussions.View", $discussion["CategoryID"]);
 
         $query = $in->validate($query);
-        [$offset, $limit] = offsetLimit("p{$query["page"]}", $query["limit"]);
+        [$offset, $limit] = queryPagerToOffsetLimit($query);
         $discussion += ["recordType" => "Discussion", "recordID" => $discussion["DiscussionID"]];
-        $rows = $this->reactionModel->getRecordReactions($discussion, true, $query["type"], $offset, $limit);
+        $rows = $this->reactionModel->getRecordReactions($discussion, true, $query["type"] ?? "", $offset, $limit);
 
         $result = $out->validate($rows);
         return $result;

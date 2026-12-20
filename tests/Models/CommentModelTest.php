@@ -35,6 +35,8 @@ class CommentModelTest extends SiteTestCase
     /** @var ActivityModel  */
     private $activityModel;
 
+    protected $userPreferenceModel;
+
     /**
      * {@inheritdoc}
      */

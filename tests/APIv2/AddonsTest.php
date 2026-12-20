@@ -22,7 +22,7 @@ class AddonsTest extends AbstractAPIv2Test
         "quotes",
         "splitmerge",
         "stopforumspam",
-        "twitter",
+        //"twitter",
         "vanillainthisdiscussion",
         "editor",
         "oauth2",
@@ -36,7 +36,7 @@ class AddonsTest extends AbstractAPIv2Test
     private $hiddenAddons = [
         "dashboard",
         "vanilla",
-        "googleplus",
+        //"googleplus",
         "EmbedFriendly",
         "bittersweet",
         "default",

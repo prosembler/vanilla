@@ -213,7 +213,7 @@ trait LayoutTestTrait
     protected function getDiscussionListLayoutMinusDiscussions(array $layout): array
     {
         // Verify the layout was actually hydrated with some discussions.
-        $this->assertNotEmpty($layout[0]['$reactProps']["children"][0]['$reactProps']["discussions"]);
+        $this->assertNotEmpty($layout[0]['$reactProps']["children"][0]['$reactProps']["discussions"] ?? []);
 
         // Now remove them.
         $layout[0]['$reactProps']["children"][0]['$reactProps']["discussions"] = [];
@@ -229,7 +229,7 @@ trait LayoutTestTrait
     protected function getCategoryListLayoutMinusCategories(array $layout): array
     {
         // Verify the layout was actually hydrated with some discussions.
-        $this->assertNotEmpty($layout[0]['$reactProps']["children"][0]['$reactProps']["itemData"]);
+        $this->assertNotEmpty($layout[0]['$reactProps']["children"][0]['$reactProps']["itemData"] ?? []);
 
         // Now remove them.
         $layout[0]['$reactProps']["children"][0]['$reactProps']["itemData"] = [];

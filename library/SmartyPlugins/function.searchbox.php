@@ -14,7 +14,7 @@
 function smarty_function_searchbox($params, &$smarty)
 {
     $placeholder = array_key_exists("placeholder", $params)
-        ? val("placeholder", $params, "", true)
+        ? val("placeholder", $params, "")
         : t("SearchBoxPlaceHolder", "Search");
     $form = Gdn::factory("Form");
     /* @var Gdn_Form $form */

@@ -258,7 +258,7 @@ class VanillaReactionModel extends Gdn_Model implements EventFromRowInterface, L
             )
             ->resultArray();
         Gdn::userModel()->expandUsers($rows, ["UserID"]);
-        array_walk($rows, function (&$row) use ($types) {
+        array_walk($rows, function (&$row) {
             $row["ReactionType"] = self::fromTagID($row["TagID"]);
         });
 

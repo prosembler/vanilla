@@ -286,9 +286,7 @@ SQL
      */
     public function handleErrorResponse(HttpResponse $response, $options = [])
     {
-        $options += ["throw" => $this->throwExceptions];
-
-        if ($options["throw"]) {
+        if ($options["throw"] = $this->throwExceptions) {
             $body = $response->getBody();
             if (is_array($body)) {
                 $message = $body["Exception"] ?? ($body["message"] ?? $response->getReasonPhrase());

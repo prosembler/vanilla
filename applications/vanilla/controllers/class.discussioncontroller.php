@@ -43,6 +43,7 @@ class DiscussionController extends VanillaController
     public $DiscussionID;
     public bool $CanEditComments;
     public mixed $CurrentComment;
+    public $Comments;
 
     /**
      *
@@ -538,7 +539,7 @@ class DiscussionController extends VanillaController
         // Add the bookmark to the bookmarks module.
         if ($Bookmark) {
             // Grab the individual bookmark and send it to the client.
-            $Bookmarks = new BookmarkedModule($this);
+            $Bookmarks = new BookmarkedModule();
             if ($CountBookmarks == 1) {
                 // When there is only one bookmark we have to get the whole module.
                 $Target = "#Panel";

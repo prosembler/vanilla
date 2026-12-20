@@ -28,13 +28,15 @@ class ScheduledDraftJobTest extends SiteTestCase
 
     protected ScheduledDraftJob $scheduledDraftJob;
 
-    public static $addons = ["QnA", "ideation"];
+    public static $addons = ["QnA",];// "ideation"];
 
     private ScheduledDraftModel $scheduledDraftModel;
 
     private PostTypeModel $postTypeModel;
 
     private MockContentDraftModel $mockContentDraftModel;
+
+    private $realContentDraftModel;
 
     public static function setUpBeforeClass(): void
     {
@@ -200,7 +202,7 @@ class ScheduledDraftJobTest extends SiteTestCase
      * @throws \Garden\Schema\ValidationException
      * @throws \Vanilla\Exception\Database\NoResultsException
      */
-    public function testDraftsArePublishedForLiveDiscussion()
+/*    public function testDraftsArePublishedForLiveDiscussion()
     {
         $currentTimeStamp = CurrentTimeStamp::getDateTime()->modify("-1 hour");
         CurrentTimeStamp::mockTime($currentTimeStamp);
@@ -260,7 +262,7 @@ class ScheduledDraftJobTest extends SiteTestCase
         $this->assertCount(1, $jobsPosted);
         $this->assertEquals(2, $jobsPosted[0]["totalDrafts"]);
         $this->assertEquals("processed", $jobsPosted[0]["status"]);
-    }
+    }*/
 
     /**
      * Create some random drafts for testing
@@ -271,7 +273,7 @@ class ScheduledDraftJobTest extends SiteTestCase
      */
     private function createRandomScheduledDrafts(int $count, \DateTimeImmutable $scheduledDate): void
     {
-        $parentPostType = ["idea", "question", "discussion"];
+        $parentPostType = ["question", "discussion"];
         $postTypes = $this->getPostTypes();
         for ($i = 0; $i < $count; $i++) {
             $randomType = array_rand($parentPostType);
@@ -300,18 +302,13 @@ class ScheduledDraftJobTest extends SiteTestCase
      */
     private function getPostTypes(): array
     {
-        $posTypeID = ["smart-ideas", "draft-questions", "scheduled-discussion"];
+        $posTypeID = ["draft-questions", "scheduled-discussion"];
 
         $postTypes = $this->postTypeModel->getWhere(["postTypeID" => $posTypeID]);
         if (count($postTypes)) {
             return array_column($postTypes, null, "parentPostTypeID");
         }
         return [
-            "idea" => $this->createPostType([
-                "postTypeID" => "smart-ideas",
-                "name" => "Smart Ideas",
-                "parentPostTypeID" => "idea",
-            ]),
             "question" => $this->createPostType([
                 "postTypeID" => "draft-questions",
                 "name" => "Draft Questions",

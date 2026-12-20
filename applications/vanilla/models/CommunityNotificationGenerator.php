@@ -474,12 +474,13 @@ class CommunityNotificationGenerator implements SystemCallableInterface
         );
 
         yield new LongRunnerQuantityTotal(function () use ($notifyUserIDs) {
-            return count($notifyUserIDs ?? []);
+            return count($notifyUserIDs);
         });
 
         sort($notifyUserIDs);
 
         foreach ($notifyUserIDs as $notifyUserID) {
+            $notification = $notificationData;
             try {
                 if ($notifyUserID <= $maxNotifiedUserID) {
                     continue;
@@ -490,7 +491,6 @@ class CommunityNotificationGenerator implements SystemCallableInterface
                     continue;
                 }
 
-                $notification = $notificationData;
                 $notification["HeadlineFormat"] = $headlineFormat;
                 $notification["NotifyUserID"] = $notifyUserID;
                 $notification["Data"]["Reason"] = $reason;
@@ -560,6 +560,7 @@ class CommunityNotificationGenerator implements SystemCallableInterface
             if ($notifyUserID <= $maxNotifiedUserID) {
                 continue;
             }
+            $notification = $notificationData;
             try {
                 if ($notifyUserID <= $maxNotifiedUserID) {
                     continue;
@@ -570,7 +571,6 @@ class CommunityNotificationGenerator implements SystemCallableInterface
                     continue;
                 }
 
-                $notification = $notificationData;
                 $notification["HeadlineFormat"] = $headlineFormat;
                 $notification["NotifyUserID"] = $notifyUserID;
                 $notification["Data"]["Reason"] = $reason;
